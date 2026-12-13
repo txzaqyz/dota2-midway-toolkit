@@ -1,0 +1,1584 @@
+{
+  "build": "7026",
+  "sourceRevision": "11333096",
+  "patch": "7.42a",
+  "heroes": [
+    {
+      "id": "npc_dota_hero_legion_commander",
+      "label": "军团指挥官",
+      "items": [
+        "item_greater_crit",
+        "item_overwhelming_blink",
+        "item_assault",
+        "item_harpoon",
+        "item_sange_and_yasha",
+        "item_satanic",
+        "item_bfury",
+        "item_black_king_bar",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_berserkers_sabatons",
+        "item_butterfly",
+        "item_ristuls_devotion",
+        "item_slippers_of_the_abyss",
+        "item_treads_of_ermacor",
+        "item_watchers_gaze",
+        "item_dc_penta_edged_sword",
+        "item_dc_havoc_hammer",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_hoodwink",
+      "label": "森海飞霞",
+      "items": [
+        "item_greater_crit",
+        "item_crellas_crozier",
+        "item_wind_waker",
+        "item_swift_blink",
+        "item_ultimate_scepter",
+        "item_yasha_and_kaya",
+        "item_hurricane_pike",
+        "item_octarine_core",
+        "item_butterfly",
+        "item_guardian_greaves",
+        "item_mjollnir",
+        "item_hydras_breath",
+        "item_gungir",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_caduceus",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_treads_of_ermacor",
+        "item_necronomicon_4",
+        "item_watchers_gaze",
+        "item_dc_trickster_cloak",
+        "item_dc_telescope",
+        "item_dc_ballista",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_princes_knife",
+        "item_dc_khanda",
+        "item_dc_apex"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_muerta",
+      "label": "琼英碧灵",
+      "items": [
+        "item_mjollnir",
+        "item_hurricane_pike",
+        "item_greater_crit",
+        "item_wind_waker",
+        "item_swift_blink",
+        "item_yasha_and_kaya",
+        "item_devastator",
+        "item_black_king_bar",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_hydras_breath",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_caduceus",
+        "item_crellas_crozier",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_treads_of_ermacor",
+        "item_necronomicon_4",
+        "item_dc_telescope",
+        "item_dc_ballista",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_slippers_of_the_abyss",
+        "item_dc_princes_knife",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_techies",
+      "label": "工程师",
+      "items": [
+        "item_crellas_crozier",
+        "item_shivas_guard",
+        "item_arcane_blink",
+        "item_ultimate_scepter",
+        "item_guardian_greaves",
+        "item_bloodstone",
+        "item_wind_waker",
+        "item_gungir",
+        "item_octarine_core",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_caduceus",
+        "item_dc_boots_of_bearing",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_trickster_cloak",
+        "item_dc_havoc_hammer",
+        "item_dc_telescope",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_trident",
+        "item_dc_giants_ring",
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_kez",
+      "label": "凯",
+      "items": [
+        "item_harpoon",
+        "item_skadi",
+        "item_butterfly",
+        "item_greater_crit",
+        "item_satanic",
+        "item_swift_blink",
+        "item_moon_shard",
+        "item_bfury",
+        "item_mjollnir",
+        "item_ultimate_scepter",
+        "item_black_king_bar",
+        "item_manta",
+        "item_octarine_core",
+        "item_aghanims_shard",
+        "item_berserkers_sabatons",
+        "item_wind_waker",
+        "item_ristuls_devotion",
+        "item_slippers_of_the_abyss",
+        "item_treads_of_ermacor",
+        "item_watchers_gaze",
+        "item_dc_penta_edged_sword",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_spell_prism",
+        "item_dc_princes_knife",
+        "item_dc_trident",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_venomancer",
+      "label": "剧毒术士",
+      "items": [
+        "item_dc_boots_of_bearing",
+        "item_guardian_greaves",
+        "item_caduceus",
+        "item_shivas_guard",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_gungir",
+        "item_wind_waker",
+        "item_hydras_breath",
+        "item_ultimate_scepter",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_falcon_blade",
+        "item_devastator",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_trickster_cloak",
+        "item_dc_telescope",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_giants_ring",
+        "item_slippers_of_the_abyss",
+        "item_dc_ballista",
+        "item_dc_force_boots",
+        "item_dc_trident",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_largo",
+      "label": "朗戈",
+      "items": [
+        "item_dc_boots_of_bearing",
+        "item_guardian_greaves",
+        "item_kaya_and_sange",
+        "item_shivas_guard",
+        "item_octarine_core",
+        "item_assault",
+        "item_wind_waker",
+        "item_ultimate_scepter",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_caduceus",
+        "item_bloodstone",
+        "item_ristuls_devotion",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_trickster_cloak",
+        "item_dc_havoc_hammer",
+        "item_dc_telescope",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_khanda",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_snapfire",
+      "label": "电炎绝手",
+      "items": [
+        "item_hurricane_pike",
+        "item_greater_crit",
+        "item_kaya_and_sange",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_gungir",
+        "item_wind_waker",
+        "item_ultimate_scepter",
+        "item_hydras_breath",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_satanic",
+        "item_caduceus",
+        "item_mjollnir",
+        "item_starforge",
+        "item_slippers_of_the_abyss",
+        "item_treads_of_ermacor",
+        "item_necronomicon_4",
+        "item_watchers_gaze",
+        "item_dc_trickster_cloak",
+        "item_dc_havoc_hammer",
+        "item_dc_telescope",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_wand_of_the_brine",
+        "item_dc_ballista",
+        "item_dc_force_boots",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_mirana",
+      "label": "米拉娜",
+      "items": [
+        "item_guardian_greaves",
+        "item_hydras_breath",
+        "item_manta",
+        "item_hurricane_pike",
+        "item_mjollnir",
+        "item_greater_crit",
+        "item_butterfly",
+        "item_satanic",
+        "item_swift_blink",
+        "item_moon_shard",
+        "item_octarine_core",
+        "item_ultimate_scepter",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_wind_waker",
+        "item_starforge",
+        "item_slippers_of_the_abyss",
+        "item_treads_of_ermacor",
+        "item_dc_trickster_cloak",
+        "item_dc_ballista",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_trident",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_lina",
+      "label": "莉娜",
+      "items": [
+        "item_guardian_greaves",
+        "item_greater_crit",
+        "item_mjollnir",
+        "item_butterfly",
+        "item_hurricane_pike",
+        "item_hydras_breath",
+        "item_devastator",
+        "item_satanic",
+        "item_moon_shard",
+        "item_yasha_and_kaya",
+        "item_crellas_crozier",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_arcane_blink",
+        "item_wind_waker",
+        "item_gungir",
+        "item_ultimate_scepter",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_slippers_of_the_abyss",
+        "item_treads_of_ermacor",
+        "item_necronomicon_4",
+        "item_dc_telescope",
+        "item_dc_ballista",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_khanda",
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_crystal_maiden",
+      "label": "水晶室女",
+      "items": [
+        "item_dc_boots_of_bearing",
+        "item_guardian_greaves",
+        "item_kaya_and_sange",
+        "item_shivas_guard",
+        "item_crellas_crozier",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_arcane_blink",
+        "item_wind_waker",
+        "item_gungir",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_black_king_bar",
+        "item_caduceus",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_trickster_cloak",
+        "item_dc_telescope",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_paladin_sword",
+        "item_dc_force_boots",
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_sniper",
+      "label": "狙击手",
+      "items": [
+        "item_hurricane_pike",
+        "item_greater_crit",
+        "item_butterfly",
+        "item_monkey_king_bar",
+        "item_mjollnir",
+        "item_satanic",
+        "item_skadi",
+        "item_moon_shard",
+        "item_swift_blink",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_hydras_breath",
+        "item_black_king_bar",
+        "item_berserkers_sabatons",
+        "item_wind_waker",
+        "item_kaya_and_sange",
+        "item_slippers_of_the_abyss",
+        "item_treads_of_ermacor",
+        "item_watchers_gaze",
+        "item_dc_ballista",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_telescope",
+        "item_dc_khanda",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_shredder",
+      "label": "伐木机",
+      "items": [
+        "item_guardian_greaves",
+        "item_arcane_blink",
+        "item_overwhelming_blink",
+        "item_kaya_and_sange",
+        "item_crellas_crozier",
+        "item_shivas_guard",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_assault",
+        "item_wind_waker",
+        "item_ultimate_scepter",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_starforge",
+        "item_necronomicon_4",
+        "item_dc_trickster_cloak",
+        "item_dc_havoc_hammer",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_minotaur_horn",
+        "item_dc_devils_will",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_gyrocopter",
+      "label": "矮人直升机",
+      "items": [
+        "item_hurricane_pike",
+        "item_mjollnir",
+        "item_desolator",
+        "item_greater_crit",
+        "item_butterfly",
+        "item_satanic",
+        "item_skadi",
+        "item_moon_shard",
+        "item_swift_blink",
+        "item_kaya_and_sange",
+        "item_octarine_core",
+        "item_shivas_guard",
+        "item_hydras_breath",
+        "item_ultimate_scepter",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_wind_waker",
+        "item_berserkers_sabatons",
+        "item_starforge",
+        "item_monkey_king_bar",
+        "item_treads_of_ermacor",
+        "item_dc_ballista",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_elven_tunic",
+        "item_slippers_of_the_abyss",
+        "item_dc_princes_knife",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_troll_warlord",
+      "label": "巨魔战将",
+      "items": [
+        "item_bfury",
+        "item_mjollnir",
+        "item_greater_crit",
+        "item_butterfly",
+        "item_satanic",
+        "item_skadi",
+        "item_moon_shard",
+        "item_swift_blink",
+        "item_sange_and_yasha",
+        "item_harpoon",
+        "item_black_king_bar",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_berserkers_sabatons",
+        "item_hydras_breath",
+        "item_falcon_blade",
+        "item_wind_waker",
+        "item_ristuls_devotion",
+        "item_treads_of_ermacor",
+        "item_dc_penta_edged_sword",
+        "item_dc_paladin_sword",
+        "item_dc_spell_prism",
+        "item_dc_giants_ring",
+        "item_slippers_of_the_abyss",
+        "item_dc_elven_tunic",
+        "item_watchers_gaze",
+        "item_dc_ballista",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_kunkka",
+      "label": "昆卡",
+      "items": [
+        "item_harpoon",
+        "item_bfury",
+        "item_greater_crit",
+        "item_black_king_bar",
+        "item_shivas_guard",
+        "item_assault",
+        "item_satanic",
+        "item_skadi",
+        "item_octarine_core",
+        "item_overwhelming_blink",
+        "item_wind_waker",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_berserkers_sabatons",
+        "item_ristuls_devotion",
+        "item_treads_of_ermacor",
+        "item_dc_penta_edged_sword",
+        "item_dc_havoc_hammer",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_slippers_of_the_abyss",
+        "item_watchers_gaze",
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_dark_seer",
+      "label": "黑暗贤者",
+      "items": [
+        "item_guardian_greaves",
+        "item_kaya_and_sange",
+        "item_crellas_crozier",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_shivas_guard",
+        "item_arcane_blink",
+        "item_overwhelming_blink",
+        "item_wind_waker",
+        "item_black_king_bar",
+        "item_assault",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_dc_boots_of_bearing",
+        "item_ristuls_devotion",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_havoc_hammer",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_dc_trickster_cloak",
+        "item_dc_force_boots",
+        "item_dc_minotaur_horn",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_treads_of_ermacor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_axe",
+      "label": "斧王",
+      "items": [
+        "item_shivas_guard",
+        "item_assault",
+        "item_black_king_bar",
+        "item_overwhelming_blink",
+        "item_sange_and_yasha",
+        "item_harpoon",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_berserkers_sabatons",
+        "item_wind_waker",
+        "item_satanic",
+        "item_ristuls_devotion",
+        "item_treads_of_ermacor",
+        "item_dc_penta_edged_sword",
+        "item_dc_havoc_hammer",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_dc_timeless_relic",
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_void_spirit",
+      "label": "虚无之灵",
+      "items": [
+        "item_guardian_greaves",
+        "item_greater_crit",
+        "item_mjollnir",
+        "item_butterfly",
+        "item_devastator",
+        "item_satanic",
+        "item_moon_shard",
+        "item_crellas_crozier",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_arcane_blink",
+        "item_wind_waker",
+        "item_gungir",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_black_king_bar",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_slippers_of_the_abyss",
+        "item_treads_of_ermacor",
+        "item_necronomicon_4",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_princes_knife",
+        "item_dc_trident",
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_invoker",
+      "label": "祈求者",
+      "items": [
+        "item_guardian_greaves",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_refresher",
+        "item_shivas_guard",
+        "item_crellas_crozier",
+        "item_ethereal_blade",
+        "item_gungir",
+        "item_wind_waker",
+        "item_arcane_blink",
+        "item_overwhelming_blink",
+        "item_bloodthorn",
+        "item_hurricane_pike",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_black_king_bar",
+        "item_caduceus",
+        "item_starforge",
+        "item_treads_of_ermacor",
+        "item_necronomicon_4",
+        "item_dc_telescope",
+        "item_dc_ballista",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_trident",
+        "item_dc_devils_will",
+        "item_dc_apex"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_marci",
+      "label": "玛西",
+      "items": [
+        "item_greater_crit",
+        "item_mjollnir",
+        "item_butterfly",
+        "item_satanic",
+        "item_moon_shard",
+        "item_sange_and_yasha",
+        "item_harpoon",
+        "item_octarine_core",
+        "item_overwhelming_blink",
+        "item_wind_waker",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_black_king_bar",
+        "item_berserkers_sabatons",
+        "item_ristuls_devotion",
+        "item_treads_of_ermacor",
+        "item_slippers_of_the_abyss",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_dc_penta_edged_sword",
+        "item_dc_minotaur_horn",
+        "item_dc_princes_knife",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_arc_warden",
+      "label": "天穹守望者",
+      "items": [
+        "item_mjollnir",
+        "item_butterfly",
+        "item_hurricane_pike",
+        "item_hydras_breath",
+        "item_satanic",
+        "item_wind_waker",
+        "item_gungir",
+        "item_ultimate_scepter",
+        "item_black_king_bar",
+        "item_aghanims_shard",
+        "item_caduceus",
+        "item_swift_blink",
+        "item_skadi",
+        "item_manta",
+        "item_greater_crit",
+        "item_starforge",
+        "item_treads_of_ermacor",
+        "item_necronomicon_4",
+        "item_dc_ballista",
+        "item_dc_timeless_relic",
+        "item_dc_force_boots",
+        "item_dc_princes_knife",
+        "item_dc_spell_prism",
+        "item_dc_paladin_sword",
+        "item_dc_trident",
+        "item_dc_khanda",
+        "item_watchers_gaze",
+        "item_dc_apex"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_dazzle",
+      "label": "戴泽",
+      "items": [
+        "item_dc_boots_of_bearing",
+        "item_guardian_greaves",
+        "item_octarine_core",
+        "item_wind_waker",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_black_king_bar",
+        "item_caduceus",
+        "item_greater_crit",
+        "item_arcane_blink",
+        "item_hurricane_pike",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_trickster_cloak",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_telescope",
+        "item_dc_trident",
+        "item_watchers_gaze",
+        "item_treads_of_ermacor",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_spirit_breaker",
+      "label": "裂魂人",
+      "items": [
+        "item_shivas_guard",
+        "item_assault",
+        "item_black_king_bar",
+        "item_overwhelming_blink",
+        "item_wind_waker",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_berserkers_sabatons",
+        "item_ristuls_devotion",
+        "item_octarine_core",
+        "item_starforge",
+        "item_slippers_of_the_abyss",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_giants_ring",
+        "item_dc_minotaur_horn",
+        "item_dc_princes_knife",
+        "item_dc_spell_prism",
+        "item_dc_trickster_cloak",
+        "item_dc_havoc_hammer",
+        "item_dc_timeless_relic",
+        "item_dc_trident",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_ursa",
+      "label": "熊战士",
+      "items": [
+        "item_bfury",
+        "item_mjollnir",
+        "item_greater_crit",
+        "item_butterfly",
+        "item_satanic",
+        "item_skadi",
+        "item_moon_shard",
+        "item_swift_blink",
+        "item_sange_and_yasha",
+        "item_harpoon",
+        "item_black_king_bar",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_berserkers_sabatons",
+        "item_falcon_blade",
+        "item_wind_waker",
+        "item_ristuls_devotion",
+        "item_treads_of_ermacor",
+        "item_dc_penta_edged_sword",
+        "item_dc_paladin_sword",
+        "item_dc_spell_prism",
+        "item_dc_giants_ring",
+        "item_slippers_of_the_abyss",
+        "item_dc_elven_tunic",
+        "item_watchers_gaze",
+        "item_dc_apex",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_oracle",
+      "label": "神谕者",
+      "items": [
+        "item_dc_boots_of_bearing",
+        "item_guardian_greaves",
+        "item_octarine_core",
+        "item_wind_waker",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_black_king_bar",
+        "item_caduceus",
+        "item_arcane_blink",
+        "item_ethereal_blade",
+        "item_crellas_crozier",
+        "item_bloodstone",
+        "item_shivas_guard",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_trickster_cloak",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_telescope",
+        "item_dc_trident",
+        "item_dc_khanda",
+        "item_dc_paladin_sword",
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_keeper_of_the_light",
+      "label": "光之守卫",
+      "items": [
+        "item_dc_boots_of_bearing",
+        "item_guardian_greaves",
+        "item_octarine_core",
+        "item_wind_waker",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_black_king_bar",
+        "item_arcane_blink",
+        "item_crellas_crozier",
+        "item_ristuls_devotion",
+        "item_bloodstone",
+        "item_shivas_guard",
+        "item_gungir",
+        "item_starforge",
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_trickster_cloak",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_force_boots",
+        "item_dc_telescope",
+        "item_dc_trident",
+        "item_dc_paladin_sword",
+        "item_dc_devils_will",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_windrunner",
+      "label": "风行者",
+      "items": [
+        "item_mjollnir",
+        "item_greater_crit",
+        "item_hurricane_pike",
+        "item_octarine_core",
+        "item_monkey_king_bar",
+        "item_satanic",
+        "item_black_king_bar",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_swift_blink",
+        "item_moon_shard",
+        "item_hydras_breath",
+        "item_skadi",
+        "item_wind_waker",
+        "item_starforge",
+        "item_treads_of_ermacor",
+        "item_dc_ballista",
+        "item_dc_trickster_cloak",
+        "item_dc_spell_prism",
+        "item_dc_paladin_sword",
+        "item_watchers_gaze",
+        "item_dc_trident",
+        "item_dc_princes_knife",
+        "item_dc_apex",
+        "item_dc_vindicators_axe",
+        "item_dc_elven_tunic"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_mars",
+      "label": "玛尔斯",
+      "items": [
+        "item_shivas_guard",
+        "item_assault",
+        "item_black_king_bar",
+        "item_overwhelming_blink",
+        "item_sange_and_yasha",
+        "item_harpoon",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_berserkers_sabatons",
+        "item_wind_waker",
+        "item_satanic",
+        "item_ristuls_devotion",
+        "item_treads_of_ermacor",
+        "item_dc_penta_edged_sword",
+        "item_dc_havoc_hammer",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_dc_timeless_relic",
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_dawnbreaker",
+      "label": "破晓辰星",
+      "items": [
+        "item_desolator",
+        "item_black_king_bar",
+        "item_greater_crit",
+        "item_assault",
+        "item_guardian_greaves",
+        "item_shivas_guard",
+        "item_overwhelming_blink",
+        "item_harpoon",
+        "item_sange_and_yasha",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_satanic",
+        "item_berserkers_sabatons",
+        "item_ristuls_devotion",
+        "item_monkey_king_bar",
+        "item_treads_of_ermacor",
+        "item_dc_penta_edged_sword",
+        "item_dc_havoc_hammer",
+        "item_dc_elven_tunic",
+        "item_dc_paladin_sword",
+        "item_dc_giants_ring",
+        "item_dc_spell_prism",
+        "item_dc_timeless_relic",
+        "item_dc_minotaur_horn",
+        "item_dc_vermillion_robe",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_dc_vindicators_axe"
+      ]
+    },
+    {
+      "id": "npc_dota_hero_bex",
+      "label": "贝格至友",
+      "items": [
+        "item_guardian_greaves",
+        "item_crellas_crozier",
+        "item_octarine_core",
+        "item_bloodstone",
+        "item_shivas_guard",
+        "item_arcane_blink",
+        "item_overwhelming_blink",
+        "item_wind_waker",
+        "item_black_king_bar",
+        "item_assault",
+        "item_ultimate_scepter",
+        "item_aghanims_shard",
+        "item_dc_boots_of_bearing",
+        "item_ristuls_devotion",
+        "item_starforge",
+        "item_radiance",
+        "item_wand_of_the_brine",
+        "item_necronomicon_4",
+        "item_dc_havoc_hammer",
+        "item_dc_paladin_sword",
+        "item_dc_timeless_relic",
+        "item_dc_spell_prism",
+        "item_dc_trickster_cloak",
+        "item_dc_force_boots",
+        "item_dc_apex",
+        "item_dc_arcanists_armor",
+        "item_treads_of_ermacor",
+        "item_dc_devils_will",
+        "item_dc_trident"
+      ]
+    }
+  ],
+  "enhancementSlotCount": {
+    "item_aether_lens": 2,
+    "item_ancient_janggo": 3,
+    "item_arcane_blink": 2,
+    "item_arcane_boots": 3,
+    "item_armlet": 3,
+    "item_assault": 3,
+    "item_belt_of_strength": 1,
+    "item_berserkers_sabatons": 6,
+    "item_bfury": 5,
+    "item_black_king_bar": 2,
+    "item_blade_of_alacrity": 1,
+    "item_blades_of_attack": 1,
+    "item_blight_stone": 1,
+    "item_blink": 1,
+    "item_blitz_knuckles": 1,
+    "item_bloodstone": 6,
+    "item_bloodthorn": 7,
+    "item_boots": 1,
+    "item_boots_of_bearing": 7,
+    "item_boots_of_elves": 1,
+    "item_bracer": 2,
+    "item_broadsword": 1,
+    "item_buckler": 1,
+    "item_butterfly": 3,
+    "item_caduceus": 5,
+    "item_chainmail": 1,
+    "item_chasm_stone": 1,
+    "item_circlet": 1,
+    "item_claymore": 1,
+    "item_cloak": 1,
+    "item_consecrated_wraps": 3,
+    "item_crellas_crozier": 4,
+    "item_crimson_guard": 4,
+    "item_crown": 1,
+    "item_cyclone": 3,
+    "item_dagon": 3,
+    "item_dagon_2": 3,
+    "item_dagon_3": 3,
+    "item_dagon_4": 3,
+    "item_dagon_5": 3,
+    "item_demon_edge": 1,
+    "item_desolator": 3,
+    "item_devastator": 5,
+    "item_diadem": 1,
+    "item_dragon_lance": 2,
+    "item_eagle": 1,
+    "item_echo_sabre": 3,
+    "item_energy_booster": 1,
+    "item_ethereal_blade": 2,
+    "item_falcon_blade": 3,
+    "item_fluffy_hat": 1,
+    "item_force_staff": 2,
+    "item_gauntlets": 1,
+    "item_ghost": 1,
+    "item_glimmer_cape": 2,
+    "item_gloves": 1,
+    "item_greater_crit": 3,
+    "item_guardian_greaves": 5,
+    "item_gungir": 4,
+    "item_harpoon": 5,
+    "item_headdress": 1,
+    "item_helm_of_iron_will": 1,
+    "item_hurricane_pike": 4,
+    "item_hydras_breath": 5,
+    "item_hyperstone": 1,
+    "item_kaya": 2,
+    "item_kaya_and_sange": 4,
+    "item_lesser_crit": 2,
+    "item_lifesteal": 1,
+    "item_maelstrom": 2,
+    "item_mage_slayer": 5,
+    "item_manta": 3,
+    "item_mantle": 1,
+    "item_mask_of_madness": 2,
+    "item_mekansm": 2,
+    "item_meteor_hammer": 3,
+    "item_mithril_hammer": 1,
+    "item_mjollnir": 3,
+    "item_monkey_king_bar": 3,
+    "item_moon_shard": 2,
+    "item_mystic_staff": 1,
+    "item_null_talisman": 2,
+    "item_oblivion_staff": 3,
+    "item_octarine_core": 4,
+    "item_ogre_axe": 1,
+    "item_orb_of_frost": 1,
+    "item_orb_of_venom": 1,
+    "item_orchid": 4,
+    "item_overwhelming_blink": 2,
+    "item_pavise": 3,
+    "item_pers": 2,
+    "item_phase_boots": 3,
+    "item_phylactery": 3,
+    "item_pipe": 3,
+    "item_platemail": 1,
+    "item_point_booster": 1,
+    "item_power_treads": 3,
+    "item_quarterstaff": 1,
+    "item_quelling_blade": 1,
+    "item_radiance": 2,
+    "item_reaver": 1,
+    "item_refresher": 2,
+    "item_relic": 1,
+    "item_ring_of_basilius": 1,
+    "item_ring_of_health": 1,
+    "item_ring_of_protection": 1,
+    "item_ring_of_regen": 1,
+    "item_ring_of_tarrasque": 1,
+    "item_ristuls_devotion": 6,
+    "item_robe": 1,
+    "item_rod_of_atos": 2,
+    "item_sange": 2,
+    "item_sange_and_yasha": 4,
+    "item_satanic": 3,
+    "item_shadow_amulet": 1,
+    "item_shawl": 1,
+    "item_shivas_guard": 3,
+    "item_skadi": 3,
+    "item_slippers": 1,
+    "item_sobi_mask": 1,
+    "item_solar_crest": 5,
+    "item_soul_booster": 3,
+    "item_soul_ring": 3,
+    "item_specialists_array": 2,
+    "item_splintmail": 1,
+    "item_staff_of_wizardry": 1,
+    "item_starforge": 4,
+    "item_swift_blink": 2,
+    "item_talisman_of_evasion": 1,
+    "item_tiara_of_selemene": 1,
+    "item_tranquil_boots": 3,
+    "item_ultimate_orb": 1,
+    "item_ultimate_scepter": 4,
+    "item_vanguard": 2,
+    "item_veil_of_discord": 3,
+    "item_vitality_booster": 1,
+    "item_vladmir": 4,
+    "item_void_stone": 1,
+    "item_voodoo_mask": 1,
+    "item_wind_lace": 1,
+    "item_wind_waker": 4,
+    "item_witch_blade": 4,
+    "item_wizard_hat": 1,
+    "item_wraith_band": 2,
+    "item_yasha": 2,
+    "item_yasha_and_kaya": 4,
+    "item_broom_handle": 2,
+    "item_dc_apex": 5,
+    "item_dc_arcanists_armor": 7,
+    "item_dc_ballista": 4,
+    "item_dc_boots_of_bearing": 7,
+    "item_dc_devils_will": 3,
+    "item_dc_elven_tunic": 5,
+    "item_dc_enchanted_quiver": 2,
+    "item_dc_fairy_trinket": 2,
+    "item_dc_force_boots": 5,
+    "item_dc_giants_ring": 3,
+    "item_dc_grove_bow": 3,
+    "item_dc_havoc_hammer": 3,
+    "item_dc_keen_optic": 2,
+    "item_dc_khanda": 5,
+    "item_dc_minotaur_horn": 5,
+    "item_dc_ogre_seal_totem": 1,
+    "item_dc_paladin_sword": 4,
+    "item_dc_penta_edged_sword": 4,
+    "item_dc_princes_knife": 8,
+    "item_dc_quickening_charm": 2,
+    "item_dc_spell_prism": 3,
+    "item_dc_telescope": 5,
+    "item_dc_timeless_relic": 3,
+    "item_dc_tranquil_boots": 3,
+    "item_dc_trickster_cloak": 7,
+    "item_dc_trident": 6,
+    "item_dc_vambrace": 4,
+    "item_dc_vermillion_robe": 6,
+    "item_dc_vindicators_axe": 5,
+    "item_necronomicon": 2,
+    "item_necronomicon_2": 2,
+    "item_necronomicon_3": 2,
+    "item_necronomicon_4": 2,
+    "item_pelt_of_the_old_wolf": 3,
+    "item_slippers_of_the_abyss": 6,
+    "item_treads_of_ermacor": 7,
+    "item_vampire_fangs": 2,
+    "item_wand_of_the_brine": 3,
+    "item_watchers_gaze": 4
+  },
+  "details": {
+    "item_boots_of_bearing": {
+      "cost": 4225,
+      "effects": [
+        {
+          "title": "主动：坚韧",
+          "text": "为周围友军提供+50攻速加成和+15%移动速度加成，持续6秒。而且最初1.5秒友军不受减速效果影响。\n\n作用范围：1200"
+        },
+        {
+          "title": "被动：迅捷光环",
+          "text": "为周围友军提供15移动速度和2.5点/秒生命恢复。\n\n作用范围：1200\n多个鞋类物品提供的移动速度加成不叠加。\n\n不同英雄拥有的宽容之靴施加的坚韧可以叠加。"
+        }
+      ],
+      "lore": "这双华丽的靴子是为一个古代的先驱打造，是他率先敢于将石堂城的荣光散播到国土的初始边界之外。",
+      "stats": [
+        {
+          "label": "力量",
+          "value": "+8"
+        },
+        {
+          "label": "智力",
+          "value": "0"
+        },
+        {
+          "label": "移动速度",
+          "value": "+65"
+        },
+        {
+          "label": "生命恢复",
+          "value": "+18"
+        }
+      ]
+    },
+    "item_consecrated_wraps": {
+      "cost": 2600,
+      "effects": [
+        {
+          "title": "被动：神圣化",
+          "text": "每4秒获得一点能量，最多为3点。获得一点能量时，移动速度提升15%，持续5秒。\n\n只要受到伤害，所有能量都会被消耗，并获得全伤害护盾，持续5秒，每点能量可以吸收120点伤害（最高为360点）。"
+        }
+      ],
+      "notes": [
+        "受到来自玩家控制来源或肉山的伤害后4秒内无法获得能量。",
+        "对自身的伤害和生命流失伤害无法移除能量。",
+        "移动速度加成效果不会叠加。"
+      ],
+      "stats": [
+        {
+          "label": "魔法抗性",
+          "value": "+12%"
+        },
+        {
+          "label": "全属性",
+          "value": "+5"
+        },
+        {
+          "label": "生命值",
+          "value": "+250"
+        }
+      ]
+    },
+    "item_guardian_greaves": {
+      "cost": 4350,
+      "effects": [
+        {
+          "title": "主动：修复",
+          "text": "使周围友军回复325点生命和200点魔法，并移除施法者身上大部分的负面效果。\n\n作用范围：1200\n驱散类型：弱驱散"
+        },
+        {
+          "title": "被动：卫士光环",
+          "text": "为周围友军提供2.5点/秒生命恢复和1.5点/秒魔法恢复。\n\n作用范围：1200\n多个鞋类物品提供的移动速度加成不叠加。\n\n不同英雄拥有的卫士胫甲施加的修复治疗可以叠加。"
+        }
+      ],
+      "lore": "为了向全能之神致敬所打造的众多圣器之一。",
+      "notes": [
+        "卫士胫甲的冷却时间内回复不能作用于已经被修复或梅肯斯姆的回复作用过的单位。"
+      ],
+      "stats": [
+        {
+          "label": "移动速度",
+          "value": "+55"
+        },
+        {
+          "label": "护甲",
+          "value": "+5"
+        },
+        {
+          "label": "魔法值",
+          "value": "+150"
+        },
+        {
+          "label": "魔法恢复",
+          "value": "+1"
+        }
+      ]
+    },
+    "item_hydras_breath": {
+      "cost": 5900,
+      "effects": [
+        {
+          "title": "被动：瘴毒",
+          "text": "攻击会使目标中毒，每秒造成目标0%最大生命值的魔法伤害，持续3秒。"
+        },
+        {
+          "title": "被动：多头一体",
+          "text": "远程攻击有30%的概率向非原攻击目标的前方120度角内、攻击距离+150距离内的最多3个附近敌人发射额外弹道。额外弹道造成20 + 75%普通攻击伤害，并且不会触发瘴毒除外的击中效果。主攻击造成20 + 100%普通攻击伤害。"
+        }
+      ],
+      "notes": [
+        "来自魔龙枪和升级物品的攻击距离加成不会叠加。",
+        "幻象的攻击不会触发此效果。"
+      ],
+      "stats": [
+        {
+          "label": "力量",
+          "value": "+15"
+        },
+        {
+          "label": "敏捷",
+          "value": "+30"
+        },
+        {
+          "label": "攻击力",
+          "value": "+25"
+        },
+        {
+          "label": "攻击距离（仅远程）",
+          "value": "+150"
+        }
+      ]
+    },
+    "item_mekansm": {
+      "cost": 1775,
+      "effects": [
+        {
+          "title": "主动：回复",
+          "text": "为1200范围内友方单位回复250点生命值。"
+        },
+        {
+          "title": "被动：梅肯斯姆光环",
+          "text": "提升1200范围内友方单位2.5点/秒生命恢复。\n\n不同英雄拥有的梅肯斯姆施加的回复治疗可以叠加。"
+        }
+      ],
+      "lore": "各种散件不知是怎样完美地组合起来，形成了散发着光芒的珠宝。",
+      "notes": [
+        "梅肯斯姆的冷却时间内回复不能作用于已经被回复或卫士胫甲的修复作用过的单位。",
+        "多个梅肯斯姆光环效果不会叠加。"
+      ],
+      "stats": [
+        {
+          "label": "护甲",
+          "value": "+5"
+        }
+      ]
+    },
+    "item_meteor_hammer": {
+      "cost": 2750,
+      "effects": [
+        {
+          "title": "主动：陨星锤",
+          "text": "持续施法 - 经过1秒持续施法，0.5秒后召唤一颗流星，打击400范围内敌人，造成0.75秒眩晕和150点冲击伤害。持续造成60点每秒伤害，持续6秒。\n\n非建筑单位还会被减速15%，持续6秒。\n\n对建筑造成75%伤害。"
+        }
+      ],
+      "lore": "一柄带有魔力的战锤，铸造所用的金属发掘自被流星雨摧毁的村庄废墟之内。",
+      "stats": [
+        {
+          "label": "力量",
+          "value": "+6"
+        },
+        {
+          "label": "敏捷",
+          "value": "+6"
+        },
+        {
+          "label": "智力",
+          "value": "+22"
+        },
+        {
+          "label": "技能增强",
+          "value": "+6%"
+        },
+        {
+          "label": "魔法恢复增强",
+          "value": "+20%"
+        }
+      ]
+    },
+    "item_pavise": {
+      "cost": 1250,
+      "effects": [
+        {
+          "title": "主动：保护",
+          "text": "对友军施放后施加可以吸收250点物理伤害的护盾 。持续时间：7秒。\n\n不同英雄拥有的长盾和炎阳纹章施加的护盾可以叠加。"
+        }
+      ],
+      "lore": "一位树敌过多的巫师设计之物。",
+      "stats": [
+        {
+          "label": "护甲",
+          "value": "+3"
+        },
+        {
+          "label": "魔法值",
+          "value": "+175"
+        },
+        {
+          "label": "生命值",
+          "value": "+175"
+        }
+      ]
+    },
+    "item_radiance": {
+      "cost": 4700,
+      "effects": [
+        {
+          "title": "开关：辉耀灼烧",
+          "text": "开启后，辉耀灼烧每秒对敌军造成60点魔法伤害。幻象每秒造成35点魔法伤害。\n\n作用范围：650\n\n不同英雄拥有的辉耀施加的辉耀灼烧可以叠加。"
+        }
+      ],
+      "lore": "一把神圣的武器，剑身的耀眼光芒能将敌人化为灰烬。",
+      "stats": [
+        {
+          "label": "攻击力",
+          "value": "+55"
+        },
+        {
+          "label": "闪避",
+          "value": "+25%"
+        }
+      ]
+    },
+    "item_shivas_guard": {
+      "cost": 4500,
+      "effects": [
+        {
+          "title": "主动：极寒冲击",
+          "text": "发出一道寒冷的波动，对敌人造成225点魔法伤害并减速-30%，持续4秒。\n\n作用范围：840"
+        },
+        {
+          "title": "被动：霜冷光环",
+          "text": "降低所有敌人-40攻击速度。\n\n作用范围：1200"
+        }
+      ],
+      "lore": "据说曾经属于某位女神，至今仍保持大部分神力。",
+      "notes": [
+        "极寒冲击的扩张速度为400，最大半径为840。",
+        "极寒冲击将以施放者为中心。",
+        "来自魔龙枪和升级物品的攻击距离加成不会叠加。",
+        "多个裂隙之石或升级物品的作用范围加成不会叠加。"
+      ],
+      "stats": [
+        {
+          "label": "生命恢复",
+          "value": "0"
+        },
+        {
+          "label": "护甲",
+          "value": "+17"
+        },
+        {
+          "label": "作用范围",
+          "value": "+60"
+        }
+      ]
+    },
+    "item_solar_crest": {
+      "cost": 2575,
+      "effects": [
+        {
+          "title": "主动：日耀",
+          "text": "对友军施放可以提供5点护甲，60攻击速度，15%移动速度和350点生命的物理伤害护盾。\n\n对自身施放时护甲、移动速度和攻击速度加成为50%效果。\n\n持续时间：7\n\n不同英雄拥有的炎阳纹章施加的日耀效果可以叠加，与长盾施加的护盾也能叠加。"
+        }
+      ],
+      "lore": "为了纪念炎日天空所打造的护符。",
+      "notes": [
+        "与长盾共享冷却时间。"
+      ],
+      "stats": [
+        {
+          "label": "护甲",
+          "value": "+7"
+        },
+        {
+          "label": "全属性",
+          "value": "0"
+        },
+        {
+          "label": "移动速度",
+          "value": "+25"
+        },
+        {
+          "label": "魔法值",
+          "value": "+200"
+        },
+        {
+          "label": "生命值",
+          "value": "+200"
+        }
+      ]
+    },
+    "item_starforge": {
+      "cost": 6000,
+      "effects": [
+        {
+          "title": "主动：陨星锤",
+          "text": "持续施法 - 经过1秒持续施法，0.5秒后召唤一颗流星，打击400范围内敌人，造成0.75秒眩晕和300点冲击伤害。持续造成60点每秒伤害，持续6秒。\n\n非建筑单位被减速15%，持续6秒。\n\n对建筑造成75%伤害。"
+        },
+        {
+          "title": "被动：天界光耀",
+          "text": "你的任意控制效果在敌方单位身上结束后，他们会被烧灼，受到60点每秒伤害，移动速度减缓 15%，持续3秒。\n你的任何技能或物品都能触发天界光耀。\n天界光耀和陨星锤的烧灼效果叠加。"
+        }
+      ],
+      "notes": [
+        "天界光耀可由以下控制效果触发：眩晕、妖术、蛊惑、龙卷风、嘲讽、恐惧、睡眠和放逐。"
+      ],
+      "stats": [
+        {
+          "label": "力量",
+          "value": "+24"
+        },
+        {
+          "label": "敏捷",
+          "value": "+24"
+        },
+        {
+          "label": "智力",
+          "value": "+40"
+        },
+        {
+          "label": "技能增强",
+          "value": "+6%"
+        },
+        {
+          "label": "魔法恢复增强",
+          "value": "+20%"
+        }
+      ]
+    }
+  }
+}

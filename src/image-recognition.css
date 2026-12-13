@@ -1,0 +1,99 @@
+.search-tools { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.search-tools .search { flex: 1; }
+
+.image-search-button, .recognition-toolbar button, .recognition-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #65434f;
+  border-radius: 8px;
+  background: #352630;
+  color: #f1caca;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.image-search-button { height: 46px; padding: 0 10px; }
+.image-search-button:hover, .recognition-toolbar button:hover, .recognition-footer button:hover { border-color: #be756f; background: #503240; }
+
+.recognition-dialog {
+  width: min(610px, calc(100vw - 28px));
+  max-height: min(780px, calc(100dvh - 26px));
+  padding: 0;
+  color: #f2e5ed;
+  background: #241c27;
+  border: 1px solid #674b5b;
+  border-radius: 12px;
+  box-shadow: 0 18px 70px #09070bd9;
+  overflow: hidden;
+}
+.recognition-dialog[open] { display: flex; flex-direction: column; }
+.recognition-dialog::backdrop { background: #0c090dc9; }
+.recognition-heading, .recognition-toolbar, .recognition-body, .recognition-footer { padding-inline: 17px; }
+.recognition-heading { display: flex; justify-content: space-between; gap: 10px; align-items: start; padding-top: 15px; }
+.recognition-heading h2 { margin: 0; font-size: 20px; }
+.recognition-heading p { margin: 6px 0 0; color: #cdbcc9; font-size: 12px; line-height: 1.5; }
+.recognition-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 7px;
+  color: #eacdd5;
+  background: #3c2b38;
+}
+.recognition-close:hover { background: #5c3946; }
+.recognition-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-block: 13px; }
+.recognition-toolbar button, .recognition-footer button { min-height: 34px; padding: 6px 10px; }
+.recognition-toolbar small { color: #bdaab8; font-size: 11px; }
+.recognition-toolbar button:disabled, .recognition-footer button:disabled { opacity: .45; cursor: default; }
+.recognition-body { min-height: 0; overflow-y: auto; scrollbar-color: #715363 #271f29; }
+.recognition-preview { display: block; max-width: 100%; max-height: 170px; object-fit: contain; margin: 0 auto 12px; border-radius: 6px; }
+.recognition-status, .recognition-error { margin: 5px 0 13px; color: #e8bd8c; line-height: 1.5; font-size: 12px; }
+.recognition-list { margin: 0; padding: 0; list-style: none; }
+.recognition-entry { border-top: 1px solid #453343; }
+.recognition-row { display: flex; align-items: center; gap: 9px; min-height: 49px; padding: 5px 0; }
+.recognition-row input[type="checkbox"] { accent-color: #e48a83; }
+.recognition-row .item-icon, .recognition-crop { width: 43px; height: 32px; border-radius: 4px; flex: 0 0 auto; }
+.recognition-crop { display: grid; place-items: center; position: relative; overflow: hidden; background: #3a2a39; color: #c0a8b7; }
+.recognition-crop img { position: absolute; max-width: none; }
+.recognition-row-name { flex: 1; min-width: 0; display: grid; gap: 3px; font-size: 13px; }
+.recognition-row-name strong { overflow-wrap: anywhere; }
+.recognition-row-name small { font-size: 11px; }
+.recognition-success { color: #92d0c7; }
+.recognition-pending { color: #ecc08b; }
+.recognition-link { padding: 6px 7px; border: 0; border-radius: 5px; background: transparent; color: #efb8b1; font-size: 12px; }
+.recognition-link:hover { background: #4a3343; }
+.recognition-manual { margin: 5px 0 7px; }
+.recognition-replacement { display: grid; gap: 3px; padding: 0 0 8px 27px; }
+.recognition-replacement input { min-width: 0; padding: 7px 9px; border: 1px solid #694856; border-radius: 6px; color: #fff0ef; background: #1b151f; }
+.recognition-replacement button:not(.recognition-link) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 7px;
+  color: #ecdde6;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+}
+.recognition-replacement button:hover { background: #483345; }
+.recognition-replacement small { margin-left: auto; color: #e5b77f; }
+.recognition-replacement p { margin: 4px; color: #bbaab7; font-size: 11px; }
+.recognition-replacement .recognition-link { justify-self: start; }
+.recognition-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #493747; padding-block: 12px; }
+.recognition-footer span { color: #cfbbc8; font-size: 12px; }
+.recognition-footer button { background: #573343; border-color: #9f585f; font-weight: 600; }
+
+@media (max-width: 780px) {
+  .search-tools { grid-row: 2; grid-column: 1 / -1; }
+  .image-search-button { height: 42px; }
+}
+
+@media (max-width: 370px) {
+  .image-search-button span { display: none; }
+}

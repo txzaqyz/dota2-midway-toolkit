@@ -1,0 +1,33 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+.cache/
+.dota-source/
+*.vpk
+*.tsbuildinfo
+*.log
+*.tmp
+*.bak
+*.swp
+tmp/
+temp/
+
+# 本机配置和凭证
+.env
+.env.*
+!.env.example
+*.local
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 编辑器和操作系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

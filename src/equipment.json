@@ -1,0 +1,7857 @@
+{
+  "meta": {
+    "patch": "7.42a",
+    "build": "7026",
+    "sourceRevision": "11333096",
+    "sourceHashes": {
+      "itemSource": "0096b9d08b",
+      "shopSource": "00fa400562",
+      "languageSource": "0022742816",
+      "itemIdSource": "00effb9cca"
+    },
+    "source": "client-vpk"
+  },
+  "items": {
+    "item_abyssal_blade": {
+      "id": 208,
+      "name": "item_abyssal_blade",
+      "label": "深渊之刃",
+      "icon": "abyssal_blade",
+      "scroll": false,
+      "details": {
+        "cost": 6150,
+        "effects": [
+          {
+            "title": "主动：强击",
+            "text": "击晕一个敌方目标，持续1.6秒。\n\n无视减益免疫。"
+          },
+          {
+            "title": "被动：重击",
+            "text": "近战英雄攻击时有25%的概率击晕目标1.2秒，并额外造成120点物理伤害。远程英雄的击晕概率为10%。"
+          }
+        ],
+        "lore": "深渊指挥官的失落宝剑，能够轻易刺穿敌人的灵魂。",
+        "notes": [
+          "眩晕的施法距离与近战单位的攻击距离相同。",
+          "不与其他重击效果叠加，并且幻象、米波的克隆体和天穹守望者的风暴双雄不继承重击效果。",
+          "以下英雄无法触发该物品的重击效果：裂魂人，虚空假面，斯拉达和双钗模式下的凯。",
+          "来自魔龙枪和升级物品的攻击距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+35"
+          },
+          {
+            "label": "力量",
+            "value": "+30"
+          },
+          {
+            "label": "敏捷",
+            "value": "+15"
+          },
+          {
+            "label": "攻击距离（仅近战）",
+            "value": "+25"
+          }
+        ]
+      }
+    },
+    "item_aeon_disk": {
+      "id": 256,
+      "name": "item_aeon_disk",
+      "label": "永恒之盘",
+      "icon": "aeon_disk",
+      "scroll": false,
+      "details": {
+        "cost": 3000,
+        "effects": [
+          {
+            "title": "被动：强断连招",
+            "text": "当受到伤害并且生命值低于70%时，会对英雄施加强驱散效果，并且获得2.5秒的加成状态，提供+75%状态抗性，并且所有受到和造成的伤害全部归零。只有来自玩家的伤害才会触发。每次触发后冷却时间都会增加。\n\n驱散类型：强驱散"
+          }
+        ],
+        "lore": "一件多年以前被偷偷运出象牙孵巢的强力宝物。很多人都相信了这个说法。",
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+250"
+          },
+          {
+            "label": "魔法值",
+            "value": "+300"
+          },
+          {
+            "label": "冷却时间",
+            "value": "105 / 125 / 145 / 165"
+          }
+        ]
+      }
+    },
+    "item_aether_lens": {
+      "id": 232,
+      "name": "item_aether_lens",
+      "label": "以太透镜",
+      "icon": "aether_lens",
+      "scroll": false,
+      "details": {
+        "cost": 2100,
+        "lore": "这件礼物上点缀着行将就木的法师拼着最后一口气说出的咒语，被赠予他体弱多病的儿子。",
+        "notes": [
+          "以太透镜和达贡之神力提供的施法距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "魔法值",
+            "value": "+300"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+2.5"
+          },
+          {
+            "label": "施法距离",
+            "value": "+200"
+          }
+        ]
+      }
+    },
+    "item_ancient_janggo": {
+      "id": 185,
+      "name": "item_ancient_janggo",
+      "label": "韧鼓",
+      "icon": "ancient_janggo",
+      "scroll": false,
+      "details": {
+        "cost": 1625,
+        "effects": [
+          {
+            "title": "主动：坚韧",
+            "text": "为周围友军提供+35攻速加成和+13%移动速度加成，持续6秒。\n\n作用范围：1200"
+          },
+          {
+            "title": "被动：迅捷光环",
+            "text": "为周围友军提供15移动速度和2.5点/秒生命恢复。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "在危难时刻能鼓舞周围人士气的遗物。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+8"
+          },
+          {
+            "label": "智力",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    "item_arcane_blink": {
+      "id": 604,
+      "name": "item_arcane_blink",
+      "label": "秘奥闪光",
+      "icon": "arcane_blink",
+      "scroll": false,
+      "details": {
+        "cost": 6800,
+        "effects": [
+          {
+            "title": "主动：秘奥闪光",
+            "text": "传送到最远1400距离的位置。\n\n传送后回复250点生命和100点魔法。\n\n受到来自敌方英雄或肉山的攻击时，秘奥闪光将在3秒内无法使用。"
+          }
+        ],
+        "lore": "让人精神焕发的工具，可以帮忙分担施展奥术耗费的精力。",
+        "notes": [
+          "快速点击两次会将自己往己方泉水方向传送。"
+        ],
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+25"
+          }
+        ]
+      }
+    },
+    "item_arcane_boots": {
+      "id": 180,
+      "name": "item_arcane_boots",
+      "label": "奥术鞋",
+      "icon": "arcane_boots",
+      "scroll": false,
+      "details": {
+        "cost": 1500,
+        "effects": [
+          {
+            "title": "主动：补充",
+            "text": "回复英雄周围友方单位150点魔法。\n\n作用范围：1200"
+          },
+          {
+            "title": "被动：王者光环",
+            "text": "提升友方单位1点/秒魔法恢复。\n\n作用范围：1200\n多个鞋类物品提供的移动速度加成不叠加。"
+          }
+        ],
+        "lore": "装备这种鞋子的法师在战斗中值得重视。",
+        "notes": [
+          "米波的克隆体不能使用。"
+        ],
+        "stats": [
+          {
+            "label": "移动速度",
+            "value": "+50"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+0.25"
+          },
+          {
+            "label": "魔法值",
+            "value": "+150"
+          }
+        ]
+      }
+    },
+    "item_armlet": {
+      "id": 151,
+      "name": "item_armlet",
+      "label": "莫尔迪基安的臂章",
+      "icon": "armlet",
+      "scroll": false,
+      "details": {
+        "cost": 2500,
+        "effects": [
+          {
+            "title": "开关：邪恶之力",
+            "text": "开启后邪恶之力将提供+35点攻击力、+25点力量和+4点护甲，但每秒失去45点生命值。\n\n开启邪恶之力后生命流失并不会导致死亡，关闭邪恶之力后力量降低也不会导致死亡。"
+          }
+        ],
+        "lore": "暴徒们首选的武器，持有者牺牲自己的生命能量来获得巨大力量。",
+        "notes": [
+          "力量值的变化会影响血量上限和当前生命值，但是不会致死。",
+          "力量的增加将在0.6秒内完成。",
+          "开启或关闭邪恶之力并不会打断持续施法。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+15"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+25"
+          },
+          {
+            "label": "护甲",
+            "value": "+6"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+5"
+          }
+        ]
+      }
+    },
+    "item_assault": {
+      "id": 112,
+      "name": "item_assault",
+      "label": "强袭胸甲",
+      "icon": "assault",
+      "scroll": false,
+      "details": {
+        "cost": 5125,
+        "effects": [
+          {
+            "title": "被动：强袭光环",
+            "text": "附近友军单位和建筑提升30攻击速度和5点护甲，削弱附近敌军-5点护甲。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "在三途川的深处锻造而成，这件地狱盔甲能提高整支军队的护甲和攻击速度。",
+        "stats": [
+          {
+            "label": "攻击速度",
+            "value": "+30"
+          },
+          {
+            "label": "护甲",
+            "value": "+10"
+          }
+        ]
+      }
+    },
+    "item_basher": {
+      "id": 143,
+      "name": "item_basher",
+      "label": "碎颅锤",
+      "icon": "basher",
+      "scroll": false,
+      "details": {
+        "cost": 2875,
+        "effects": [
+          {
+            "title": "被动：重击",
+            "text": "近战英雄的攻击有25%的概率击晕目标1.2秒并额外造成100点物理伤害。远程英雄的击晕概率为10%。"
+          }
+        ],
+        "lore": "用对了地方会让人闻风丧胆的武器，千万不要低估这把大槌粉碎对手防御的能力。",
+        "notes": [
+          "不与其他击晕类技能叠加。",
+          "以下英雄无法触发该物品的重击效果：裂魂人，虚空假面，斯拉达和双钗模式下的凯。",
+          "幻象、米波的克隆体和天穹守望者的风暴双雄不继承重击效果。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+30"
+          },
+          {
+            "label": "力量",
+            "value": "+10"
+          }
+        ]
+      }
+    },
+    "item_belt_of_strength": {
+      "id": 17,
+      "name": "item_belt_of_strength",
+      "label": "力量腰带",
+      "icon": "belt_of_strength",
+      "scroll": false,
+      "details": {
+        "cost": 450,
+        "lore": "提高活力的重要配件。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+6"
+          }
+        ]
+      }
+    },
+    "item_berserkers_sabatons": {
+      "id": 1953,
+      "name": "item_berserkers_sabatons",
+      "label": "莫尔迪基安的护足",
+      "icon": "berserkers_sabatons",
+      "scroll": false,
+      "details": {
+        "cost": 5950,
+        "effects": [
+          {
+            "title": "开关：莫尔迪基安之誓",
+            "text": "开启后将提供+40点攻击力、+30点力量和+5点护甲，并且可以穿过单位，转身速度更快，近战英雄提升20%移动速度，远程英雄提升10%移动速度。另外提供最多40%减速抗性，随当前生命值的百分比减少而下降。每秒失去45点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
+          }
+        ],
+        "stats": [
+          {
+            "label": "移动速度（远程英雄）",
+            "value": "+45"
+          },
+          {
+            "label": "移动速度（近战英雄）",
+            "value": "+55"
+          },
+          {
+            "label": "攻击力",
+            "value": "+40"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+30"
+          },
+          {
+            "label": "护甲",
+            "value": "+10"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+5"
+          }
+        ]
+      }
+    },
+    "item_bfury": {
+      "id": 145,
+      "name": "item_bfury",
+      "label": "狂战斧",
+      "icon": "bfury",
+      "scroll": false,
+      "details": {
+        "cost": 3900,
+        "effects": [
+          {
+            "title": "主动：砍伐",
+            "text": "砍伐一根指定树木。"
+          },
+          {
+            "title": "被动：压制",
+            "text": "对非英雄单位进行物理攻击会造成额外伤害，近战英雄为10点，远程英雄为5点。"
+          },
+          {
+            "title": "被动：分裂",
+            "text": "普通攻击时对目标周围最远650距离的锥形区域内敌人造成60%物理伤害。对非英雄单位造成40%物理伤害。（仅近战有效）"
+          }
+        ],
+        "lore": "握着这把强大的斧头可以一次砍倒一片敌人。",
+        "notes": [
+          "分裂伤害无视减益免疫。",
+          "如果存在多个分裂效果，每个分裂的伤害都会单独计算。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+50"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+7.5"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+2.75"
+          }
+        ]
+      }
+    },
+    "item_black_king_bar": {
+      "id": 116,
+      "name": "item_black_king_bar",
+      "label": "黑皇杖",
+      "icon": "black_king_bar",
+      "scroll": false,
+      "details": {
+        "cost": 4050,
+        "effects": [
+          {
+            "title": "主动：天神下凡",
+            "text": "施加弱驱散。获得减益免疫状态。提供60%魔法抗性加成，并且免疫反弹和纯粹伤害。持续时间内敌方技能的负面效果不会生效。\n\n持续时间：9 / 8 / 7秒\n驱散类型：弱驱散"
+          }
+        ],
+        "lore": "渗透了巨人之力的强大法杖。",
+        "notes": [
+          "再次购买黑皇杖也不会重置天神下凡的持续时间。",
+          "天神下凡的持续时间不会受到增益持续时间增加的影响。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+10"
+          },
+          {
+            "label": "攻击力",
+            "value": "+24"
+          }
+        ]
+      }
+    },
+    "item_blade_mail": {
+      "id": 127,
+      "name": "item_blade_mail",
+      "label": "刃甲",
+      "icon": "blade_mail",
+      "scroll": false,
+      "details": {
+        "cost": 2350,
+        "effects": [
+          {
+            "title": "主动：伤害反弹",
+            "text": "5.5秒内会反弹所有来源的伤害，百分比提升85%。"
+          },
+          {
+            "title": "被动：伤害反弹",
+            "text": "每次受到攻击时，反弹10 + 所受攻击伤害的15%。"
+          }
+        ],
+        "lore": "覆盖着尖锐剃刀的盔甲，战斗中可以用来做出不顾自身安危的烈士行为。",
+        "notes": [
+          "反弹的均为减免前的伤害。",
+          "反弹伤害的类型与受到时相同。",
+          "这个技能造成的伤害被视为反弹伤害。反弹伤害不提供任何吸血，而且无法反弹。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+15"
+          },
+          {
+            "label": "护甲",
+            "value": "+7"
+          },
+          {
+            "label": "智力",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    "item_blade_of_alacrity": {
+      "id": 22,
+      "name": "item_blade_of_alacrity",
+      "label": "欢欣之刃",
+      "icon": "blade_of_alacrity",
+      "scroll": false,
+      "details": {
+        "cost": 1000,
+        "lore": "一把充满时间魔法的长刃。",
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+10"
+          }
+        ]
+      }
+    },
+    "item_blades_of_attack": {
+      "id": 2,
+      "name": "item_blades_of_attack",
+      "label": "攻击之爪",
+      "icon": "blades_of_attack",
+      "scroll": false,
+      "details": {
+        "cost": 450,
+        "lore": "里面藏着的小尖刃不容小觑。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+9"
+          }
+        ]
+      }
+    },
+    "item_blight_stone": {
+      "id": 240,
+      "name": "item_blight_stone",
+      "label": "枯萎之珠",
+      "icon": "blight_stone",
+      "scroll": false,
+      "details": {
+        "cost": 300,
+        "effects": [
+          {
+            "title": "被动：次级腐蚀",
+            "text": "攻击将降低目标-2点护甲，持续3秒。"
+          }
+        ],
+        "lore": "一颗让人闻风丧胆的石头，发掘自戮尽之地。",
+        "notes": [
+          "不会与升级版物品，黯灭或寂灭叠加。"
+        ]
+      }
+    },
+    "item_blink": {
+      "id": 1,
+      "name": "item_blink",
+      "label": "闪烁匕首",
+      "icon": "blink",
+      "scroll": false,
+      "details": {
+        "cost": 2250,
+        "effects": [
+          {
+            "title": "主动：闪烁",
+            "text": "传送到最远1200距离的位置。\n\n受到来自敌方英雄或肉山的攻击时，闪烁匕首将在3秒内无法使用。"
+          }
+        ],
+        "lore": "传说中这片大陆上来去如风的刺客使用的匕首。",
+        "notes": [
+          "快速点击两次会将自己往己方泉水方向传送。"
+        ]
+      }
+    },
+    "item_blitz_knuckles": {
+      "id": 485,
+      "name": "item_blitz_knuckles",
+      "label": "闪电指套",
+      "icon": "blitz_knuckles",
+      "scroll": false,
+      "details": {
+        "cost": 1000,
+        "lore": "在地下活动的秘术师对经典非法勾当的再度演绎。",
+        "stats": [
+          {
+            "label": "攻击速度",
+            "value": "+35"
+          }
+        ]
+      }
+    },
+    "item_blood_grenade": {
+      "id": 1123,
+      "name": "item_blood_grenade",
+      "label": "血腥榴弹",
+      "icon": "blood_grenade",
+      "scroll": false,
+      "details": {
+        "cost": 50,
+        "effects": [
+          {
+            "title": "主动：投掷榴弹",
+            "text": "向目标区域投掷一枚榴弹。区域内敌人被击中时受到50点伤害，减速-15%并且每1秒受到15点伤害，持续5秒。作用范围为300。"
+          }
+        ],
+        "lore": "猎人和猎物都必须付出血的代价。",
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+50"
+          }
+        ]
+      }
+    },
+    "item_bloodslinger": {
+      "id": 1942,
+      "name": "item_bloodslinger",
+      "label": "血腥投带",
+      "icon": "bloodslinger",
+      "scroll": false,
+      "details": {
+        "cost": 925,
+        "effects": [
+          {
+            "title": "主动：抛掷榴弹",
+            "text": "向目标区域投掷一枚榴弹。区域内敌人被击中时受到50点伤害，减速-30%并且每1秒受到15点伤害，持续5秒。移动速度减缓效果会逐渐减少至-15%。作用范围为300。"
+          }
+        ],
+        "notes": [
+          "与血腥榴弹共用冷却时间。"
+        ],
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+100"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+1.25"
+          },
+          {
+            "label": "智力",
+            "value": "+8"
+          }
+        ]
+      }
+    },
+    "item_bloodstone": {
+      "id": 121,
+      "name": "item_bloodstone",
+      "label": "血精石",
+      "icon": "bloodstone",
+      "scroll": false,
+      "details": {
+        "cost": 4700,
+        "effects": [
+          {
+            "title": "主动：血之契约",
+            "text": "血精石的技能吸血效果提升至70%。持续5秒。"
+          },
+          {
+            "title": "被动：法术虚弱光环",
+            "text": "敌方单位承受的技能伤害增加8%。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "血精石鲜红的色彩在战场上绝对不会被看错，拥有者似乎有无限的生命力和精力。",
+        "notes": [
+          "法术虚弱光环不与纷争面纱的法术虚弱叠加。"
+        ],
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+625"
+          },
+          {
+            "label": "魔法值",
+            "value": "+450"
+          },
+          {
+            "label": "生命恢复",
+            "value": "0"
+          },
+          {
+            "label": "智力",
+            "value": "+15"
+          },
+          {
+            "label": "技能吸血",
+            "value": "+20%"
+          }
+        ]
+      }
+    },
+    "item_bloodthorn": {
+      "id": 250,
+      "name": "item_bloodthorn",
+      "label": "血棘",
+      "icon": "bloodthorn",
+      "scroll": false,
+      "details": {
+        "cost": 6250,
+        "effects": [
+          {
+            "title": "主动：灵魂撕裂",
+            "text": "使目标沉默5秒，沉默结束后其间所受伤害的60%将以额外魔法伤害的形式结算。\n\n英雄/非英雄对目标发动攻击会分别额外造成50 / 20点伤害。另外，自身和控制单位对目标发动的所有攻击都拥有克敌机先效果。"
+          }
+        ],
+        "lore": "一把亵渎之刃，受害者临死前的每次挣扎都会使其砍得更深。",
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+25"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+70"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+4"
+          },
+          {
+            "label": "攻击力",
+            "value": "+20"
+          }
+        ]
+      }
+    },
+    "item_boots": {
+      "id": 29,
+      "name": "item_boots",
+      "label": "速度之靴",
+      "icon": "boots",
+      "scroll": false,
+      "details": {
+        "cost": 500,
+        "description": "多个鞋类物品提供的移动速度加成不叠加。",
+        "lore": "穿双鞋子，跑的更快。",
+        "stats": [
+          {
+            "label": "移动速度",
+            "value": "+45"
+          }
+        ]
+      }
+    },
+    "item_boots_of_bearing": {
+      "id": 931,
+      "name": "item_boots_of_bearing",
+      "label": "宽容之靴",
+      "icon": "boots_of_bearing",
+      "scroll": false,
+      "details": {
+        "cost": 4225,
+        "effects": [
+          {
+            "title": "主动：坚韧",
+            "text": "为周围友军提供+50攻速加成和+15%移动速度加成，持续6秒。而且最初1.5秒友军不受减速效果影响。\n\n作用范围：1200"
+          },
+          {
+            "title": "被动：迅捷光环",
+            "text": "为周围友军提供15移动速度和2.5点/秒生命恢复。\n\n作用范围：1200\n多个鞋类物品提供的移动速度加成不叠加。"
+          }
+        ],
+        "lore": "这双华丽的靴子是为一个古代的先驱打造，是他率先敢于将石堂城的荣光散播到国土的初始边界之外。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+8"
+          },
+          {
+            "label": "智力",
+            "value": "0"
+          },
+          {
+            "label": "移动速度",
+            "value": "+65"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+18"
+          }
+        ]
+      }
+    },
+    "item_boots_of_elves": {
+      "id": 18,
+      "name": "item_boots_of_elves",
+      "label": "精灵布带",
+      "icon": "boots_of_elves",
+      "scroll": false,
+      "details": {
+        "cost": 450,
+        "lore": "轻巧且便于行动的柔韧纺织物。",
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+6"
+          }
+        ]
+      }
+    },
+    "item_bracer": {
+      "id": 73,
+      "name": "item_bracer",
+      "label": "护腕",
+      "icon": "bracer",
+      "scroll": false,
+      "details": {
+        "cost": 505,
+        "lore": "护腕是增强防御、延长寿命的常见选择。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+5"
+          },
+          {
+            "label": "敏捷",
+            "value": "+2"
+          },
+          {
+            "label": "智力",
+            "value": "+2"
+          },
+          {
+            "label": "攻击力",
+            "value": "0"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+0.75"
+          },
+          {
+            "label": "生命值",
+            "value": "+50"
+          }
+        ]
+      }
+    },
+    "item_branches": {
+      "id": 16,
+      "name": "item_branches",
+      "label": "铁树枝干",
+      "icon": "branches",
+      "scroll": false,
+      "details": {
+        "cost": 55,
+        "effects": [
+          {
+            "title": "主动：种树",
+            "text": "对地面施放，种下一棵快乐的小树，持续20秒。"
+          }
+        ],
+        "lore": "一根看起来很普通的树枝，它如铁般坚硬的品质赋予持有者好运。",
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+1"
+          }
+        ]
+      }
+    },
+    "item_broadsword": {
+      "id": 3,
+      "name": "item_broadsword",
+      "label": "阔剑",
+      "icon": "broadsword",
+      "scroll": false,
+      "details": {
+        "cost": 1000,
+        "lore": "骑士经典的武器选择，这把坚固的利刃用于杀敌相当可靠。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+15"
+          }
+        ]
+      }
+    },
+    "item_buckler": {
+      "id": 86,
+      "name": "item_buckler",
+      "label": "玄冥盾牌",
+      "icon": "buckler",
+      "scroll": false,
+      "details": {
+        "cost": 425,
+        "effects": [
+          {
+            "title": "被动：玄冥光环",
+            "text": "向友方玩家单位提供1点护甲。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "一面强大的盾牌赐予携带者过往英雄们的力量，它能在战斗中为整支军队提供保护。",
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+2"
+          }
+        ]
+      }
+    },
+    "item_butterfly": {
+      "id": 139,
+      "name": "item_butterfly",
+      "label": "蝴蝶",
+      "icon": "butterfly",
+      "scroll": false,
+      "details": {
+        "cost": 5000,
+        "lore": "只有最强大最老练的战士才能携带蝴蝶，但它也提供无可比拟的战斗灵活力作为回报。",
+        "notes": [
+          "与其他闪避效果为非线性叠加。"
+        ],
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+30"
+          },
+          {
+            "label": "闪避",
+            "value": "+30%"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+30"
+          },
+          {
+            "label": "攻击力",
+            "value": "+30"
+          }
+        ]
+      }
+    },
+    "item_caduceus": {
+      "id": 1955,
+      "name": "item_caduceus",
+      "label": "双蛇杖",
+      "icon": "caduceus",
+      "scroll": false,
+      "details": {
+        "cost": 5400,
+        "effects": [
+          {
+            "title": "主动：原力",
+            "text": "将任何目标单位向其面对方向推进600距离，并且对其施加一次法术强化。"
+          },
+          {
+            "title": "被动：法术强化",
+            "text": "下个对敌人施放的单体技能会单独对目标造成175点额外伤害，并且减缓40%移动速度，持续2秒。\n\n下个对友军施放的单体技能会对其进行200点治疗，并且提升20%移动速度，持续2秒。"
+          }
+        ],
+        "notes": [
+          "法术强化的敌军和友军效果是相互独立的冷却时间，分别为8秒和8秒。",
+          "原力对其目标施加的法术强化无视对应效果的冷却时间，并且不会使其进入冷却。",
+          "原力不会打断目标的动作。",
+          "原力对敌人施放时施法距离为850。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+8"
+          },
+          {
+            "label": "敏捷",
+            "value": "+8"
+          },
+          {
+            "label": "智力",
+            "value": "+20"
+          },
+          {
+            "label": "生命值",
+            "value": "+175"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+6"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+3"
+          }
+        ]
+      }
+    },
+    "item_chainmail": {
+      "id": 4,
+      "name": "item_chainmail",
+      "label": "锁子甲",
+      "icon": "chainmail",
+      "scroll": false,
+      "details": {
+        "cost": 500,
+        "lore": "金属锁链制成的编织甲。",
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+4"
+          }
+        ]
+      }
+    },
+    "item_chasm_stone": {
+      "id": 1872,
+      "name": "item_chasm_stone",
+      "label": "裂隙之石",
+      "icon": "chasm_stone",
+      "scroll": false,
+      "details": {
+        "cost": 900,
+        "notes": [
+          "来自魔龙枪和升级物品的攻击距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "0"
+          },
+          {
+            "label": "作用范围",
+            "value": "+40"
+          }
+        ]
+      }
+    },
+    "item_circlet": {
+      "id": 20,
+      "name": "item_circlet",
+      "label": "圆环",
+      "icon": "circlet",
+      "scroll": false,
+      "details": {
+        "cost": 155,
+        "lore": "为人类公主们设计的雅致头环。",
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+2"
+          }
+        ]
+      }
+    },
+    "item_claymore": {
+      "id": 5,
+      "name": "item_claymore",
+      "label": "大剑",
+      "icon": "claymore",
+      "scroll": false,
+      "details": {
+        "cost": 1350,
+        "lore": "一把能劈透铠甲的剑，通常是新晋剑士的首选武器。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+20"
+          }
+        ]
+      }
+    },
+    "item_cloak": {
+      "id": 31,
+      "name": "item_cloak",
+      "label": "抗魔斗篷",
+      "icon": "cloak",
+      "scroll": false,
+      "details": {
+        "cost": 900,
+        "lore": "一顶用魔法材料制成的斗篷，可以驱散一切施加于其上的魔法。",
+        "notes": [
+          "能与其他提高魔法抗性的技能叠加。"
+        ],
+        "stats": [
+          {
+            "label": "魔法抗性",
+            "value": "+18%"
+          }
+        ]
+      }
+    },
+    "item_consecrated_wraps": {
+      "id": 1854,
+      "name": "item_consecrated_wraps",
+      "label": "圣化护服",
+      "icon": "consecrated_wraps",
+      "scroll": false,
+      "details": {
+        "cost": 2600,
+        "effects": [
+          {
+            "title": "被动：神圣化",
+            "text": "每4秒获得一点能量，最多为3点。获得一点能量时，移动速度提升15%，持续5秒。\n\n只要受到来自玩家控制来源或肉山的伤害，所有能量都会被消耗，并获得全伤害护盾，持续5秒，每点能量可以吸收120点伤害（最高为360点）。"
+          }
+        ],
+        "notes": [
+          "受到来自玩家控制来源或肉山的伤害后4秒内无法获得能量。",
+          "对自身的伤害和生命流失伤害无法移除能量。",
+          "移动速度加成效果不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "魔法抗性",
+            "value": "+12%"
+          },
+          {
+            "label": "全属性",
+            "value": "+5"
+          },
+          {
+            "label": "生命值",
+            "value": "+250"
+          }
+        ]
+      }
+    },
+    "item_crellas_crozier": {
+      "id": 1856,
+      "name": "item_crellas_crozier",
+      "label": "克莱拉牧杖",
+      "icon": "crellas_crozier",
+      "scroll": false,
+      "details": {
+        "cost": 4800,
+        "effects": [
+          {
+            "title": "主动：鲁姆斯克仪式",
+            "text": "进入鬼魂形态，持续4秒，对物理伤害免疫，但是无法攻击，并且承受的魔法伤害增加-30%。\n\n每秒从900范围内的敌方英雄窃取6%移动速度。移动速度的窃取效果持续2秒。\n\n腐化光环效果提升至90%。每秒所有减少的生命回复都会转移到身上。"
+          },
+          {
+            "title": "被动：腐化光环",
+            "text": "附近敌方英雄的生命回复减少30%。\n\n作用范围：900"
+          }
+        ],
+        "notes": [
+          "如果在开启期间进入减益免疫状态，幽魂效果将会中止。如果在减益免疫状态下开启权杖将不会拥有幽魂效果。",
+          "和幽魂权杖以及升级物品共享冷却时间。",
+          "腐化光环不会转移满血敌方英雄的生命回复。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+6"
+          },
+          {
+            "label": "生命值",
+            "value": "+450"
+          },
+          {
+            "label": "魔法值",
+            "value": "+450"
+          }
+        ]
+      }
+    },
+    "item_crimson_guard": {
+      "id": 242,
+      "name": "item_crimson_guard",
+      "label": "赤红甲",
+      "icon": "crimson_guard",
+      "scroll": false,
+      "details": {
+        "cost": 3725,
+        "effects": [
+          {
+            "title": "主动：坚盾",
+            "text": "使周围所有友方英雄和建筑每次受到物理攻击都有100%几率格挡伤害，数值为70 + 2%施法者最大生命值。持续7秒。\n\n作用范围：1200"
+          },
+          {
+            "title": "被动：伤害格挡",
+            "text": "近战英雄每次受到攻击都有60%几率格挡75点伤害，远程英雄则是格挡50点。"
+          },
+          {
+            "title": "被动：玄冥光环",
+            "text": "向友方玩家单位提供2点护甲。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "原为抵御可怕的年兽所打造的铠甲。",
+        "notes": [
+          "多种伤害格挡效果不会叠加。",
+          "坚盾的加成效果施加给远程英雄时，格挡的伤害减少25点。",
+          "坚盾不会作用于赤红甲的冷却时间内已受过坚盾作用的单位。"
+        ],
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+250"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+9"
+          },
+          {
+            "label": "护甲",
+            "value": "+5"
+          }
+        ]
+      }
+    },
+    "item_crown": {
+      "id": 261,
+      "name": "item_crown",
+      "label": "王冠",
+      "icon": "crown",
+      "scroll": false,
+      "details": {
+        "cost": 450,
+        "lore": "一顶庄严的王冠，打造的目的是保证善良而无能的继承人可以抵御篡夺者，并以铁腕手段治理国事。",
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+4"
+          }
+        ]
+      }
+    },
+    "item_cyclone": {
+      "id": 100,
+      "name": "item_cyclone",
+      "label": "Eul的神圣法杖",
+      "icon": "cyclone",
+      "scroll": false,
+      "details": {
+        "cost": 2600,
+        "effects": [
+          {
+            "title": "主动：龙卷风",
+            "text": "使目标单位被卷入龙卷风中，持续2.5秒，并处于无敌状态。只能对敌方单位或自身使用龙卷风。\n\n敌方单位落地后将受到50点魔法伤害。\n驱散类型：弱驱散"
+          }
+        ],
+        "lore": "一支从久远年代流传下来的神秘权杖，能招来破坏性的龙卷风行善或作恶。",
+        "notes": [
+          "不能对队友使用龙卷风。",
+          "对自己施放龙卷风时无视减益免疫。",
+          "龙卷风可以驱散部分正面和负面状态。",
+          "龙卷风持续时间不受状态抗性影响。"
+        ],
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+10"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+2.5"
+          },
+          {
+            "label": "移动速度",
+            "value": "+20"
+          }
+        ]
+      }
+    },
+    "item_dagon": {
+      "id": 104,
+      "name": "item_dagon",
+      "label": "达贡之神力",
+      "icon": "dagon",
+      "scroll": false,
+      "details": {
+        "cost": 3000,
+        "effects": [
+          {
+            "title": "主动：能量冲击",
+            "text": "释放高伤害的魔法爆发冲击敌方目标单位。可以升级。\n\n伤害：400 / 500 / 600 / 700 / 800\n魔法消耗：120 / 140 / 160 / 180 / 200"
+          }
+        ],
+        "lore": "越用威力就越大的次级法杖，让持有者的魔法从指尖喷涌而出。",
+        "notes": [
+          "立刻消灭幻象。",
+          "以太透镜和达贡之神力提供的施法距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+6 / +7 / +8 / +9 / +10"
+          },
+          {
+            "label": "生命值",
+            "value": "+200 / +210 / +220 / +230 / +240"
+          },
+          {
+            "label": "魔法值",
+            "value": "+350 / +375 / +400 / +425 / +450"
+          },
+          {
+            "label": "施法距离",
+            "value": "+60 / +90 / +120 / +150 / +180"
+          }
+        ]
+      }
+    },
+    "item_dagon_2": {
+      "id": 201,
+      "name": "item_dagon_2",
+      "label": "达贡之神力",
+      "level": 2,
+      "icon": "dagon_2",
+      "scroll": false,
+      "details": {
+        "cost": 4100,
+        "effects": [
+          {
+            "title": "主动：能量冲击",
+            "text": "释放高伤害的魔法爆发冲击敌方目标单位。可以升级。\n\n伤害：500\n魔法消耗：140"
+          }
+        ],
+        "lore": "越用威力就越大的次级法杖，让持有者的魔法从指尖喷涌而出。",
+        "notes": [
+          "立刻消灭幻象。",
+          "以太透镜和达贡之神力提供的施法距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+7"
+          },
+          {
+            "label": "生命值",
+            "value": "+210"
+          },
+          {
+            "label": "魔法值",
+            "value": "+375"
+          },
+          {
+            "label": "施法距离",
+            "value": "+90"
+          }
+        ]
+      }
+    },
+    "item_dagon_3": {
+      "id": 202,
+      "name": "item_dagon_3",
+      "label": "达贡之神力",
+      "level": 3,
+      "icon": "dagon_3",
+      "scroll": false,
+      "details": {
+        "cost": 5200,
+        "effects": [
+          {
+            "title": "主动：能量冲击",
+            "text": "释放高伤害的魔法爆发冲击敌方目标单位。可以升级。\n\n伤害：600\n魔法消耗：160"
+          }
+        ],
+        "lore": "越用威力就越大的次级法杖，让持有者的魔法从指尖喷涌而出。",
+        "notes": [
+          "立刻消灭幻象。",
+          "以太透镜和达贡之神力提供的施法距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+8"
+          },
+          {
+            "label": "生命值",
+            "value": "+220"
+          },
+          {
+            "label": "魔法值",
+            "value": "+400"
+          },
+          {
+            "label": "施法距离",
+            "value": "+120"
+          }
+        ]
+      }
+    },
+    "item_dagon_4": {
+      "id": 203,
+      "name": "item_dagon_4",
+      "label": "达贡之神力",
+      "level": 4,
+      "icon": "dagon_4",
+      "scroll": false,
+      "details": {
+        "cost": 6300,
+        "effects": [
+          {
+            "title": "主动：能量冲击",
+            "text": "释放高伤害的魔法爆发冲击敌方目标单位。可以升级。\n\n伤害：700\n魔法消耗：180"
+          }
+        ],
+        "lore": "越用威力就越大的次级法杖，让持有者的魔法从指尖喷涌而出。",
+        "notes": [
+          "立刻消灭幻象。",
+          "以太透镜和达贡之神力提供的施法距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+9"
+          },
+          {
+            "label": "生命值",
+            "value": "+230"
+          },
+          {
+            "label": "魔法值",
+            "value": "+425"
+          },
+          {
+            "label": "施法距离",
+            "value": "+150"
+          }
+        ]
+      }
+    },
+    "item_dagon_5": {
+      "id": 204,
+      "name": "item_dagon_5",
+      "label": "达贡之神力",
+      "level": 5,
+      "icon": "dagon_5",
+      "scroll": false,
+      "details": {
+        "cost": 7400,
+        "effects": [
+          {
+            "title": "主动：能量冲击",
+            "text": "释放高伤害的魔法爆发冲击敌方目标单位。\n\n伤害：800\n魔法消耗：200"
+          }
+        ],
+        "lore": "越用威力就越大的次级法杖，让持有者的魔法从指尖喷涌而出。",
+        "notes": [
+          "立刻消灭幻象。",
+          "以太透镜和达贡之神力提供的施法距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+10"
+          },
+          {
+            "label": "生命值",
+            "value": "+240"
+          },
+          {
+            "label": "魔法值",
+            "value": "+450"
+          },
+          {
+            "label": "施法距离",
+            "value": "+180"
+          }
+        ]
+      }
+    },
+    "item_demon_edge": {
+      "id": 51,
+      "name": "item_demon_edge",
+      "label": "恶魔刀锋",
+      "icon": "demon_edge",
+      "scroll": false,
+      "details": {
+        "cost": 2200,
+        "lore": "由恶魔铁匠阿布兹迪安锻造的古老武器之一，一出炉就在试刃时杀死了它的锻造者。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+40"
+          }
+        ]
+      }
+    },
+    "item_desolator": {
+      "id": 168,
+      "name": "item_desolator",
+      "label": "黯灭",
+      "icon": "desolator",
+      "scroll": false,
+      "details": {
+        "cost": 3500,
+        "effects": [
+          {
+            "title": "被动：毁蚀",
+            "text": "物理攻击将降低目标-6点护甲，持续7秒。"
+          },
+          {
+            "title": "被动：灵魂窃取",
+            "text": "黯灭在装备后每次有英雄死于毁蚀效果下就会+2点攻击力，最高为30点。"
+          }
+        ],
+        "lore": "这把邪恶并且嗜血的武器，通常用于拷打政治犯。",
+        "notes": [
+          "护甲降低效果对建筑有效。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+55"
+          }
+        ]
+      }
+    },
+    "item_devastator": {
+      "id": 1806,
+      "name": "item_devastator",
+      "label": "圣斧",
+      "icon": "devastator",
+      "scroll": false,
+      "details": {
+        "cost": 5975,
+        "effects": [
+          {
+            "title": "被动：巫师之刃",
+            "text": "使下次攻击施加毒素，减缓25%移动速度，并且每秒造成0.85倍智力值的伤害，持续4秒。攻击具有克敌机先效果，并且可以作用于建筑。对建筑造成40%伤害。"
+          },
+          {
+            "title": "被动：法力腐蚀",
+            "text": "攻击会降低敌人15%魔法抗性，持续4秒。"
+          }
+        ],
+        "lore": "警告：抓到另一头将无药可救。",
+        "notes": [
+          "幻象不会施加巫师之刃，但可以施加法力腐蚀"
+        ],
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+40"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+40"
+          },
+          {
+            "label": "护甲",
+            "value": "+7"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+1.5"
+          },
+          {
+            "label": "弹道速度",
+            "value": "+300"
+          }
+        ]
+      }
+    },
+    "item_diadem": {
+      "id": 1122,
+      "name": "item_diadem",
+      "label": "宝冕",
+      "icon": "diadem",
+      "scroll": false,
+      "details": {
+        "cost": 1000,
+        "lore": "一顶永远无法摘下的冠冕。",
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+6"
+          }
+        ]
+      }
+    },
+    "item_diffusal_blade": {
+      "id": 174,
+      "name": "item_diffusal_blade",
+      "label": "净魂之刃",
+      "icon": "diffusal_blade",
+      "scroll": false,
+      "details": {
+        "cost": 2500,
+        "effects": [
+          {
+            "title": "主动：阻止",
+            "text": "以敌方单位为目标，减缓其移动速度，持续4秒。"
+          },
+          {
+            "title": "被动：破法",
+            "text": "每次攻击将燃烧目标40点魔法，而且每燃烧一点魔法都会造成1点物理伤害。"
+          }
+        ],
+        "lore": "一把直接切入敌人灵魂的魔力之刃。",
+        "notes": [
+          "不会与其他净魂之刃叠加。"
+        ],
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+15"
+          },
+          {
+            "label": "智力",
+            "value": "+10"
+          }
+        ]
+      }
+    },
+    "item_disperser": {
+      "id": 1097,
+      "name": "item_disperser",
+      "label": "散魂剑",
+      "icon": "disperser",
+      "scroll": false,
+      "details": {
+        "cost": 6100,
+        "effects": [
+          {
+            "title": "主动：抑制",
+            "text": "同时驱散佩戴者和目标。敌方目标会被减速4秒，友方目标则会提升移动速度和40%减速抗性，持续4秒。施法者总是会获得友军的加成效果。\n\n移动速度减缓和提升效果在状态持续时间内初始均为100%，并且逐渐减少至0。\n驱散类型：弱驱散"
+          },
+          {
+            "title": "被动：破法",
+            "text": "每次攻击将燃烧目标40点魔法，而且每燃烧一点魔法都会造成1点物理伤害。"
+          }
+        ],
+        "lore": "曾被托付给鲁姆斯克信徒远征军的使徒将军。",
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+40"
+          },
+          {
+            "label": "智力",
+            "value": "+10"
+          }
+        ]
+      }
+    },
+    "item_dragon_lance": {
+      "id": 236,
+      "name": "item_dragon_lance",
+      "label": "魔龙枪",
+      "icon": "dragon_lance",
+      "scroll": false,
+      "details": {
+        "cost": 2000,
+        "lore": "向前冲锋的飞龙群毫不留情。",
+        "notes": [
+          "来自魔龙枪和升级物品的攻击距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+15"
+          },
+          {
+            "label": "力量",
+            "value": "+10"
+          },
+          {
+            "label": "攻击距离（仅远程）",
+            "value": "+130"
+          },
+          {
+            "label": "攻击距离（仅近战）",
+            "value": "+25"
+          }
+        ]
+      }
+    },
+    "item_eagle": {
+      "id": 52,
+      "name": "item_eagle",
+      "label": "鹰歌弓",
+      "icon": "eagle",
+      "scroll": false,
+      "details": {
+        "cost": 2800,
+        "lore": "这只神秘的号角捕获了雄鹰嘹亮的呼啸，能给予听见这声音的英雄几近无限的敏捷度。",
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+25"
+          }
+        ]
+      }
+    },
+    "item_echo_sabre": {
+      "id": 252,
+      "name": "item_echo_sabre",
+      "label": "回音战刃",
+      "icon": "echo_sabre",
+      "scroll": false,
+      "details": {
+        "cost": 2700,
+        "effects": [
+          {
+            "title": "被动：回音一击",
+            "text": "近战攻击可以快速攻击两次。两次攻击都将减缓100%移动速度，第一次持续0.8秒。"
+          }
+        ],
+        "lore": "一把看似迅捷异常的战刃，其中注入了共鸣魔力。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+20"
+          },
+          {
+            "label": "力量",
+            "value": "+15"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+1.75"
+          }
+        ]
+      }
+    },
+    "item_energy_booster": {
+      "id": 59,
+      "name": "item_energy_booster",
+      "label": "能量之球",
+      "icon": "energy_booster",
+      "scroll": false,
+      "details": {
+        "cost": 800,
+        "lore": "巫师们若想提升战场上的存在感，通常会把这块天青石加入自己的收藏。",
+        "stats": [
+          {
+            "label": "魔法值",
+            "value": "+250"
+          }
+        ]
+      }
+    },
+    "item_essence_distiller": {
+      "id": 1852,
+      "name": "item_essence_distiller",
+      "label": "精之灵器",
+      "icon": "essence_distiller",
+      "scroll": false,
+      "details": {
+        "cost": 1775,
+        "effects": [
+          {
+            "title": "主动：灵魂释放",
+            "text": "对友方单位施放时提供40点/秒生命恢复。\n\n可以对地面施放，使其潜伏最多15秒并附着在第一个进入450范围的敌人。对敌方单位施放时造成25点每秒伤害，并且提供敌人的真实视域，与佩戴者全队共享他们的视野。\n\n持续8秒。\n\n每次1500范围内有敌方英雄阵亡时获得能量。"
+          }
+        ],
+        "notes": [
+          "点数为0的灵器将获得2点能量。",
+          "只有距离阵亡英雄最近的精之灵器才会获得一点能量。",
+          "如果友方单位被敌方英雄或肉山攻击，效果将会消失。",
+          "不会触发法术抵抗或法术反弹。",
+          "潜伏时提供450范围的视野。附着后视野还会粘滞0.5秒。"
+        ],
+        "stats": [
+          {
+            "label": "魔法恢复",
+            "value": "+1.5"
+          },
+          {
+            "label": "全属性",
+            "value": "+3"
+          },
+          {
+            "label": "护甲",
+            "value": "+6"
+          },
+          {
+            "label": "魔法值",
+            "value": "+150"
+          }
+        ]
+      }
+    },
+    "item_ethereal_blade": {
+      "id": 176,
+      "name": "item_ethereal_blade",
+      "label": "虚灵之刃",
+      "icon": "ethereal_blade",
+      "scroll": false,
+      "details": {
+        "cost": 5200,
+        "effects": [
+          {
+            "title": "主动：虚化冲击",
+            "text": "发射一道能量波，将目标转变为虚无状态，接下来受到的魔法伤害将会提升-30%，并且无法攻击或被攻击。\n\n如果目标是敌人还将被减速-80%，并额外受到1x[自身属性总和]+50点魔法伤害。\n持续时间：4秒"
+          }
+        ],
+        "lore": "一把忽隐忽现的阴森刀刃，可以在物理和魔法两个位面造成伤害。",
+        "notes": [
+          "和幽魂权杖以及升级物品共享冷却时间。",
+          "虚无状态下的单位将额外受到-30%的魔法伤害。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+25"
+          },
+          {
+            "label": "力量",
+            "value": "25"
+          },
+          {
+            "label": "智力",
+            "value": "25"
+          }
+        ]
+      }
+    },
+    "item_falcon_blade": {
+      "id": 596,
+      "name": "item_falcon_blade",
+      "label": "猎鹰战刃",
+      "icon": "falcon_blade",
+      "scroll": false,
+      "details": {
+        "cost": 1125,
+        "lore": "一把具有魔力的战刃，多年前让一个无可救药的顽童从乞丐登上王位。",
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+200"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+1.8"
+          },
+          {
+            "label": "攻击力",
+            "value": "+14"
+          }
+        ]
+      }
+    },
+    "item_fluffy_hat": {
+      "id": 593,
+      "name": "item_fluffy_hat",
+      "label": "毛毛帽",
+      "icon": "fluffy_hat",
+      "scroll": false,
+      "details": {
+        "cost": 250,
+        "lore": "缤纷纨绔绒，纯绚绵绝缎。",
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+125"
+          }
+        ]
+      }
+    },
+    "item_force_staff": {
+      "id": 102,
+      "name": "item_force_staff",
+      "label": "原力法杖",
+      "icon": "force_staff",
+      "scroll": false,
+      "details": {
+        "cost": 2200,
+        "effects": [
+          {
+            "title": "主动：原力",
+            "text": "将任何目标单位向其面对方向推进600距离。"
+          }
+        ],
+        "lore": "让你可以操纵他人，不论出于善或恶。",
+        "notes": [
+          "原力法杖不会打断目标的动作。",
+          "对时间结界，决斗或黑洞内的单位无效。",
+          "原力法杖对敌人施放时施法距离为850。"
+        ],
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+10"
+          },
+          {
+            "label": "生命值",
+            "value": "+175"
+          }
+        ]
+      }
+    },
+    "item_gauntlets": {
+      "id": 13,
+      "name": "item_gauntlets",
+      "label": "力量手套",
+      "icon": "gauntlets",
+      "scroll": false,
+      "details": {
+        "cost": 140,
+        "lore": "带来野兽般力量的钉饰皮革手套。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+3"
+          }
+        ]
+      }
+    },
+    "item_ghost": {
+      "id": 37,
+      "name": "item_ghost",
+      "label": "幽魂权杖",
+      "icon": "ghost",
+      "scroll": false,
+      "details": {
+        "cost": 1500,
+        "effects": [
+          {
+            "title": "主动：幽灵形态",
+            "text": "进入虚无状态，持续4秒，期间对物理伤害免疫，但是无法发动攻击，而且受到的魔法伤害额外增加-30%。"
+          }
+        ],
+        "lore": "赐予使用者幽灵般的姿态，让他们避开物理性的伤害。",
+        "notes": [
+          "如果在开启期间进入减益免疫状态，幽魂效果将会中止。如果在减益免疫状态下开启权杖将不会拥有幽魂效果。",
+          "和所有幽魂权杖升级物品共享冷却时间。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+5"
+          }
+        ]
+      }
+    },
+    "item_glimmer_cape": {
+      "id": 254,
+      "name": "item_glimmer_cape",
+      "label": "微光披风",
+      "icon": "glimmer_cape",
+      "scroll": false,
+      "details": {
+        "cost": 2150,
+        "effects": [
+          {
+            "title": "主动： 微光",
+            "text": "经过0.5秒延迟后，自身或者友方目标单位进入隐身状态， 获得20移动速度加成和可以吸收最多375点伤害的魔法护盾。持续5秒。\n\n可以在持续施法时施放。"
+          }
+        ],
+        "lore": "一位幻术大师失窃的披风。",
+        "stats": [
+          {
+            "label": "魔法抗性",
+            "value": "+20%"
+          }
+        ]
+      }
+    },
+    "item_gloves": {
+      "id": 25,
+      "name": "item_gloves",
+      "label": "加速手套",
+      "icon": "gloves",
+      "scroll": false,
+      "details": {
+        "cost": 450,
+        "lore": "一双似乎能化手中武器为无物的魔法手套。",
+        "stats": [
+          {
+            "label": "攻击速度",
+            "value": "+20"
+          }
+        ]
+      }
+    },
+    "item_greater_crit": {
+      "id": 141,
+      "name": "item_greater_crit",
+      "label": "代达罗斯之殇",
+      "icon": "greater_crit",
+      "scroll": false,
+      "details": {
+        "cost": 5200,
+        "effects": [
+          {
+            "title": "被动：致命一击",
+            "text": "普通攻击有30%几率造成225%伤害。"
+          }
+        ],
+        "lore": "这件武器有着惊人的力量，即使是最强的战士也难以掌控它。",
+        "notes": [
+          "致命一击对建筑无效。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+88"
+          }
+        ]
+      }
+    },
+    "item_guardian_greaves": {
+      "id": 231,
+      "name": "item_guardian_greaves",
+      "label": "卫士胫甲",
+      "icon": "guardian_greaves",
+      "scroll": false,
+      "details": {
+        "cost": 4350,
+        "effects": [
+          {
+            "title": "主动：修复",
+            "text": "使周围友军回复325点生命和200点魔法，并移除施法者身上大部分的负面效果。\n\n作用范围：1200\n驱散类型：弱驱散"
+          },
+          {
+            "title": "被动：卫士光环",
+            "text": "为周围友军提供2.5点/秒生命恢复和1.5点/秒魔法恢复。\n\n作用范围：1200\n多个鞋类物品提供的移动速度加成不叠加。"
+          }
+        ],
+        "lore": "为了向全能之神致敬所打造的众多圣器之一。",
+        "notes": [
+          "卫士胫甲的冷却时间内回复不能作用于已经被修复或梅肯斯姆的回复作用过的单位。"
+        ],
+        "stats": [
+          {
+            "label": "移动速度",
+            "value": "+55"
+          },
+          {
+            "label": "护甲",
+            "value": "+5"
+          },
+          {
+            "label": "魔法值",
+            "value": "+150"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+1"
+          }
+        ]
+      }
+    },
+    "item_gungir": {
+      "id": 1466,
+      "name": "item_gungir",
+      "label": "缚灵索",
+      "icon": "gungir",
+      "scroll": false,
+      "details": {
+        "cost": 4650,
+        "effects": [
+          {
+            "title": "主动：永恒锁链",
+            "text": "缠绕目标区域内所有敌人，持续2秒。\n\n作用范围：400"
+          }
+        ],
+        "lore": "以不可能的手段铸就的束缚之物，为了限制一个上古魔物。",
+        "notes": [
+          "多个裂隙之石或升级物品的作用范围加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+450"
+          },
+          {
+            "label": "魔法值",
+            "value": "+200"
+          },
+          {
+            "label": "智力",
+            "value": "+20"
+          },
+          {
+            "label": "作用范围",
+            "value": "+60"
+          }
+        ]
+      }
+    },
+    "item_hand_of_midas": {
+      "id": 65,
+      "name": "item_hand_of_midas",
+      "label": "迈达斯之手",
+      "icon": "hand_of_midas",
+      "scroll": false,
+      "details": {
+        "cost": 2200,
+        "effects": [
+          {
+            "title": "主动：炼金",
+            "text": "立刻炼化一个普通单位，获得160金钱。对中立生物使用时，在允许的情况下会掉落一包狂石。\n\n无法用于远古单位。"
+          }
+        ],
+        "lore": "以未知的魔法手段维持着的迈达斯之手，是件贪婪的武器，通过炼化生灵来装满持有者的腰包。",
+        "notes": [
+          "获得的金钱属于不可靠金钱（不会得到击杀该单位的正常金钱）。",
+          "使用炼金获得的经验不会与他人共享。"
+        ],
+        "stats": [
+          {
+            "label": "攻击速度",
+            "value": "+40"
+          }
+        ]
+      }
+    },
+    "item_harpoon": {
+      "id": 939,
+      "name": "item_harpoon",
+      "label": "鱼叉",
+      "icon": "harpoon",
+      "scroll": false,
+      "details": {
+        "cost": 4700,
+        "effects": [
+          {
+            "title": "主动：钩捕",
+            "text": "对敌人使用时向其发射一支鱼叉，将自身和目标牵引到更近的位置，最多牵引自身与目标之间距离的35%。近战英雄总是将目标牵引至他们的攻击距离。以树木为目标总是会把自身牵引至该树木。"
+          },
+          {
+            "title": "被动：回音一击",
+            "text": "近战攻击可以快速攻击两次。两次攻击都将减缓100%移动速度，第一次持续1秒。回音一击冷却时间：5秒"
+          }
+        ],
+        "lore": "完美解决敌人逃跑的问题。",
+        "notes": [
+          "来自魔龙枪和升级物品的攻击距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+25"
+          },
+          {
+            "label": "力量",
+            "value": "+30"
+          },
+          {
+            "label": "敏捷",
+            "value": "+15"
+          },
+          {
+            "label": "攻击距离（仅近战）",
+            "value": "+25"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+2.5"
+          }
+        ]
+      }
+    },
+    "item_headdress": {
+      "id": 94,
+      "name": "item_headdress",
+      "label": "恢复头巾",
+      "icon": "headdress",
+      "scroll": false,
+      "details": {
+        "cost": 425,
+        "effects": [
+          {
+            "title": "被动：恢复光环",
+            "text": "提升友方玩家单位2点/秒生命恢复。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "创造一个镇痛的光环在战斗中为友军恢复生命。",
+        "stats": [
+          {
+            "label": "生命恢复",
+            "value": "+0.5"
+          }
+        ]
+      }
+    },
+    "item_heart": {
+      "id": 114,
+      "name": "item_heart",
+      "label": "恐鳌之心",
+      "icon": "heart",
+      "scroll": false,
+      "details": {
+        "cost": 5300,
+        "effects": [
+          {
+            "title": "被动：巨兽之血",
+            "text": "生命恢复提升缺失生命值的1.5%。"
+          }
+        ],
+        "lore": "保存完好的心脏，来自早已绝种的怪兽，能提升携带者的耐久力。",
+        "notes": [
+          "多个巨兽之血的效果不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+40"
+          },
+          {
+            "label": "最大生命值恢复",
+            "value": "+1%"
+          }
+        ]
+      }
+    },
+    "item_heavens_halberd": {
+      "id": 210,
+      "name": "item_heavens_halberd",
+      "label": "天堂之戟",
+      "icon": "heavens_halberd",
+      "scroll": false,
+      "details": {
+        "cost": 2400,
+        "effects": [
+          {
+            "title": "主动：缴械",
+            "text": "阻止目标在3秒内进行攻击。"
+          }
+        ],
+        "lore": "这把战戟挥动起来如同轻型武器般迅捷，能让持有者赢得决斗的胜利。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+12"
+          },
+          {
+            "label": "护甲",
+            "value": "+4.5"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+4.5"
+          }
+        ]
+      }
+    },
+    "item_helm_of_iron_will": {
+      "id": 6,
+      "name": "item_helm_of_iron_will",
+      "label": "铁意头盔",
+      "icon": "helm_of_iron_will",
+      "scroll": false,
+      "details": {
+        "cost": 975,
+        "lore": "一位战死沙场的传奇战士身故时戴着的头盔。",
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+4"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+4"
+          }
+        ]
+      }
+    },
+    "item_helm_of_the_dominator": {
+      "id": 164,
+      "name": "item_helm_of_the_dominator",
+      "label": "支配头盔",
+      "icon": "helm_of_the_dominator",
+      "scroll": false,
+      "details": {
+        "cost": 2550,
+        "effects": [
+          {
+            "title": "主动：支配",
+            "text": "控制一个普通、非远古单位，其移动速度变为370。被支配单位的最大生命值将不会少于1000点。另外还将使该单位+25点基础攻击力，+12点/秒生命恢复，+4点/秒魔法恢复和+4点护甲。\n\n被支配单位的最大生命值大于1000点时将保留原来的最大生命值。施法者会获得被支配单位50%的原击杀金钱和经验。被支配单位的击杀奖励为固定100金，并且不会被秒杀非英雄单位的技能直接击杀。\n\n被支配单位受到来自敌方英雄或肉山的伤害后3秒内无法使用支配技能。"
+          }
+        ],
+        "lore": "死去的死灵法师留下的可怕头盔。",
+        "notes": [
+          "只能存在一个被支配的单位。如果支配了新的单位，原来的单位将会死亡。",
+          "出售支配头盔会导致支配的单位死亡。",
+          "出售支配头盔会导致被支配单位死亡。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+6"
+          },
+          {
+            "label": "护甲",
+            "value": "+6"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+6"
+          }
+        ]
+      }
+    },
+    "item_holy_locket": {
+      "id": 269,
+      "name": "item_holy_locket",
+      "label": "圣洁吊坠",
+      "icon": "holy_locket",
+      "scroll": false,
+      "details": {
+        "cost": 2250,
+        "effects": [
+          {
+            "title": "主动：充能",
+            "text": "使友方单位目标受到的治疗增强提升15%，持续4秒，并且立刻根据能量点数回复相应的生命和魔法，每点能量恢复17点生命和15点魔法。\n\n每10秒自动获得一点能量，每当附近1200范围内有可见敌人施放技能也会获得一点。"
+          },
+          {
+            "title": "被动：神圣福佑",
+            "text": "自身提供的治疗效果提升10%。"
+          }
+        ],
+        "lore": "一件珍贵的圣物，多年以来人们认为在远征失败后已经永远地遗失了。",
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "0"
+          },
+          {
+            "label": "魔法值",
+            "value": "0"
+          },
+          {
+            "label": "全属性",
+            "value": "+7"
+          },
+          {
+            "label": "冷却时间",
+            "value": "13"
+          }
+        ]
+      }
+    },
+    "item_hurricane_pike": {
+      "id": 263,
+      "name": "item_hurricane_pike",
+      "label": "飓风长戟",
+      "icon": "hurricane_pike",
+      "scroll": false,
+      "details": {
+        "cost": 4550,
+        "effects": [
+          {
+            "title": "主动：飓风之力",
+            "text": "将自己和敌方目标朝相反方向各推开425距离，并且接下来对目标的5次攻击将不受英雄攻击距离的限制，同时获得+100攻击速度，持续5秒。\n\n对自身或友军使用，向面对方向推进600距离。\n对敌军施法距离：425"
+          }
+        ],
+        "lore": "一柄传奇战戟，曾是远古飞龙骑士的皇家印记。",
+        "notes": [
+          "对自身施法会对自己使用飓风长戟。",
+          "飓风长戟不会打断目标的动作。",
+          "对时间结界，决斗或黑洞内的单位无效。",
+          "来自魔龙枪和升级物品的攻击距离加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+15"
+          },
+          {
+            "label": "生命值",
+            "value": "+200"
+          },
+          {
+            "label": "敏捷",
+            "value": "+20"
+          },
+          {
+            "label": "力量",
+            "value": "+15"
+          },
+          {
+            "label": "攻击距离（仅远程）",
+            "value": "+130"
+          },
+          {
+            "label": "攻击速度",
+            "value": "100"
+          }
+        ]
+      }
+    },
+    "item_hydras_breath": {
+      "id": 1858,
+      "name": "item_hydras_breath",
+      "label": "怪蛇之息",
+      "icon": "hydras_breath",
+      "scroll": false,
+      "details": {
+        "cost": 5900,
+        "effects": [
+          {
+            "title": "被动：瘴毒",
+            "text": "攻击会使目标中毒，每秒造成目标2.5%最大生命值的魔法伤害，持续3秒。"
+          },
+          {
+            "title": "被动：多头一体",
+            "text": "远程攻击有30%的概率向非原攻击目标的前方120度角内、攻击距离+150距离内的最多3个附近敌人发射额外弹道。额外弹道造成20 + 75%普通攻击伤害，并且不会触发瘴毒除外的击中效果。主攻击造成20 + 100%普通攻击伤害。"
+          }
+        ],
+        "notes": [
+          "来自魔龙枪和升级物品的攻击距离加成不会叠加。",
+          "幻象的攻击不会触发此效果。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+15"
+          },
+          {
+            "label": "敏捷",
+            "value": "+30"
+          },
+          {
+            "label": "攻击力",
+            "value": "+25"
+          },
+          {
+            "label": "攻击距离（仅远程）",
+            "value": "+150"
+          }
+        ]
+      }
+    },
+    "item_hyperstone": {
+      "id": 55,
+      "name": "item_hyperstone",
+      "label": "振奋宝石",
+      "icon": "hyperstone",
+      "scroll": false,
+      "details": {
+        "cost": 2000,
+        "lore": "一块刻有神秘纹路的石头，能够提升携带者的激情。",
+        "stats": [
+          {
+            "label": "攻击速度",
+            "value": "+60"
+          }
+        ]
+      }
+    },
+    "item_invis_sword": {
+      "id": 152,
+      "name": "item_invis_sword",
+      "label": "影刃",
+      "icon": "invis_sword",
+      "scroll": false,
+      "details": {
+        "cost": 3250,
+        "effects": [
+          {
+            "title": "主动：疾影步",
+            "text": "进入隐身状态，持续17秒。直到持续时间结束、攻击或施法。当激活疾影步时，移动速度提升16%并能穿越单位。\n\n破隐一击造成175点额外物理伤害。"
+          }
+        ],
+        "lore": "一位国王死后留下的宝剑，拿着它你可以隐身移动并从阴影中发动突袭。",
+        "notes": [
+          "拥有0.3秒的进入隐身时间。",
+          "如果隐身结束时没有攻击，额外伤害效果将会消失。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+25"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+35"
+          }
+        ]
+      }
+    },
+    "item_kaya": {
+      "id": 259,
+      "name": "item_kaya",
+      "label": "慧光",
+      "icon": "kaya",
+      "scroll": false,
+      "details": {
+        "cost": 2000,
+        "lore": "一位闻名遐迩的女巫师手上的法杖，已经失落了上万年。",
+        "notes": [
+          "多个相同物品不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+16"
+          },
+          {
+            "label": "技能增强",
+            "value": "+6%"
+          },
+          {
+            "label": "魔法恢复增强",
+            "value": "+20%"
+          }
+        ]
+      }
+    },
+    "item_kaya_and_sange": {
+      "id": 273,
+      "name": "item_kaya_and_sange",
+      "label": "散慧对剑",
+      "icon": "kaya_and_sange",
+      "scroll": false,
+      "details": {
+        "cost": 4000,
+        "lore": "这是三大利器的其中两件，因为他们都蕴含着不可思议的力量，很多人相信他们全是在同一个附魔师的熔炉中打造的。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+16"
+          },
+          {
+            "label": "智力",
+            "value": "+16"
+          },
+          {
+            "label": "减速抗性",
+            "value": "+25%"
+          },
+          {
+            "label": "魔法恢复增强",
+            "value": "+25%"
+          },
+          {
+            "label": "技能增强",
+            "value": "+10%"
+          },
+          {
+            "label": "生命回复",
+            "value": "+20%"
+          },
+          {
+            "label": "魔法消耗/魔法损失降低",
+            "value": "+25%"
+          }
+        ]
+      }
+    },
+    "item_lesser_crit": {
+      "id": 149,
+      "name": "item_lesser_crit",
+      "label": "水晶剑",
+      "icon": "lesser_crit",
+      "scroll": false,
+      "details": {
+        "cost": 2000,
+        "effects": [
+          {
+            "title": "被动：致命一击",
+            "text": "每次攻击时有30%概率造成160%伤害。"
+          }
+        ],
+        "lore": "用稀有水晶锻造的剑刃，会寻找敌人护甲的脆弱处。",
+        "notes": [
+          "在攻击建筑物时不会触发致命一击。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+32"
+          }
+        ]
+      }
+    },
+    "item_lifesteal": {
+      "id": 26,
+      "name": "item_lifesteal",
+      "label": "吸血面具",
+      "icon": "lifesteal",
+      "scroll": false,
+      "details": {
+        "cost": 900,
+        "effects": [
+          {
+            "title": "被动：吸血",
+            "text": "攻击者每次攻击都将根据造成伤害的一定百分比回复生命值。"
+          }
+        ],
+        "lore": "这个面具会吸取被它凝视之人的生命力。",
+        "stats": [
+          {
+            "label": "吸血",
+            "value": "+18%"
+          }
+        ]
+      }
+    },
+    "item_lotus_orb": {
+      "id": 226,
+      "name": "item_lotus_orb",
+      "label": "清莲宝珠",
+      "icon": "lotus_orb",
+      "scroll": false,
+      "details": {
+        "cost": 3850,
+        "effects": [
+          {
+            "title": "主动：回音之壳",
+            "text": "对目标单位施加一个外壳，持续5秒，可以将大部分指向性技能反馈给施法者。\n\n拥有外壳的单位依然会受到技能的伤害。\n驱散类型：弱驱散"
+          }
+        ],
+        "lore": "位居中央的宝石依然能反射出其制造者苍白的景象。",
+        "notes": [
+          "中立物品的指向性技能不会触发回音之壳。"
+        ],
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+10"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+6.5"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+4"
+          },
+          {
+            "label": "魔法值",
+            "value": "+250"
+          }
+        ]
+      }
+    },
+    "item_maelstrom": {
+      "id": 166,
+      "name": "item_maelstrom",
+      "label": "漩涡",
+      "icon": "maelstrom",
+      "scroll": false,
+      "details": {
+        "cost": 2950,
+        "effects": [
+          {
+            "title": "被动：连环闪电",
+            "text": "攻击有25%几率释放一道连环闪电，在650范围内4个目标之间跳跃，闪电将造成110点魔法伤害。触发闪电时无视闪避。"
+          }
+        ],
+        "lore": "神亲自打造的战锤，漩涡可以在攻击中发动闪电的力量。",
+        "notes": [
+          "幻象的攻击不会触发连环闪电。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+25"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+25"
+          }
+        ]
+      }
+    },
+    "item_mage_slayer": {
+      "id": 598,
+      "name": "item_mage_slayer",
+      "label": "法师克星",
+      "icon": "mage_slayer",
+      "scroll": false,
+      "details": {
+        "cost": 3100,
+        "effects": [
+          {
+            "title": "被动：法师克星",
+            "text": "攻击敌人时施加一个负面效果，造成每秒35点物理伤害，并且使目标造成的技能伤害降低40%，持续3秒。"
+          }
+        ],
+        "lore": "在天瑶城的第三纪元由一个秘密教团打造，意图扳倒冒牌的大帝。",
+        "stats": [
+          {
+            "label": "魔法抗性",
+            "value": "+18%"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+5.5"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+2.5"
+          },
+          {
+            "label": "攻击力",
+            "value": "+12"
+          }
+        ]
+      }
+    },
+    "item_magic_stick": {
+      "id": 34,
+      "name": "item_magic_stick",
+      "label": "魔棒",
+      "icon": "magic_stick",
+      "scroll": false,
+      "details": {
+        "cost": 200,
+        "effects": [
+          {
+            "title": "主动：充能",
+            "text": "立刻根据能量点数回复相应的生命和魔法，每点能量恢复15点生命和魔法。\n\n每当附近1200范围内有可见敌人施放技能都会自动充能（最多10点能量）。"
+          }
+        ],
+        "lore": "一根朴实的魔杖，能够引导魔法能量——巫师学徒和高级术士都对其青睐有加。",
+        "notes": [
+          "1200范围内的可见敌人使用技能后就会获得点数。",
+          "部分英雄技能和物品技能的施放将不会增加点数。"
+        ]
+      }
+    },
+    "item_magic_wand": {
+      "id": 36,
+      "name": "item_magic_wand",
+      "label": "魔杖",
+      "icon": "magic_wand",
+      "scroll": false,
+      "details": {
+        "cost": 460,
+        "effects": [
+          {
+            "title": "主动：充能",
+            "text": "立刻根据能量点数回复相应的生命和魔法，每点能量恢复15点生命和魔法。\n\n每当附近1200范围内有可见敌人施放技能都会自动充能（最多20点能量）。"
+          }
+        ],
+        "lore": "一根朴实的魔杖，能够引导魔法能量——巫师学徒和高级术士都对其青睐有加。",
+        "notes": [
+          "1200范围内的可见敌人使用技能后就会获得点数。",
+          "部分英雄技能和物品技能的施放将不会增加点数。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+3"
+          }
+        ]
+      }
+    },
+    "item_manta": {
+      "id": 147,
+      "name": "item_manta",
+      "label": "幻影斧",
+      "icon": "manta",
+      "scroll": false,
+      "details": {
+        "cost": 4550,
+        "effects": [
+          {
+            "title": "主动：镜像",
+            "text": "制造2个你的幻象，持续18秒。\n\n近战英雄的幻象继承33%的攻击力，远程英雄的幻象继承25%的攻击力。幻象承受300%的伤害并拥有35%物品威力。\n\n驱散类型：弱驱散"
+          }
+        ],
+        "lore": "用反光材料制成的斧头，能够混淆敌军。",
+        "notes": [
+          "有0.1秒的施法时间，其间处于无敌状态。",
+          "可以使用幻影斧移除多种负面效果。",
+          "不会与其他夜叉、散夜对剑以及幻影斧提供的移动速度加成叠加。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+10"
+          },
+          {
+            "label": "敏捷",
+            "value": "+26"
+          },
+          {
+            "label": "智力",
+            "value": "+10"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+15"
+          },
+          {
+            "label": "移动速度",
+            "value": "+6%"
+          }
+        ]
+      }
+    },
+    "item_mantle": {
+      "id": 15,
+      "name": "item_mantle",
+      "label": "智力斗篷",
+      "icon": "mantle",
+      "scroll": false,
+      "details": {
+        "cost": 140,
+        "lore": "历代女王都穿过的美丽斗篷，上面镶有蓝宝石。",
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+3"
+          }
+        ]
+      }
+    },
+    "item_mask_of_madness": {
+      "id": 172,
+      "name": "item_mask_of_madness",
+      "label": "疯狂面具",
+      "icon": "mask_of_madness",
+      "scroll": false,
+      "details": {
+        "cost": 1800,
+        "effects": [
+          {
+            "title": "主动：狂热",
+            "text": "攻击速度提升100，移动速度提升6%/12%（远程/近战），减速抗性提升15%/30%（远程/近战），但是护甲降低7点，并且被沉默。持续6秒。"
+          },
+          {
+            "title": "被动：吸血",
+            "text": "攻击者每次攻击都将根据造成伤害的一定百分比回复生命值。"
+          }
+        ],
+        "lore": "一旦戴上这个面具就会变成无法控制的好战分子。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+15"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+10"
+          },
+          {
+            "label": "吸血",
+            "value": "+22%"
+          }
+        ]
+      }
+    },
+    "item_mekansm": {
+      "id": 79,
+      "name": "item_mekansm",
+      "label": "梅肯斯姆",
+      "icon": "mekansm",
+      "scroll": false,
+      "details": {
+        "cost": 1775,
+        "effects": [
+          {
+            "title": "主动：回复",
+            "text": "为1200范围内友方单位回复250点生命值。"
+          },
+          {
+            "title": "被动：梅肯斯姆光环",
+            "text": "提升1200范围内友方单位2.5点/秒生命恢复。"
+          }
+        ],
+        "lore": "各种散件不知是怎样完美地组合起来，形成了散发着光芒的珠宝。",
+        "notes": [
+          "梅肯斯姆的冷却时间内回复不能作用于已经被回复或卫士胫甲的修复作用过的单位。",
+          "多个梅肯斯姆光环效果不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+5"
+          }
+        ]
+      }
+    },
+    "item_meteor_hammer": {
+      "id": 223,
+      "name": "item_meteor_hammer",
+      "label": "陨星锤",
+      "icon": "meteor_hammer",
+      "scroll": false,
+      "details": {
+        "cost": 2750,
+        "effects": [
+          {
+            "title": "主动：陨星锤",
+            "text": "持续施法 - 经过2秒持续施法，0.5秒后召唤一颗流星，打击400范围内敌人，造成0.75秒眩晕和150点冲击伤害。持续造成60点每秒伤害，持续6秒。\n\n非建筑单位还会被减速15%，持续6秒。\n\n对建筑造成75%伤害。"
+          }
+        ],
+        "lore": "一柄带有魔力的战锤，铸造所用的金属发掘自被流星雨摧毁的村庄废墟之内。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+6"
+          },
+          {
+            "label": "敏捷",
+            "value": "+6"
+          },
+          {
+            "label": "智力",
+            "value": "+22"
+          },
+          {
+            "label": "技能增强",
+            "value": "+6%"
+          },
+          {
+            "label": "魔法恢复增强",
+            "value": "+20%"
+          }
+        ]
+      }
+    },
+    "item_mithril_hammer": {
+      "id": 8,
+      "name": "item_mithril_hammer",
+      "label": "秘银锤",
+      "icon": "mithril_hammer",
+      "scroll": false,
+      "details": {
+        "cost": 1600,
+        "lore": "由纯粹的秘银打造而成的锤子。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+24"
+          }
+        ]
+      }
+    },
+    "item_mjollnir": {
+      "id": 158,
+      "name": "item_mjollnir",
+      "label": "雷神之锤",
+      "icon": "mjollnir",
+      "scroll": false,
+      "details": {
+        "cost": 5500,
+        "effects": [
+          {
+            "title": "主动：静电冲击",
+            "text": "对目标单位施加一个静电护盾，持续12秒。护盾有20%几率对附近攻击护盾的目标及其周围4个敌方单位释放闪电冲击，造成225点魔法伤害。"
+          },
+          {
+            "title": "被动：连环闪电",
+            "text": "攻击有25%几率释放一道连环闪电，在650范围内12个目标之间跳跃，每次造成180点魔法伤害。触发闪电时无视闪避。"
+          }
+        ],
+        "lore": "索尔的魔法之锤，由矮人名匠布鲁克和艾崔打造。",
+        "notes": [
+          "静电冲击的触发间隔大于1秒。",
+          "静电冲击的闪电伤害范围以拥有甲盾的英雄为圆心。静电冲击只会对900范围以内的目标发出闪电冲击。",
+          "静电冲击不会弹跳至处于隐身状态下或战争迷雾内的英雄。",
+          "幻象的攻击不会触发连环闪电。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+25"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+90"
+          }
+        ]
+      }
+    },
+    "item_monkey_king_bar": {
+      "id": 135,
+      "name": "item_monkey_king_bar",
+      "label": "金箍棒",
+      "icon": "monkey_king_bar",
+      "scroll": false,
+      "details": {
+        "cost": 5000,
+        "effects": [
+          {
+            "title": "被动：穿刺",
+            "text": "每次攻击均有80%几率无视闪避，攻击者是英雄则造成额外70点魔法伤害，攻击者是幻象则是30点。"
+          }
+        ],
+        "lore": "一位大师级战士使用的强力棍棒。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+55"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+50"
+          }
+        ]
+      }
+    },
+    "item_moon_shard": {
+      "id": 247,
+      "name": "item_moon_shard",
+      "label": "银月之晶",
+      "icon": "moon_shard",
+      "scroll": false,
+      "details": {
+        "cost": 4000,
+        "effects": [
+          {
+            "title": "使用：吞噬",
+            "text": "吞噬银月之晶，永久获得60攻击速度和200夜间视野加成。最多使用1次。"
+          },
+          {
+            "title": "被动：月夜之视",
+            "text": "提供额外夜间视野。"
+          }
+        ],
+        "lore": "相传这是月之女神赛莉蒙妮流下的一滴眼泪。",
+        "stats": [
+          {
+            "label": "攻击速度",
+            "value": "+140"
+          },
+          {
+            "label": "额外夜间视野",
+            "value": "+400"
+          }
+        ]
+      }
+    },
+    "item_mystic_staff": {
+      "id": 58,
+      "name": "item_mystic_staff",
+      "label": "神秘法杖",
+      "icon": "mystic_staff",
+      "scroll": false,
+      "details": {
+        "cost": 2800,
+        "lore": "这根谜一般的法杖是由最贵重的水晶做成的。",
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+25"
+          }
+        ]
+      }
+    },
+    "item_null_talisman": {
+      "id": 77,
+      "name": "item_null_talisman",
+      "label": "空灵挂件",
+      "icon": "null_talisman",
+      "scroll": false,
+      "details": {
+        "cost": 505,
+        "lore": "由锁链装饰起来的小巧的宝石。",
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+5"
+          },
+          {
+            "label": "力量",
+            "value": "+2"
+          },
+          {
+            "label": "敏捷",
+            "value": "+2"
+          },
+          {
+            "label": "魔法值",
+            "value": "+60"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+1"
+          }
+        ]
+      }
+    },
+    "item_nullifier": {
+      "id": 225,
+      "name": "item_nullifier",
+      "label": "否决坠饰",
+      "icon": "nullifier",
+      "scroll": false,
+      "details": {
+        "cost": 4350,
+        "effects": [
+          {
+            "title": "主动：否决",
+            "text": "驱散目标身上的效果，并且施加负面效果，持续4秒。期间持续驱散和减速目标，而且目标受到其友军施加的强制位移效果减少。\n\n驱散类型：弱驱散"
+          }
+        ],
+        "lore": "危险的武器，盗自一个反维度。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+75"
+          },
+          {
+            "label": "护甲",
+            "value": "+10"
+          },
+          {
+            "label": "移动速度减缓",
+            "value": "10%"
+          },
+          {
+            "label": "强制位移减少",
+            "value": "60%"
+          }
+        ]
+      }
+    },
+    "item_oblivion_staff": {
+      "id": 67,
+      "name": "item_oblivion_staff",
+      "label": "空明杖",
+      "icon": "oblivion_staff",
+      "scroll": false,
+      "details": {
+        "cost": 1625,
+        "lore": "让人误以为只是根普通战棍的外表下，其实威力不凡，就像原来拥有它的邪王。",
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+10"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+35"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+1.25"
+          }
+        ]
+      }
+    },
+    "item_octarine_core": {
+      "id": 235,
+      "name": "item_octarine_core",
+      "label": "玲珑心",
+      "icon": "octarine_core",
+      "scroll": false,
+      "details": {
+        "cost": 5100,
+        "lore": "位于法术技艺核心的，是只有身负异能之人才能感知的光带。",
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+450"
+          },
+          {
+            "label": "魔法值",
+            "value": "+450"
+          },
+          {
+            "label": "冷却时间减少",
+            "value": "+20%"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+6"
+          }
+        ]
+      }
+    },
+    "item_ogre_axe": {
+      "id": 21,
+      "name": "item_ogre_axe",
+      "label": "食人魔之斧",
+      "icon": "ogre_axe",
+      "scroll": false,
+      "details": {
+        "cost": 1000,
+        "lore": "只要双手握着就会变得强壮。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+10"
+          }
+        ]
+      }
+    },
+    "item_orb_of_corrosion": {
+      "id": 569,
+      "name": "item_orb_of_corrosion",
+      "label": "腐蚀之珠",
+      "icon": "orb_of_corrosion",
+      "scroll": false,
+      "details": {
+        "cost": 880,
+        "effects": [
+          {
+            "title": "被动：腐蚀",
+            "text": "攻击会使目标的护甲减少-2点，远程目标会被减速-16%，近战目标会被减速-8%。生命回复减少18%，持续3秒。"
+          }
+        ],
+        "lore": "凶残的屠杀战役过后，从战士之神的伤口渗出的液体被封进一个秘术师的宝珠内。",
+        "notes": [
+          "护甲降低效果不会与其配件，黯灭或寂灭叠加。",
+          "减速和生命回复降低不与其配件或斯嘉蒂之眼叠加。"
+        ],
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+7"
+          }
+        ]
+      }
+    },
+    "item_orb_of_frost": {
+      "id": 1575,
+      "name": "item_orb_of_frost",
+      "label": "冰霜之珠",
+      "icon": "orb_of_frost",
+      "scroll": false,
+      "details": {
+        "cost": 300,
+        "effects": [
+          {
+            "title": "被动：冰霜",
+            "text": "攻击使远程目标被减速-13%，近战目标被减速-6%。生命回复减少15%。持续3秒。"
+          }
+        ],
+        "lore": "在宇宙伊始就缓慢成长，到了成长完毕的时候它将覆盖万物。"
+      }
+    },
+    "item_orb_of_venom": {
+      "id": 181,
+      "name": "item_orb_of_venom",
+      "label": "淬毒之珠",
+      "icon": "orb_of_venom",
+      "scroll": false,
+      "details": {
+        "cost": 350,
+        "effects": [
+          {
+            "title": "被动：毒性攻击",
+            "text": "使目标英雄中毒，造成每秒12点魔法伤害。持续3秒。"
+          }
+        ],
+        "lore": "给你的毒器渡上毒蛇的毒液。",
+        "notes": [
+          "不与后续升级物品叠加。",
+          "幻象的攻击不会触发此效果。"
+        ]
+      }
+    },
+    "item_orchid": {
+      "id": 98,
+      "name": "item_orchid",
+      "label": "紫怨",
+      "icon": "orchid",
+      "scroll": false,
+      "details": {
+        "cost": 3275,
+        "effects": [
+          {
+            "title": "主动：灵魂燃烧",
+            "text": "沉默目标单位5秒，沉默结束后所受伤害的30%将以额外魔法伤害的形式结算。"
+          }
+        ],
+        "lore": "一颗诞自火焰恶魔精华的榴石。",
+        "stats": [
+          {
+            "label": "攻击速度",
+            "value": "+35"
+          },
+          {
+            "label": "攻击力",
+            "value": "+20"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+2.5"
+          },
+          {
+            "label": "智力",
+            "value": "+12"
+          }
+        ]
+      }
+    },
+    "item_overwhelming_blink": {
+      "id": 600,
+      "name": "item_overwhelming_blink",
+      "label": "盛势闪光",
+      "icon": "overwhelming_blink",
+      "scroll": false,
+      "details": {
+        "cost": 6800,
+        "effects": [
+          {
+            "title": "主动：盛势闪光",
+            "text": "传送到最远1200距离的位置。\n\n传送后，800范围内所有敌人受到100 + 50%力量值的瞬时伤害，并且额外持续受到总计为100%力量值的伤害，被减缓35%移动速度，降低70攻击速度，持续4.5秒。\n\n受到来自敌方英雄或肉山的攻击时，盛势闪光将在3秒内无法使用。"
+          }
+        ],
+        "lore": "令人生畏的匕首，在混沌之喉中打造，凡人之手几乎无法企及。",
+        "notes": [
+          "快速点击两次会将自己往己方泉水方向传送。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+25"
+          }
+        ]
+      }
+    },
+    "item_pavise": {
+      "id": 1128,
+      "name": "item_pavise",
+      "label": "长盾",
+      "icon": "pavise",
+      "scroll": false,
+      "details": {
+        "cost": 1250,
+        "effects": [
+          {
+            "title": "主动：保护",
+            "text": "对友军施放后施加可以吸收250点物理伤害的护盾 。持续时间：7秒。"
+          }
+        ],
+        "lore": "一位树敌过多的巫师设计之物。",
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+3"
+          },
+          {
+            "label": "魔法值",
+            "value": "+175"
+          },
+          {
+            "label": "生命值",
+            "value": "+175"
+          }
+        ]
+      }
+    },
+    "item_pers": {
+      "id": 69,
+      "name": "item_pers",
+      "label": "坚韧球",
+      "icon": "pers",
+      "scroll": false,
+      "details": {
+        "cost": 1400,
+        "lore": "给持有者带来勇气的宝石。",
+        "stats": [
+          {
+            "label": "生命恢复",
+            "value": "+5.5"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+2.25"
+          }
+        ]
+      }
+    },
+    "item_phase_boots": {
+      "id": 50,
+      "name": "item_phase_boots",
+      "label": "相位鞋",
+      "icon": "phase_boots",
+      "scroll": false,
+      "details": {
+        "cost": 1450,
+        "effects": [
+          {
+            "title": "主动：相位移动",
+            "text": "提升移动速度并使你可以穿越单位，转身也更快，持续3秒。近战英雄提升20%移动速度，远程英雄提升10%移动速度。\n多个鞋类物品提供的移动速度加成不叠加。"
+          }
+        ],
+        "lore": "穿着它的人可以穿越虚空。",
+        "stats": [
+          {
+            "label": "移动速度（远程英雄）",
+            "value": "+45"
+          },
+          {
+            "label": "移动速度（近战英雄）",
+            "value": "+55"
+          },
+          {
+            "label": "攻击力",
+            "value": "+15"
+          },
+          {
+            "label": "攻击速度",
+            "value": "0"
+          },
+          {
+            "label": "护甲",
+            "value": "+4"
+          }
+        ]
+      }
+    },
+    "item_phylactery": {
+      "id": 1107,
+      "name": "item_phylactery",
+      "label": "灵匣",
+      "icon": "phylactery",
+      "scroll": false,
+      "details": {
+        "cost": 2600,
+        "effects": [
+          {
+            "title": "被动：法术强化",
+            "text": "下个对敌人施放的单体技能会单独对目标造成130点额外伤害，并且减缓40%移动速度，持续2秒。"
+          }
+        ],
+        "lore": "洋溢着强大魔力的护身符。",
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+6"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+5.5"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+2.25"
+          }
+        ]
+      }
+    },
+    "item_pipe": {
+      "id": 90,
+      "name": "item_pipe",
+      "label": "洞察烟斗",
+      "icon": "pipe",
+      "scroll": false,
+      "details": {
+        "cost": 3725,
+        "effects": [
+          {
+            "title": "主动：魔法护盾",
+            "text": "为周围友方单位套上能抵挡425点魔法伤害的护盾 。持续8秒。\n\n作用范围：1200"
+          },
+          {
+            "title": "被动：洞察光环",
+            "text": "提升友方单位8%魔法抗性。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "一件来源神秘的强大古物，能制造出抵挡法术攻击的护盾。",
+        "notes": [
+          "护盾不会作用于洞察烟斗的冷却时间内已受过护盾作用的单位。",
+          "能与其他提高魔法抗性的技能叠加。"
+        ],
+        "stats": [
+          {
+            "label": "生命恢复",
+            "value": "+14"
+          },
+          {
+            "label": "魔法抗性",
+            "value": "+20%"
+          },
+          {
+            "label": "全属性",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    "item_platemail": {
+      "id": 9,
+      "name": "item_platemail",
+      "label": "板甲",
+      "icon": "platemail",
+      "scroll": false,
+      "details": {
+        "cost": 1400,
+        "lore": "保护整个上身的厚重金属板。注意别砸到脚。",
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+10"
+          }
+        ]
+      }
+    },
+    "item_point_booster": {
+      "id": 60,
+      "name": "item_point_booster",
+      "label": "精气之球",
+      "icon": "point_booster",
+      "scroll": false,
+      "details": {
+        "cost": 1200,
+        "lore": "一块完美成型的紫水晶，持有时可以滋养身体和心灵。",
+        "stats": [
+          {
+            "label": "魔法值",
+            "value": "+175"
+          },
+          {
+            "label": "生命值",
+            "value": "+175"
+          }
+        ]
+      }
+    },
+    "item_power_treads": {
+      "id": 63,
+      "name": "item_power_treads",
+      "label": "动力鞋",
+      "icon": "power_treads",
+      "scroll": false,
+      "details": {
+        "cost": 1400,
+        "effects": [
+          {
+            "title": "主动：属性切换",
+            "text": "将附加属性在力量，敏捷以及智力三者间切换，选择+10点力量，+10点敏捷或+10点智力。\n多个鞋类物品提供的移动速度加成不叠加。"
+          }
+        ],
+        "lore": "一双厚实的皮靴，能根据穿着者的需求切换属性。",
+        "notes": [
+          "动力鞋可以使用力量腰带、精灵布带或法师长袍合成。"
+        ],
+        "stats": [
+          {
+            "label": "移动速度（远程英雄）",
+            "value": "+45"
+          },
+          {
+            "label": "移动速度（近战英雄）",
+            "value": "+55"
+          },
+          {
+            "label": "所选属性",
+            "value": "+10"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+25"
+          },
+          {
+            "label": "攻击力",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    "item_quarterstaff": {
+      "id": 10,
+      "name": "item_quarterstaff",
+      "label": "短棍",
+      "icon": "quarterstaff",
+      "scroll": false,
+      "details": {
+        "cost": 900,
+        "lore": "能让你攻击变快的普通棍子。",
+        "stats": [
+          {
+            "label": "攻击速度",
+            "value": "+10"
+          },
+          {
+            "label": "攻击力",
+            "value": "+10"
+          }
+        ]
+      }
+    },
+    "item_quelling_blade": {
+      "id": 11,
+      "name": "item_quelling_blade",
+      "label": "压制之刃",
+      "icon": "quelling_blade",
+      "scroll": false,
+      "details": {
+        "cost": 100,
+        "effects": [
+          {
+            "title": "主动：砍伐",
+            "text": "砍伐一根指定树木。"
+          },
+          {
+            "title": "被动：压制",
+            "text": "对非英雄单位进行物理攻击会造成额外伤害，近战英雄为8点，远程英雄为4点。"
+          }
+        ],
+        "lore": "堕落地精的斧头，能让你更快的在森林中穿行。",
+        "notes": [
+          "多个压制之刃效果不会叠加。"
+        ]
+      }
+    },
+    "item_radiance": {
+      "id": 137,
+      "name": "item_radiance",
+      "label": "辉耀",
+      "icon": "radiance",
+      "scroll": false,
+      "details": {
+        "cost": 4700,
+        "effects": [
+          {
+            "title": "开关：辉耀灼烧",
+            "text": "开启后，辉耀灼烧每秒对敌军造成60点魔法伤害。幻象每秒造成35点魔法伤害。\n\n作用范围：650"
+          }
+        ],
+        "lore": "一把神圣的武器，剑身的耀眼光芒能将敌人化为灰烬。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+55"
+          },
+          {
+            "label": "闪避",
+            "value": "+25%"
+          }
+        ]
+      }
+    },
+    "item_rapier": {
+      "id": 133,
+      "name": "item_rapier",
+      "label": "圣剑",
+      "icon": "rapier",
+      "scroll": false,
+      "details": {
+        "cost": 5600,
+        "effects": [
+          {
+            "title": "切换：转变",
+            "text": "在25%技能增强加成和250攻击力加成之间切换。"
+          },
+          {
+            "title": "被动：永恒",
+            "text": "死亡后掉落，而且无法被摧毁。\n\n当拥有者的队友拾取后，仅在返还给拥有者后才会有效。一旦被敌人拾取，圣剑将不再受此限制，信使无法拾取掉落的圣剑。"
+          }
+        ],
+        "lore": "它强横无匹，并不满足于侍奉唯一的主人。",
+        "notes": [
+          "如果圣剑掉落后被拥有者的敌人拾取，那么只有在敌人死亡后才会再次掉落。",
+          "多个圣剑的技能增强不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "250"
+          },
+          {
+            "label": "攻击力",
+            "value": "+100"
+          }
+        ]
+      }
+    },
+    "item_reaver": {
+      "id": 53,
+      "name": "item_reaver",
+      "label": "掠夺者之斧",
+      "icon": "reaver",
+      "scroll": false,
+      "details": {
+        "cost": 2800,
+        "lore": "一把开山断岳的强力巨斧。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+25"
+          }
+        ]
+      }
+    },
+    "item_recipe_abyssal_blade": {
+      "id": 207,
+      "name": "item_recipe_abyssal_blade",
+      "label": "图纸（深渊之刃）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1275
+      }
+    },
+    "item_recipe_aeon_disk": {
+      "id": 255,
+      "name": "item_recipe_aeon_disk",
+      "label": "图纸（永恒之盘）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1200
+      }
+    },
+    "item_recipe_aether_lens": {
+      "id": 233,
+      "name": "item_recipe_aether_lens",
+      "label": "图纸（以太透镜）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 600
+      }
+    },
+    "item_recipe_ancient_janggo": {
+      "id": 184,
+      "name": "item_recipe_ancient_janggo",
+      "label": "图纸（韧鼓）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 525
+      }
+    },
+    "item_recipe_arcane_blink": {
+      "id": 606,
+      "name": "item_recipe_arcane_blink",
+      "label": "图纸（秘奥闪光）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1750
+      }
+    },
+    "item_recipe_arcane_boots": {
+      "id": 179,
+      "name": "item_recipe_arcane_boots",
+      "label": "图纸（奥术鞋）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 325
+      }
+    },
+    "item_recipe_armlet": {
+      "id": 150,
+      "name": "item_recipe_armlet",
+      "label": "图纸（莫尔迪基安的臂章）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 625
+      }
+    },
+    "item_recipe_assault": {
+      "id": 111,
+      "name": "item_recipe_assault",
+      "label": "图纸（强袭胸甲）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1300
+      }
+    },
+    "item_recipe_basher": {
+      "id": 142,
+      "name": "item_recipe_basher",
+      "label": "图纸（碎颅锤）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 825
+      }
+    },
+    "item_recipe_berserkers_sabatons": {
+      "id": 1952,
+      "name": "item_recipe_berserkers_sabatons",
+      "label": "图纸（莫尔迪基安的护足）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 2000
+      }
+    },
+    "item_recipe_bfury": {
+      "id": 144,
+      "name": "item_recipe_bfury",
+      "label": "图纸（狂战斧）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 400
+      }
+    },
+    "item_recipe_black_king_bar": {
+      "id": 115,
+      "name": "item_recipe_black_king_bar",
+      "label": "图纸（黑皇杖）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1450
+      }
+    },
+    "item_recipe_blade_mail": {
+      "id": 126,
+      "name": "item_recipe_blade_mail",
+      "label": "图纸（刃甲）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 400
+      }
+    },
+    "item_recipe_bloodslinger": {
+      "id": 1941,
+      "name": "item_recipe_bloodslinger",
+      "label": "图纸（血腥投带）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 420
+      }
+    },
+    "item_recipe_bloodthorn": {
+      "id": 245,
+      "name": "item_recipe_bloodthorn",
+      "label": "图纸（血棘）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1350
+      }
+    },
+    "item_recipe_bracer": {
+      "id": 72,
+      "name": "item_recipe_bracer",
+      "label": "图纸（护腕）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 210
+      }
+    },
+    "item_recipe_buckler": {
+      "id": 85,
+      "name": "item_recipe_buckler",
+      "label": "图纸（玄冥盾牌）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 250
+      }
+    },
+    "item_recipe_caduceus": {
+      "id": 1954,
+      "name": "item_recipe_caduceus",
+      "label": "图纸（双蛇杖）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 600
+      }
+    },
+    "item_recipe_consecrated_wraps": {
+      "id": 1853,
+      "name": "item_recipe_consecrated_wraps",
+      "label": "图纸（圣化护服）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 700
+      }
+    },
+    "item_recipe_crellas_crozier": {
+      "id": 1855,
+      "name": "item_recipe_crellas_crozier",
+      "label": "图纸（克莱拉牧杖）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 300
+      }
+    },
+    "item_recipe_crimson_guard": {
+      "id": 243,
+      "name": "item_recipe_crimson_guard",
+      "label": "图纸（赤红甲）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 625
+      }
+    },
+    "item_recipe_cyclone": {
+      "id": 99,
+      "name": "item_recipe_cyclone",
+      "label": "图纸（Eul的神圣法杖）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 675
+      }
+    },
+    "item_recipe_dagon": {
+      "id": 103,
+      "name": "item_recipe_dagon",
+      "label": "图纸（达贡之神力）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1100
+      }
+    },
+    "item_recipe_devastator": {
+      "id": 1805,
+      "name": "item_recipe_devastator",
+      "label": "图纸（圣斧）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 400
+      }
+    },
+    "item_recipe_diffusal_blade": {
+      "id": 173,
+      "name": "item_recipe_diffusal_blade",
+      "label": "图纸（净魂之刃）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1050
+      }
+    },
+    "item_recipe_disperser": {
+      "id": 1096,
+      "name": "item_recipe_disperser",
+      "label": "图纸（散魂剑）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 800
+      }
+    },
+    "item_recipe_dragon_lance": {
+      "id": 234,
+      "name": "item_recipe_dragon_lance",
+      "label": "图纸（魔龙枪）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 550
+      }
+    },
+    "item_recipe_essence_distiller": {
+      "id": 1851,
+      "name": "item_recipe_essence_distiller",
+      "label": "图纸（精之灵器）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 150
+      }
+    },
+    "item_recipe_ethereal_blade": {
+      "id": 175,
+      "name": "item_recipe_ethereal_blade",
+      "label": "图纸（虚灵之刃）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 900
+      }
+    },
+    "item_recipe_falcon_blade": {
+      "id": 599,
+      "name": "item_recipe_falcon_blade",
+      "label": "图纸（猎鹰战刃）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 250
+      }
+    },
+    "item_recipe_force_staff": {
+      "id": 101,
+      "name": "item_recipe_force_staff",
+      "label": "图纸（原力法杖）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 950
+      }
+    },
+    "item_recipe_glimmer_cape": {
+      "id": 253,
+      "name": "item_recipe_glimmer_cape",
+      "label": "图纸（微光披风）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 800
+      }
+    },
+    "item_recipe_greater_crit": {
+      "id": 140,
+      "name": "item_recipe_greater_crit",
+      "label": "图纸（代达罗斯之殇）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1000
+      }
+    },
+    "item_recipe_guardian_greaves": {
+      "id": 230,
+      "name": "item_recipe_guardian_greaves",
+      "label": "图纸（卫士胫甲）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1075
+      }
+    },
+    "item_recipe_gungir": {
+      "id": 1565,
+      "name": "item_recipe_gungir",
+      "label": "图纸（缚灵索）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 300
+      }
+    },
+    "item_recipe_hand_of_midas": {
+      "id": 64,
+      "name": "item_recipe_hand_of_midas",
+      "label": "图纸（迈达斯之手）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1750
+      }
+    },
+    "item_recipe_headdress": {
+      "id": 93,
+      "name": "item_recipe_headdress",
+      "label": "图纸（恢复头巾）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 250
+      }
+    },
+    "item_recipe_heart": {
+      "id": 113,
+      "name": "item_recipe_heart",
+      "label": "图纸（恐鳌之心）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 800
+      }
+    },
+    "item_recipe_heavens_halberd": {
+      "id": 209,
+      "name": "item_recipe_heavens_halberd",
+      "label": "图纸（天堂之戟）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 425
+      }
+    },
+    "item_recipe_helm_of_the_dominator": {
+      "id": 163,
+      "name": "item_recipe_helm_of_the_dominator",
+      "label": "图纸（支配头盔）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1125
+      }
+    },
+    "item_recipe_holy_locket": {
+      "id": 268,
+      "name": "item_recipe_holy_locket",
+      "label": "图纸（圣洁吊坠）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1340
+      }
+    },
+    "item_recipe_hurricane_pike": {
+      "id": 262,
+      "name": "item_recipe_hurricane_pike",
+      "label": "图纸（飓风长戟）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 350
+      }
+    },
+    "item_recipe_hydras_breath": {
+      "id": 1857,
+      "name": "item_recipe_hydras_breath",
+      "label": "图纸（怪蛇之息）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1000
+      }
+    },
+    "item_recipe_kaya": {
+      "id": 258,
+      "name": "item_recipe_kaya",
+      "label": "图纸（慧光）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 550
+      }
+    },
+    "item_recipe_lesser_crit": {
+      "id": 148,
+      "name": "item_recipe_lesser_crit",
+      "label": "图纸（水晶剑）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 200
+      }
+    },
+    "item_recipe_lotus_orb": {
+      "id": 221,
+      "name": "item_recipe_lotus_orb",
+      "label": "图纸（清莲宝珠）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 250
+      }
+    },
+    "item_recipe_maelstrom": {
+      "id": 165,
+      "name": "item_recipe_maelstrom",
+      "label": "图纸（漩涡）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 900
+      }
+    },
+    "item_recipe_magic_wand": {
+      "id": 35,
+      "name": "item_recipe_magic_wand",
+      "label": "图纸（魔杖）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 150
+      }
+    },
+    "item_recipe_manta": {
+      "id": 146,
+      "name": "item_recipe_manta",
+      "label": "图纸（幻影斧）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1550
+      }
+    },
+    "item_recipe_mekansm": {
+      "id": 78,
+      "name": "item_recipe_mekansm",
+      "label": "图纸（梅肯斯姆）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 850
+      }
+    },
+    "item_recipe_meteor_hammer": {
+      "id": 222,
+      "name": "item_recipe_meteor_hammer",
+      "label": "图纸（陨星锤）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 300
+      }
+    },
+    "item_recipe_mjollnir": {
+      "id": 157,
+      "name": "item_recipe_mjollnir",
+      "label": "图纸（雷神之锤）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 550
+      }
+    },
+    "item_recipe_monkey_king_bar": {
+      "id": 134,
+      "name": "item_recipe_monkey_king_bar",
+      "label": "图纸（金箍棒）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 900
+      }
+    },
+    "item_recipe_null_talisman": {
+      "id": 76,
+      "name": "item_recipe_null_talisman",
+      "label": "图纸（空灵挂件）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 210
+      }
+    },
+    "item_recipe_octarine_core": {
+      "id": 228,
+      "name": "item_recipe_octarine_core",
+      "label": "图纸（玲珑心）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 400
+      }
+    },
+    "item_recipe_orchid": {
+      "id": 97,
+      "name": "item_recipe_orchid",
+      "label": "图纸（紫怨）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 300
+      }
+    },
+    "item_recipe_overwhelming_blink": {
+      "id": 608,
+      "name": "item_recipe_overwhelming_blink",
+      "label": "图纸（盛势闪光）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1750
+      }
+    },
+    "item_recipe_pavise": {
+      "id": 1127,
+      "name": "item_recipe_pavise",
+      "label": "图纸（长盾）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 575
+      }
+    },
+    "item_recipe_phylactery": {
+      "id": 1106,
+      "name": "item_recipe_phylactery",
+      "label": "图纸（灵匣）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 200
+      }
+    },
+    "item_recipe_pipe": {
+      "id": 89,
+      "name": "item_recipe_pipe",
+      "label": "图纸（洞察烟斗）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 675
+      }
+    },
+    "item_recipe_refresher": {
+      "id": 109,
+      "name": "item_recipe_refresher",
+      "label": "图纸（刷新球）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1600
+      }
+    },
+    "item_recipe_ring_of_basilius": {
+      "id": 87,
+      "name": "item_recipe_ring_of_basilius",
+      "label": "图纸（王者之戒）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 250
+      }
+    },
+    "item_recipe_rod_of_atos": {
+      "id": 205,
+      "name": "item_recipe_rod_of_atos",
+      "label": "图纸（阿托斯之棍）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 250
+      }
+    },
+    "item_recipe_sange": {
+      "id": 161,
+      "name": "item_recipe_sange",
+      "label": "图纸（散华）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 550
+      }
+    },
+    "item_recipe_sheepstick": {
+      "id": 95,
+      "name": "item_recipe_sheepstick",
+      "label": "图纸（邪恶镰刀）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 700
+      }
+    },
+    "item_recipe_shivas_guard": {
+      "id": 118,
+      "name": "item_recipe_shivas_guard",
+      "label": "图纸（希瓦的守护）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1250
+      }
+    },
+    "item_recipe_silver_edge": {
+      "id": 248,
+      "name": "item_recipe_silver_edge",
+      "label": "图纸（白银之锋）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 250
+      }
+    },
+    "item_recipe_skypiercer": {
+      "id": 1947,
+      "name": "item_recipe_skypiercer",
+      "label": "图纸（破天之矛）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 300
+      }
+    },
+    "item_recipe_solar_crest": {
+      "id": 227,
+      "name": "item_recipe_solar_crest",
+      "label": "图纸（炎阳纹章）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 600
+      }
+    },
+    "item_recipe_soul_ring": {
+      "id": 177,
+      "name": "item_recipe_soul_ring",
+      "label": "图纸（灵魂之戒）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 350
+      }
+    },
+    "item_recipe_specialists_array": {
+      "id": 1715,
+      "name": "item_recipe_specialists_array",
+      "label": "图纸（行家阵列）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 550
+      }
+    },
+    "item_recipe_sphere": {
+      "id": 122,
+      "name": "item_recipe_sphere",
+      "label": "图纸（林肯法球）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 600
+      }
+    },
+    "item_recipe_spirit_vessel": {
+      "id": 266,
+      "name": "item_recipe_spirit_vessel",
+      "label": "图纸（魂之灵瓮）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 850
+      }
+    },
+    "item_recipe_starforge": {
+      "id": 1945,
+      "name": "item_recipe_starforge",
+      "label": "图纸（锻星炉）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 450
+      }
+    },
+    "item_recipe_swift_blink": {
+      "id": 607,
+      "name": "item_recipe_swift_blink",
+      "label": "图纸（迅疾闪光）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1750
+      }
+    },
+    "item_recipe_travel_boots": {
+      "id": 47,
+      "name": "item_recipe_travel_boots",
+      "label": "图纸（远行鞋）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 2000
+      }
+    },
+    "item_recipe_ultimate_scepter_2": {
+      "id": 270,
+      "name": "item_recipe_ultimate_scepter_2",
+      "label": "图纸（阿哈利姆福佑）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1600
+      }
+    },
+    "item_recipe_urn_of_shadows": {
+      "id": 91,
+      "name": "item_recipe_urn_of_shadows",
+      "label": "图纸（影之灵龛）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 370
+      }
+    },
+    "item_recipe_veil_of_discord": {
+      "id": 189,
+      "name": "item_recipe_veil_of_discord",
+      "label": "图纸（纷争面纱）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 350
+      }
+    },
+    "item_recipe_wind_waker": {
+      "id": 612,
+      "name": "item_recipe_wind_waker",
+      "label": "图纸（风之杖）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 1400
+      }
+    },
+    "item_recipe_witch_blade": {
+      "id": 533,
+      "name": "item_recipe_witch_blade",
+      "label": "图纸（巫师之刃）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 650
+      }
+    },
+    "item_recipe_wraith_band": {
+      "id": 74,
+      "name": "item_recipe_wraith_band",
+      "label": "图纸（怨灵系带）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 210
+      }
+    },
+    "item_recipe_yasha": {
+      "id": 169,
+      "name": "item_recipe_yasha",
+      "label": "图纸（夜叉）",
+      "icon": "recipe",
+      "scroll": true,
+      "details": {
+        "cost": 550
+      }
+    },
+    "item_refresher": {
+      "id": 110,
+      "name": "item_refresher",
+      "label": "刷新球",
+      "icon": "refresher",
+      "scroll": false,
+      "details": {
+        "cost": 5000,
+        "effects": [
+          {
+            "title": "主动：完全重置",
+            "text": "重置所有技能的冷却时间。与刷新球碎片共享冷却时间。这件物品只会在英雄的主物品栏中进行冷却。"
+          }
+        ],
+        "lore": "一件为巫师量身定做的强力物品。",
+        "stats": [
+          {
+            "label": "生命恢复",
+            "value": "+14"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+7"
+          },
+          {
+            "label": "攻击力",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    "item_relic": {
+      "id": 54,
+      "name": "item_relic",
+      "label": "圣者遗物",
+      "icon": "relic",
+      "scroll": false,
+      "details": {
+        "cost": 3400,
+        "lore": "一件足以改变战争形势的强力武器。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+55"
+          }
+        ]
+      }
+    },
+    "item_ring_of_basilius": {
+      "id": 88,
+      "name": "item_ring_of_basilius",
+      "label": "王者之戒",
+      "icon": "ring_of_basilius",
+      "scroll": false,
+      "details": {
+        "cost": 425,
+        "effects": [
+          {
+            "title": "被动：王者光环",
+            "text": "提升友方单位1点/秒魔法恢复。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "这枚戒指是最伟大的法师才能获得的嘉奖。",
+        "stats": [
+          {
+            "label": "魔法恢复",
+            "value": "+0.25"
+          }
+        ]
+      }
+    },
+    "item_ring_of_health": {
+      "id": 56,
+      "name": "item_ring_of_health",
+      "label": "治疗指环",
+      "icon": "ring_of_health",
+      "scroll": false,
+      "details": {
+        "cost": 700,
+        "lore": "一枚闪闪发光的指环，在一个胖乎乎的半身人尸体下被人所发现。",
+        "stats": [
+          {
+            "label": "生命恢复",
+            "value": "+4.5"
+          }
+        ]
+      }
+    },
+    "item_ring_of_protection": {
+      "id": 12,
+      "name": "item_ring_of_protection",
+      "label": "守护指环",
+      "icon": "ring_of_protection",
+      "scroll": false,
+      "details": {
+        "cost": 175,
+        "lore": "能保护佩戴者的闪光戒指。",
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+2"
+          }
+        ]
+      }
+    },
+    "item_ring_of_regen": {
+      "id": 27,
+      "name": "item_ring_of_regen",
+      "label": "回复戒指",
+      "icon": "ring_of_regen",
+      "scroll": false,
+      "details": {
+        "cost": 175,
+        "lore": "一些侏儒迷信这个戒指能带来好运气。",
+        "stats": [
+          {
+            "label": "生命恢复",
+            "value": "+1.25"
+          }
+        ]
+      }
+    },
+    "item_ring_of_tarrasque": {
+      "id": 279,
+      "name": "item_ring_of_tarrasque",
+      "label": "恐鳌之戒",
+      "icon": "ring_of_tarrasque",
+      "scroll": false,
+      "details": {
+        "cost": 1700,
+        "lore": "一枚永恒的戒指，铸造时使用了一种原本非常简单的血魔法，据推断是主要成分的来源加强了功效。",
+        "stats": [
+          {
+            "label": "生命恢复",
+            "value": "+12"
+          }
+        ]
+      }
+    },
+    "item_ristuls_devotion": {
+      "id": 1944,
+      "name": "item_ristuls_devotion",
+      "label": "瑞斯图尔的奉献",
+      "icon": "ristuls_devotion",
+      "scroll": false,
+      "details": {
+        "cost": 3800,
+        "effects": [
+          {
+            "title": "被动：瑞斯图尔光环",
+            "text": "向周围队友提供20%吸血，18%技能吸血，18%攻击力加成，1点/秒魔法恢复和2点护甲。\n\n作用范围：1200"
+          }
+        ],
+        "notes": [
+          "攻击非英雄单位的吸血效果减少至12%。"
+        ],
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+8"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+1"
+          }
+        ]
+      }
+    },
+    "item_robe": {
+      "id": 19,
+      "name": "item_robe",
+      "label": "法师长袍",
+      "icon": "robe",
+      "scroll": false,
+      "details": {
+        "cost": 450,
+        "lore": "这个长袍将腐化使用者的灵魂，并以给予智慧作为交换。",
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+6"
+          }
+        ]
+      }
+    },
+    "item_rod_of_atos": {
+      "id": 206,
+      "name": "item_rod_of_atos",
+      "label": "阿托斯之棍",
+      "icon": "rod_of_atos",
+      "scroll": false,
+      "details": {
+        "cost": 2250,
+        "effects": [
+          {
+            "title": "主动：致残",
+            "text": "缠绕目标，持续2秒。"
+          }
+        ],
+        "lore": "荒芜之王阿托斯将他的精粹储存在这根看似平平无奇的魔杖中。",
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+15"
+          },
+          {
+            "label": "生命值",
+            "value": "+275"
+          }
+        ]
+      }
+    },
+    "item_sange": {
+      "id": 162,
+      "name": "item_sange",
+      "label": "散华",
+      "icon": "sange",
+      "scroll": false,
+      "details": {
+        "cost": 2000,
+        "lore": "散华是一把异常精准的武器，会自动寻找对方的弱点所在。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+16"
+          },
+          {
+            "label": "减速抗性",
+            "value": "+25%"
+          },
+          {
+            "label": "生命回复",
+            "value": "+16%"
+          }
+        ]
+      }
+    },
+    "item_sange_and_yasha": {
+      "id": 154,
+      "name": "item_sange_and_yasha",
+      "label": "散夜对剑",
+      "icon": "sange_and_yasha",
+      "scroll": false,
+      "details": {
+        "cost": 4000,
+        "lore": "散华和夜叉经过月光的照耀而产生共鸣，双剑合璧发挥出更大的威力。",
+        "notes": [
+          "不会与其他夜叉、散夜对剑以及幻影斧提供的移动速度加成叠加。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+16"
+          },
+          {
+            "label": "敏捷",
+            "value": "+16"
+          },
+          {
+            "label": "状态抗性",
+            "value": "+16%"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+20"
+          },
+          {
+            "label": "移动速度",
+            "value": "+10%"
+          },
+          {
+            "label": "生命回复",
+            "value": "+20%"
+          },
+          {
+            "label": "减速抗性",
+            "value": "+30%"
+          }
+        ]
+      }
+    },
+    "item_satanic": {
+      "id": 156,
+      "name": "item_satanic",
+      "label": "撒旦之邪力",
+      "icon": "satanic",
+      "scroll": false,
+      "details": {
+        "cost": 5050,
+        "effects": [
+          {
+            "title": "主动：不洁狂热",
+            "text": "吸血效果提升至175%，持续6秒。\n\n驱散类型：弱驱散"
+          },
+          {
+            "title": "被动：吸血",
+            "text": "攻击者每次攻击都将根据造成伤害的一定百分比回复生命值。"
+          }
+        ],
+        "lore": "无穷的力量，需要你付出灵魂作为代价。",
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+25"
+          },
+          {
+            "label": "攻击力",
+            "value": "+25"
+          },
+          {
+            "label": "吸血",
+            "value": "+25%"
+          }
+        ]
+      }
+    },
+    "item_shadow_amulet": {
+      "id": 215,
+      "name": "item_shadow_amulet",
+      "label": "暗影护符",
+      "icon": "shadow_amulet",
+      "scroll": false,
+      "details": {
+        "cost": 900,
+        "effects": [
+          {
+            "title": "主动：渐隐",
+            "text": "使自身或友方英雄目标获得隐身效果，持续3.5秒。隐身期间的移动速度减缓35%。"
+          }
+        ],
+        "lore": "一件小小的护符，握住了完全不动就能隔开敌人的感应。",
+        "notes": [
+          "需要3.5秒中的1.25秒才能使英雄完全进入隐身状态。"
+        ],
+        "stats": [
+          {
+            "label": "渐隐时间",
+            "value": "1.25"
+          }
+        ]
+      }
+    },
+    "item_shawl": {
+      "id": 1848,
+      "name": "item_shawl",
+      "label": "披巾",
+      "icon": "shawl",
+      "scroll": false,
+      "details": {
+        "cost": 450,
+        "notes": [
+          "能与其他提高魔法抗性的技能叠加。"
+        ],
+        "stats": [
+          {
+            "label": "魔法抗性",
+            "value": "+10%"
+          }
+        ]
+      }
+    },
+    "item_sheepstick": {
+      "id": 96,
+      "name": "item_sheepstick",
+      "label": "邪恶镰刀",
+      "icon": "sheepstick",
+      "scroll": false,
+      "details": {
+        "cost": 5200,
+        "effects": [
+          {
+            "title": "主动：妖术",
+            "text": "将一个单位变成无害的小动物，持续2.8秒。目标的基础移速变为140，并且被沉默、锁闭和缴械。\n幻象会被立刻消灭。"
+          }
+        ],
+        "lore": "维斯教会中守卫最为森严的圣物，也是法师们最为垂涎的武器。",
+        "notes": [
+          "目标的基础移速将降至140，但是若拥有极限移动速度的状态就不会受影响。"
+        ],
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+30"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+8.5"
+          }
+        ]
+      }
+    },
+    "item_shivas_guard": {
+      "id": 119,
+      "name": "item_shivas_guard",
+      "label": "希瓦的守护",
+      "icon": "shivas_guard",
+      "scroll": false,
+      "details": {
+        "cost": 4500,
+        "effects": [
+          {
+            "title": "主动：极寒冲击",
+            "text": "发出一道寒冷的波动，对敌人造成225点魔法伤害并减速-30%，持续4秒。\n\n作用范围：840"
+          },
+          {
+            "title": "被动：霜冷光环",
+            "text": "降低所有敌人-40攻击速度。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "据说曾经属于某位女神，至今仍保持大部分神力。",
+        "notes": [
+          "极寒冲击的扩张速度为400，最大半径为840。",
+          "极寒冲击将以施放者为中心。",
+          "多个霜冷光环效果不会叠加。",
+          "多个裂隙之石或升级物品的作用范围加成不会叠加。"
+        ],
+        "stats": [
+          {
+            "label": "生命恢复",
+            "value": "0"
+          },
+          {
+            "label": "护甲",
+            "value": "+17"
+          },
+          {
+            "label": "作用范围",
+            "value": "+60"
+          }
+        ]
+      }
+    },
+    "item_silver_edge": {
+      "id": 249,
+      "name": "item_silver_edge",
+      "label": "白银之锋",
+      "icon": "silver_edge",
+      "scroll": false,
+      "details": {
+        "cost": 5700,
+        "effects": [
+          {
+            "title": "主动：疾影步",
+            "text": "进入隐身直到17秒持续时间结束、或者在此之前攻击或施法。隐身时，移动速度将提升18%，而且可以穿越单位。\n\n破隐一击将额外造成300点物理伤害，同时5秒内目标的被动技能无效，移动速度不会超过200。"
+          }
+        ],
+        "lore": "曾经是手刃不义之君的利器，但是后来王国也因此陷入了内乱。",
+        "stats": [
+          {
+            "label": "攻击力",
+            "value": "+70"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+35"
+          },
+          {
+            "label": "力量",
+            "value": "0"
+          },
+          {
+            "label": "智力",
+            "value": "0"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    "item_skadi": {
+      "id": 160,
+      "name": "item_skadi",
+      "label": "斯嘉蒂之眼",
+      "icon": "skadi",
+      "scroll": false,
+      "details": {
+        "cost": 5900,
+        "effects": [
+          {
+            "title": "被动：霜冻攻击",
+            "text": "攻击对敌方远程目标会减缓-40%移动速度，对敌方近战目标会减缓-20%移动速度。攻击还会降低敌人-25%攻击速度和50%生命回复。持续3秒。"
+          }
+        ],
+        "lore": "极度罕见的古物，由苍空之龙看管。",
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+32"
+          },
+          {
+            "label": "生命值",
+            "value": "0"
+          },
+          {
+            "label": "魔法值",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    "item_skypiercer": {
+      "id": 1948,
+      "name": "item_skypiercer",
+      "label": "破天之矛",
+      "icon": "skypiercer",
+      "scroll": false,
+      "details": {
+        "cost": 6000,
+        "effects": [
+          {
+            "title": "主动：缴械",
+            "text": "阻止目标在3秒内进行攻击。"
+          },
+          {
+            "title": "被动：还击",
+            "text": "只要处于敌方英雄的500范围内，缴械就获得125%冷却速度加快。"
+          }
+        ],
+        "notes": [
+          "战争迷雾中附近的幻象和英雄都会触发还击。",
+          "附近的隐身英雄不会触发还击。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+35"
+          },
+          {
+            "label": "护甲",
+            "value": "+5"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+5"
+          },
+          {
+            "label": "减速抗性",
+            "value": "+25%"
+          },
+          {
+            "label": "生命回复",
+            "value": "+20%"
+          },
+          {
+            "label": "闪避",
+            "value": "+25%"
+          }
+        ]
+      }
+    },
+    "item_slippers": {
+      "id": 14,
+      "name": "item_slippers",
+      "label": "敏捷便鞋",
+      "icon": "slippers",
+      "scroll": false,
+      "details": {
+        "cost": 140,
+        "lore": "蜘蛛皮做成的轻便靴子，能让你感觉到刺痛。",
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+3"
+          }
+        ]
+      }
+    },
+    "item_sobi_mask": {
+      "id": 28,
+      "name": "item_sobi_mask",
+      "label": "贤者面罩",
+      "icon": "sobi_mask",
+      "scroll": false,
+      "details": {
+        "cost": 175,
+        "lore": "法师和术士在各类祭祀中常用的面罩。",
+        "stats": [
+          {
+            "label": "魔法恢复",
+            "value": "+0.7"
+          }
+        ]
+      }
+    },
+    "item_solar_crest": {
+      "id": 229,
+      "name": "item_solar_crest",
+      "label": "炎阳纹章",
+      "icon": "solar_crest",
+      "scroll": false,
+      "details": {
+        "cost": 2575,
+        "effects": [
+          {
+            "title": "主动：日耀",
+            "text": "对友军施放可以提供5点护甲，60攻击速度，15%移动速度和350点生命的物理伤害护盾。\n\n对自身施放时护甲、移动速度和攻击速度加成为50%效果。\n\n持续时间：7"
+          }
+        ],
+        "lore": "为了纪念炎日天空所打造的护符。",
+        "notes": [
+          "与长盾共享冷却时间。"
+        ],
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+7"
+          },
+          {
+            "label": "全属性",
+            "value": "0"
+          },
+          {
+            "label": "移动速度",
+            "value": "+25"
+          },
+          {
+            "label": "魔法值",
+            "value": "+200"
+          },
+          {
+            "label": "生命值",
+            "value": "+200"
+          }
+        ]
+      }
+    },
+    "item_soul_booster": {
+      "id": 129,
+      "name": "item_soul_booster",
+      "label": "振魂石",
+      "icon": "soul_booster",
+      "scroll": false,
+      "details": {
+        "cost": 3000,
+        "lore": "再次鼓起丧失的勇气。",
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+425"
+          },
+          {
+            "label": "魔法值",
+            "value": "+425"
+          }
+        ]
+      }
+    },
+    "item_soul_ring": {
+      "id": 178,
+      "name": "item_soul_ring",
+      "label": "灵魂之戒",
+      "icon": "soul_ring",
+      "scroll": false,
+      "details": {
+        "cost": 805,
+        "effects": [
+          {
+            "title": "主动：献身",
+            "text": "消耗170点生命值来暂时获取170点魔法值。持续10秒。\n\n如果获得魔法后超过了自身的魔法上限，多出来的魔法会加入上限，并优先被使用。"
+          }
+        ],
+        "lore": "一枚能吞噬佩带者灵魂的戒指。",
+        "notes": [
+          "如果在持续时间结束时没有使用，额外的魔法将会消失。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+6"
+          },
+          {
+            "label": "护甲",
+            "value": "+2"
+          }
+        ]
+      }
+    },
+    "item_specialists_array": {
+      "id": 1076,
+      "name": "item_specialists_array",
+      "label": "行家阵列",
+      "icon": "specialists_array",
+      "scroll": false,
+      "details": {
+        "cost": 2550,
+        "effects": [
+          {
+            "title": "被动：分裂射击",
+            "text": "远程攻击有30%的概率向非原攻击目标的前方120度角内、攻击距离+150距离内的最多2个附近敌人发射额外弹道。额外弹道造成20 + 75%普通攻击伤害，并且不会触发击中效果。主攻击造成20 + 100%普通攻击伤害。"
+          }
+        ],
+        "lore": "加强扳机的出色器具，源自一位年迈的刺客闲暇时的想法。",
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "0"
+          },
+          {
+            "label": "敏捷",
+            "value": "+15"
+          },
+          {
+            "label": "攻击力",
+            "value": "+20"
+          }
+        ]
+      }
+    },
+    "item_sphere": {
+      "id": 123,
+      "name": "item_sphere",
+      "label": "林肯法球",
+      "icon": "sphere",
+      "scroll": false,
+      "details": {
+        "cost": 4800,
+        "effects": [
+          {
+            "title": "被动：法术抵抗",
+            "text": "每14秒被动抵挡一次大部分指向性技能。"
+          },
+          {
+            "title": "主动：抵抗转移",
+            "text": "将抵挡状态暂时转移给一个友方单位，持续14秒。"
+          }
+        ],
+        "lore": "这个有魔力的球体曾经保护了一位历史上最有名的英雄。",
+        "notes": [
+          "中立物品的指向性技能不会触发法术抵抗。"
+        ],
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+17"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+6.5"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+4.25"
+          }
+        ]
+      }
+    },
+    "item_spirit_vessel": {
+      "id": 267,
+      "name": "item_spirit_vessel",
+      "label": "魂之灵瓮",
+      "icon": "spirit_vessel",
+      "scroll": false,
+      "details": {
+        "cost": 2725,
+        "effects": [
+          {
+            "title": "主动：灵魂释放",
+            "text": "对敌人使用时，每秒减少4%当前生命值，并且生命回复降低70%。每秒造成25点伤害。\n\n对友军使用时，提供40点/秒生命恢复。\n\n持续8秒。\n\n每当敌方英雄在1500范围内死亡时获得充能。"
+          }
+        ],
+        "lore": "由一位神铸造，用来俘获同类的灵魂。",
+        "notes": [
+          "点数为0的灵瓮将获得2点能量。",
+          "只有距离阵亡英雄最近的魂之灵瓮才会获得一点能量。",
+          "如果友方单位被敌方英雄或肉山攻击，效果将会消失。",
+          "不会触发法术抵抗或法术反弹。"
+        ],
+        "stats": [
+          {
+            "label": "魔法恢复",
+            "value": "+1.75"
+          },
+          {
+            "label": "全属性",
+            "value": "+10"
+          },
+          {
+            "label": "护甲",
+            "value": "+2"
+          },
+          {
+            "label": "生命值",
+            "value": "0"
+          }
+        ]
+      }
+    },
+    "item_splintmail": {
+      "id": 1847,
+      "name": "item_splintmail",
+      "label": "片甲",
+      "icon": "splintmail",
+      "scroll": false,
+      "details": {
+        "cost": 950,
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+7"
+          }
+        ]
+      }
+    },
+    "item_staff_of_wizardry": {
+      "id": 23,
+      "name": "item_staff_of_wizardry",
+      "label": "魔力法杖",
+      "icon": "staff_of_wizardry",
+      "scroll": false,
+      "details": {
+        "cost": 1000,
+        "lore": "一个由法师长老代代相传的魔法之杖。",
+        "stats": [
+          {
+            "label": "智力",
+            "value": "+10"
+          }
+        ]
+      }
+    },
+    "item_starforge": {
+      "id": 1946,
+      "name": "item_starforge",
+      "label": "锻星炉",
+      "icon": "starforge",
+      "scroll": false,
+      "details": {
+        "cost": 6000,
+        "effects": [
+          {
+            "title": "主动：陨星锤",
+            "text": "持续施法 - 经过2秒持续施法，0.5秒后召唤一颗流星，打击400范围内敌人，造成0.75秒眩晕和150点冲击伤害。持续造成60点每秒伤害，持续6秒。\n\n非建筑单位额外受到15%最大生命值的冲击伤害，还会被减速15%，持续6秒。\n\n对建筑造成75%伤害。"
+          },
+          {
+            "title": "被动：天界光耀",
+            "text": "你的任意控制效果在敌方单位身上结束后，他们会被烧灼，受到60点每秒伤害，移动速度减缓 15%，持续3秒。\n你的任何技能或物品都能触发天界光耀。\n天界光耀和陨星锤的烧灼效果叠加。"
+          }
+        ],
+        "notes": [
+          "天界光耀可由以下控制效果触发：眩晕、妖术、蛊惑、龙卷风、嘲讽、恐惧、睡眠和放逐。"
+        ],
+        "stats": [
+          {
+            "label": "力量",
+            "value": "+24"
+          },
+          {
+            "label": "敏捷",
+            "value": "+24"
+          },
+          {
+            "label": "智力",
+            "value": "+40"
+          },
+          {
+            "label": "技能增强",
+            "value": "+6%"
+          },
+          {
+            "label": "魔法恢复增强",
+            "value": "+20%"
+          }
+        ]
+      }
+    },
+    "item_swift_blink": {
+      "id": 603,
+      "name": "item_swift_blink",
+      "label": "迅疾闪光",
+      "icon": "swift_blink",
+      "scroll": false,
+      "details": {
+        "cost": 6800,
+        "effects": [
+          {
+            "title": "主动：迅疾闪光",
+            "text": "传送到最远1200距离的位置。\n\n传送后获得40%移动速度加成和相位移动状态，+35点敏捷，持续6秒。\n\n受到来自敌方英雄或肉山的攻击时，迅疾闪光将在3秒内无法使用。"
+          }
+        ],
+        "lore": "一把聪颖的战刃，可以预见佩戴者的动向并加以实现。",
+        "notes": [
+          "快速点击两次会将自己往己方泉水方向传送。"
+        ],
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+25"
+          }
+        ]
+      }
+    },
+    "item_talisman_of_evasion": {
+      "id": 32,
+      "name": "item_talisman_of_evasion",
+      "label": "闪避护符",
+      "icon": "talisman_of_evasion",
+      "scroll": false,
+      "details": {
+        "cost": 1300,
+        "lore": "能让你预知到敌人攻击的项链。",
+        "notes": [
+          "与其他闪避效果为非线性叠加。"
+        ],
+        "stats": [
+          {
+            "label": "闪避",
+            "value": "+15%"
+          }
+        ]
+      }
+    },
+    "item_tiara_of_selemene": {
+      "id": 1802,
+      "name": "item_tiara_of_selemene",
+      "label": "赛莉蒙妮之冠",
+      "icon": "tiara_of_selemene",
+      "scroll": false,
+      "details": {
+        "cost": 1700,
+        "lore": "恩泽的象征，授予了赛莉蒙妮的女祭司。",
+        "stats": [
+          {
+            "label": "魔法恢复",
+            "value": "+5"
+          }
+        ]
+      }
+    },
+    "item_tranquil_boots": {
+      "id": 214,
+      "name": "item_tranquil_boots",
+      "label": "静谧之鞋",
+      "icon": "tranquil_boots",
+      "scroll": false,
+      "details": {
+        "cost": 900,
+        "effects": [
+          {
+            "title": "被动：暂缓",
+            "text": "只要主动攻击英雄或受到任何单位的攻击，生命恢复加成就会降低至14点/秒，并且移动速度加成降低至40，持续13秒。\n多个鞋类物品提供的移动速度加成不叠加。"
+          }
+        ],
+        "lore": "虽然延长了穿戴者的寿命，但这鞋子其实并不可靠。",
+        "stats": [
+          {
+            "label": "移动速度",
+            "value": "+65"
+          },
+          {
+            "label": "护甲",
+            "value": "0"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+14"
+          }
+        ]
+      }
+    },
+    "item_travel_boots": {
+      "id": 48,
+      "name": "item_travel_boots",
+      "label": "远行鞋",
+      "icon": "travel_boots",
+      "scroll": false,
+      "details": {
+        "cost": 2500,
+        "effects": [
+          {
+            "title": "升级：回城卷轴",
+            "text": "使回城卷轴升级。可以对单位使用，降低冷却时间，并且使用时不会消耗次数。\n多个鞋类物品提供的移动速度加成不叠加。"
+          }
+        ],
+        "lore": "足生双翼，上天入地。",
+        "stats": [
+          {
+            "label": "移动速度",
+            "value": "+90"
+          },
+          {
+            "label": "回城卷轴冷却时间",
+            "value": "40"
+          }
+        ]
+      }
+    },
+    "item_travel_boots_2": {
+      "id": 220,
+      "name": "item_travel_boots_2",
+      "label": "远行鞋",
+      "level": 2,
+      "icon": "travel_boots_2",
+      "scroll": false,
+      "details": {
+        "cost": 4500,
+        "effects": [
+          {
+            "title": "升级：回城卷轴",
+            "text": "使回城卷轴升级。可以对单位和英雄使用，降低冷却时间，持续施法时间，并且使用时不会消耗次数。\n多个鞋类物品提供的移动速度加成不叠加。"
+          }
+        ],
+        "lore": "足生双翼，上天入地。",
+        "stats": [
+          {
+            "label": "移动速度",
+            "value": "+110"
+          },
+          {
+            "label": "回城卷轴冷却时间",
+            "value": "40"
+          },
+          {
+            "label": "回城卷轴持续施法时间",
+            "value": "2"
+          }
+        ]
+      }
+    },
+    "item_ultimate_orb": {
+      "id": 24,
+      "name": "item_ultimate_orb",
+      "label": "极限法球",
+      "icon": "ultimate_orb",
+      "scroll": false,
+      "details": {
+        "cost": 2800,
+        "lore": "蕴含生命本质的神秘法球。",
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+15"
+          }
+        ]
+      }
+    },
+    "item_ultimate_scepter": {
+      "id": 108,
+      "name": "item_ultimate_scepter",
+      "label": "阿哈利姆神杖",
+      "icon": "ultimate_scepter",
+      "scroll": false,
+      "details": {
+        "cost": 4200,
+        "effects": [
+          {
+            "title": "被动：技能升级",
+            "text": "提升所有英雄的终极技能或基础技能效果。"
+          }
+        ],
+        "lore": "这把权杖属于拥有半神之力的法师。",
+        "stats": [
+          {
+            "label": "全属性",
+            "value": "+10"
+          },
+          {
+            "label": "生命值",
+            "value": "+175"
+          },
+          {
+            "label": "魔法值",
+            "value": "+175"
+          }
+        ]
+      }
+    },
+    "item_ultimate_scepter_2": {
+      "id": 271,
+      "name": "item_ultimate_scepter_2",
+      "label": "阿哈利姆福佑",
+      "icon": "ultimate_scepter_2",
+      "scroll": false,
+      "details": {
+        "cost": 5800,
+        "effects": [
+          {
+            "title": "被动：技能升级",
+            "text": "提升所有英雄的终极技能或基础技能效果。"
+          }
+        ],
+        "lore": "这把权杖属于拥有半神之力的法师。"
+      }
+    },
+    "item_urn_of_shadows": {
+      "id": 92,
+      "name": "item_urn_of_shadows",
+      "label": "影之灵龛",
+      "icon": "urn_of_shadows",
+      "scroll": false,
+      "details": {
+        "cost": 875,
+        "effects": [
+          {
+            "title": "主动：灵魂释放",
+            "text": "对友方单位施放时提供30点/秒生命恢复，对敌方单位则造成25点每秒伤害。持续8秒。\n\n每当敌方英雄在1500范围内死亡时获得充能。"
+          }
+        ],
+        "lore": "内含强大恶魔的骨灰。",
+        "notes": [
+          "点数为0的灵龛将获得2点能量。",
+          "如果友方单位被敌方英雄或肉山攻击，效果将会消失。",
+          "不会触发法术抵抗或法术反弹。"
+        ],
+        "stats": [
+          {
+            "label": "魔法恢复",
+            "value": "+1"
+          },
+          {
+            "label": "全属性",
+            "value": "+2"
+          },
+          {
+            "label": "护甲",
+            "value": "+2"
+          }
+        ]
+      }
+    },
+    "item_vanguard": {
+      "id": 125,
+      "name": "item_vanguard",
+      "label": "先锋盾",
+      "icon": "vanguard",
+      "scroll": false,
+      "details": {
+        "cost": 1700,
+        "effects": [
+          {
+            "title": "被动：伤害格挡",
+            "text": "拥有60%几率格挡伤害，近战英雄可格挡50点伤害，远程英雄可格挡25点。"
+          }
+        ],
+        "lore": "能够让持有者躲过最致命攻击的强力盾牌。",
+        "notes": [
+          "多种伤害格挡物品的效果互不叠加。"
+        ],
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+250"
+          },
+          {
+            "label": "生命恢复",
+            "value": "+4.5"
+          }
+        ]
+      }
+    },
+    "item_veil_of_discord": {
+      "id": 190,
+      "name": "item_veil_of_discord",
+      "label": "纷争面纱",
+      "icon": "veil_of_discord",
+      "scroll": false,
+      "details": {
+        "cost": 1700,
+        "effects": [
+          {
+            "title": "主动：法术虚弱",
+            "text": "发出一波弱化冲击，使900范围内敌方英雄受到的技能伤害增加8%。\n\n可以在持续施法期间施放。\n\n持续时间：16秒。"
+          }
+        ],
+        "lore": "一个堕落法师的头饰。",
+        "notes": [
+          "法术虚弱不与血精石的法术虚弱光环叠加。"
+        ],
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+175"
+          },
+          {
+            "label": "智力",
+            "value": "+10"
+          },
+          {
+            "label": "技能吸血",
+            "value": "+18%"
+          }
+        ]
+      }
+    },
+    "item_vitality_booster": {
+      "id": 61,
+      "name": "item_vitality_booster",
+      "label": "活力之球",
+      "icon": "vitality_booster",
+      "scroll": false,
+      "details": {
+        "cost": 1000,
+        "lore": "一块在战士家族中世代相传的红宝石。",
+        "stats": [
+          {
+            "label": "生命值",
+            "value": "+250"
+          }
+        ]
+      }
+    },
+    "item_vladmir": {
+      "id": 81,
+      "name": "item_vladmir",
+      "label": "弗拉迪米尔的祭品",
+      "icon": "vladmir",
+      "scroll": false,
+      "details": {
+        "cost": 2200,
+        "effects": [
+          {
+            "title": "被动：弗拉迪米尔光环",
+            "text": "向周围队友提供20%吸血，18%攻击力加成，1点/秒魔法恢复和1点护甲。\n\n作用范围：1200"
+          }
+        ],
+        "lore": "一副怪异的面具，纠缠着死去吸血鬼的怨念。",
+        "notes": [
+          "攻击非英雄单位的吸血效果减少至12%。"
+        ],
+        "stats": [
+          {
+            "label": "护甲",
+            "value": "+2"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+0.75"
+          }
+        ]
+      }
+    },
+    "item_void_stone": {
+      "id": 57,
+      "name": "item_void_stone",
+      "label": "虚无宝石",
+      "icon": "void_stone",
+      "scroll": false,
+      "details": {
+        "cost": 700,
+        "lore": "一件曾被用来引导冥界魔法的珠宝，这个戒指中跃动着魔力。",
+        "stats": [
+          {
+            "label": "魔法恢复",
+            "value": "+1.75"
+          }
+        ]
+      }
+    },
+    "item_voodoo_mask": {
+      "id": 473,
+      "name": "item_voodoo_mask",
+      "label": "巫毒面具",
+      "icon": "voodoo_mask",
+      "scroll": false,
+      "details": {
+        "cost": 650,
+        "effects": [
+          {
+            "title": "被动：技能吸血",
+            "text": "佩戴者每次对敌人造成技能伤害都将根据造成伤害的一定百分比回复生命值。"
+          }
+        ],
+        "lore": "一副面具，适合从施法者和敌人之间的奥术维系里吸收少许。",
+        "notes": [
+          "纯粹伤害或反弹伤害不会进行治疗。"
+        ],
+        "stats": [
+          {
+            "label": "技能吸血",
+            "value": "+15%"
+          }
+        ]
+      }
+    },
+    "item_wind_lace": {
+      "id": 244,
+      "name": "item_wind_lace",
+      "label": "风灵之纹",
+      "icon": "wind_lace",
+      "scroll": false,
+      "details": {
+        "cost": 225,
+        "description": "多个风灵之纹的加成效果不会叠加。",
+        "lore": "脚跟经过轻风的吹拂，在战斗中更加轻盈。",
+        "stats": [
+          {
+            "label": "移动速度",
+            "value": "+15"
+          }
+        ]
+      }
+    },
+    "item_wind_waker": {
+      "id": 610,
+      "name": "item_wind_waker",
+      "label": "风之杖",
+      "icon": "wind_waker",
+      "scroll": false,
+      "details": {
+        "cost": 6800,
+        "effects": [
+          {
+            "title": "主动：龙卷风",
+            "text": "使目标单位被卷入龙卷风中，持续2.5秒，并处于无敌状态。可以对自身、敌方单位或友方单位使用龙卷风。对自身使用后，自身能使龙卷风以300的移速进行移动。\n\n敌方单位落地后将受到50点魔法伤害。\n驱散类型：弱驱散"
+          }
+        ],
+        "lore": "对于部分人来说，足以证明看不见的势力操控着现实位面发生的事件。",
+        "notes": [
+          "龙卷风可以驱散部分正面和负面状态。",
+          "对自身施放时，龙卷风可以任意移动，移动速度为360。",
+          "龙卷风持续时间不受状态抗性影响。"
+        ],
+        "stats": [
+          {
+            "label": "移动速度",
+            "value": "+25"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+3"
+          },
+          {
+            "label": "智力",
+            "value": "+35"
+          }
+        ]
+      }
+    },
+    "item_witch_blade": {
+      "id": 534,
+      "name": "item_witch_blade",
+      "label": "巫师之刃",
+      "icon": "witch_blade",
+      "scroll": false,
+      "details": {
+        "cost": 2775,
+        "effects": [
+          {
+            "title": "被动：巫师之刃",
+            "text": "使下次攻击施加毒素，持续4秒，减缓25%移动速度，并且每秒造成0.75倍智力值的伤害。本次攻击具有克敌机先效果。"
+          }
+        ],
+        "lore": "一把怨毒的战刃，它鲁莽的创造者不慎将自己的灵魂依附在上面。",
+        "notes": [
+          "幻象不会施加巫师之刃效果"
+        ],
+        "stats": [
+          {
+            "label": "攻击速度",
+            "value": "+40"
+          },
+          {
+            "label": "智力",
+            "value": "+12"
+          },
+          {
+            "label": "魔法恢复",
+            "value": "+1.5"
+          },
+          {
+            "label": "护甲",
+            "value": "+5"
+          },
+          {
+            "label": "弹道速度",
+            "value": "+300"
+          }
+        ]
+      }
+    },
+    "item_wizard_hat": {
+      "id": 1849,
+      "name": "item_wizard_hat",
+      "label": "巫师帽",
+      "icon": "wizard_hat",
+      "scroll": false,
+      "details": {
+        "cost": 250,
+        "stats": [
+          {
+            "label": "魔法值",
+            "value": "+125"
+          }
+        ]
+      }
+    },
+    "item_wraith_band": {
+      "id": 75,
+      "name": "item_wraith_band",
+      "label": "怨灵系带",
+      "icon": "wraith_band",
+      "scroll": false,
+      "details": {
+        "cost": 505,
+        "lore": "总是回响着微弱耳语的圆环。",
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+5"
+          },
+          {
+            "label": "力量",
+            "value": "+2"
+          },
+          {
+            "label": "智力",
+            "value": "+2"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+10"
+          },
+          {
+            "label": "护甲",
+            "value": "+1.75"
+          }
+        ]
+      }
+    },
+    "item_yasha": {
+      "id": 170,
+      "name": "item_yasha",
+      "label": "夜叉",
+      "icon": "yasha",
+      "scroll": false,
+      "details": {
+        "cost": 2000,
+        "lore": "夜叉可以称得上有史以来最轻巧的武器。",
+        "notes": [
+          "不会与其他夜叉、散夜对剑以及幻影斧提供的移动速度加成叠加。"
+        ],
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+16"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+15"
+          },
+          {
+            "label": "移动速度",
+            "value": "+6%"
+          }
+        ]
+      }
+    },
+    "item_yasha_and_kaya": {
+      "id": 277,
+      "name": "item_yasha_and_kaya",
+      "label": "慧夜对剑",
+      "icon": "yasha_and_kaya",
+      "scroll": false,
+      "details": {
+        "cost": 4000,
+        "lore": "夜叉和慧光配成一对时会产生共鸣。",
+        "stats": [
+          {
+            "label": "敏捷",
+            "value": "+16"
+          },
+          {
+            "label": "智力",
+            "value": "+16"
+          },
+          {
+            "label": "攻击速度",
+            "value": "+20"
+          },
+          {
+            "label": "魔法恢复增强",
+            "value": "+25%"
+          },
+          {
+            "label": "移动速度",
+            "value": "+10%"
+          },
+          {
+            "label": "技能增强",
+            "value": "+10%"
+          },
+          {
+            "label": "施法速度加成",
+            "value": "+25%"
+          }
+        ]
+      }
+    }
+  },
+  "recipes": {
+    "item_arcane_blink": [
+      [
+        {
+          "item": "item_blink",
+          "count": 1
+        },
+        {
+          "item": "item_mystic_staff",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_arcane_blink",
+          "count": 1
+        }
+      ]
+    ],
+    "item_swift_blink": [
+      [
+        {
+          "item": "item_blink",
+          "count": 1
+        },
+        {
+          "item": "item_eagle",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_swift_blink",
+          "count": 1
+        }
+      ]
+    ],
+    "item_overwhelming_blink": [
+      [
+        {
+          "item": "item_blink",
+          "count": 1
+        },
+        {
+          "item": "item_reaver",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_overwhelming_blink",
+          "count": 1
+        }
+      ]
+    ],
+    "item_moon_shard": [
+      [
+        {
+          "item": "item_hyperstone",
+          "count": 2
+        }
+      ]
+    ],
+    "item_magic_wand": [
+      [
+        {
+          "item": "item_magic_stick",
+          "count": 1
+        },
+        {
+          "item": "item_branches",
+          "count": 2
+        },
+        {
+          "item": "item_recipe_magic_wand",
+          "count": 1
+        }
+      ]
+    ],
+    "item_bloodslinger": [
+      [
+        {
+          "item": "item_sobi_mask",
+          "count": 1
+        },
+        {
+          "item": "item_mantle",
+          "count": 2
+        },
+        {
+          "item": "item_blood_grenade",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_bloodslinger",
+          "count": 1
+        }
+      ]
+    ],
+    "item_travel_boots": [
+      [
+        {
+          "item": "item_boots",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_travel_boots",
+          "count": 1
+        }
+      ]
+    ],
+    "item_travel_boots_2": [
+      [
+        {
+          "item": "item_travel_boots",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_travel_boots",
+          "count": 1
+        }
+      ]
+    ],
+    "item_phase_boots": [
+      [
+        {
+          "item": "item_boots",
+          "count": 1
+        },
+        {
+          "item": "item_chainmail",
+          "count": 1
+        },
+        {
+          "item": "item_blades_of_attack",
+          "count": 1
+        }
+      ]
+    ],
+    "item_power_treads": [
+      [
+        {
+          "item": "item_boots",
+          "count": 1
+        },
+        {
+          "item": "item_gloves",
+          "count": 1
+        },
+        {
+          "item": "item_belt_of_strength",
+          "count": 1
+        }
+      ],
+      [
+        {
+          "item": "item_boots",
+          "count": 1
+        },
+        {
+          "item": "item_gloves",
+          "count": 1
+        },
+        {
+          "item": "item_robe",
+          "count": 1
+        }
+      ],
+      [
+        {
+          "item": "item_boots",
+          "count": 1
+        },
+        {
+          "item": "item_gloves",
+          "count": 1
+        },
+        {
+          "item": "item_boots_of_elves",
+          "count": 1
+        }
+      ]
+    ],
+    "item_phylactery": [
+      [
+        {
+          "item": "item_pers",
+          "count": 1
+        },
+        {
+          "item": "item_diadem",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_phylactery",
+          "count": 1
+        }
+      ]
+    ],
+    "item_caduceus": [
+      [
+        {
+          "item": "item_force_staff",
+          "count": 1
+        },
+        {
+          "item": "item_phylactery",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_caduceus",
+          "count": 1
+        }
+      ]
+    ],
+    "item_hand_of_midas": [
+      [
+        {
+          "item": "item_gloves",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_hand_of_midas",
+          "count": 1
+        }
+      ]
+    ],
+    "item_oblivion_staff": [
+      [
+        {
+          "item": "item_blitz_knuckles",
+          "count": 1
+        },
+        {
+          "item": "item_robe",
+          "count": 1
+        },
+        {
+          "item": "item_sobi_mask",
+          "count": 1
+        }
+      ]
+    ],
+    "item_witch_blade": [
+      [
+        {
+          "item": "item_oblivion_staff",
+          "count": 1
+        },
+        {
+          "item": "item_chainmail",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_witch_blade",
+          "count": 1
+        }
+      ]
+    ],
+    "item_pers": [
+      [
+        {
+          "item": "item_ring_of_health",
+          "count": 1
+        },
+        {
+          "item": "item_void_stone",
+          "count": 1
+        }
+      ]
+    ],
+    "item_bracer": [
+      [
+        {
+          "item": "item_circlet",
+          "count": 1
+        },
+        {
+          "item": "item_gauntlets",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_bracer",
+          "count": 1
+        }
+      ]
+    ],
+    "item_wraith_band": [
+      [
+        {
+          "item": "item_circlet",
+          "count": 1
+        },
+        {
+          "item": "item_slippers",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_wraith_band",
+          "count": 1
+        }
+      ]
+    ],
+    "item_null_talisman": [
+      [
+        {
+          "item": "item_circlet",
+          "count": 1
+        },
+        {
+          "item": "item_mantle",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_null_talisman",
+          "count": 1
+        }
+      ]
+    ],
+    "item_mekansm": [
+      [
+        {
+          "item": "item_headdress",
+          "count": 1
+        },
+        {
+          "item": "item_chainmail",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_mekansm",
+          "count": 1
+        }
+      ]
+    ],
+    "item_vladmir": [
+      [
+        {
+          "item": "item_buckler",
+          "count": 1
+        },
+        {
+          "item": "item_ring_of_basilius",
+          "count": 1
+        },
+        {
+          "item": "item_lifesteal",
+          "count": 1
+        },
+        {
+          "item": "item_blades_of_attack",
+          "count": 1
+        }
+      ]
+    ],
+    "item_ristuls_devotion": [
+      [
+        {
+          "item": "item_vladmir",
+          "count": 1
+        },
+        {
+          "item": "item_splintmail",
+          "count": 1
+        },
+        {
+          "item": "item_voodoo_mask",
+          "count": 1
+        }
+      ]
+    ],
+    "item_buckler": [
+      [
+        {
+          "item": "item_ring_of_protection",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_buckler",
+          "count": 1
+        }
+      ]
+    ],
+    "item_ring_of_basilius": [
+      [
+        {
+          "item": "item_sobi_mask",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_ring_of_basilius",
+          "count": 1
+        }
+      ]
+    ],
+    "item_holy_locket": [
+      [
+        {
+          "item": "item_magic_wand",
+          "count": 1
+        },
+        {
+          "item": "item_crown",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_holy_locket",
+          "count": 1
+        }
+      ]
+    ],
+    "item_pipe": [
+      [
+        {
+          "item": "item_ring_of_tarrasque",
+          "count": 1
+        },
+        {
+          "item": "item_cloak",
+          "count": 1
+        },
+        {
+          "item": "item_shawl",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_pipe",
+          "count": 1
+        }
+      ]
+    ],
+    "item_urn_of_shadows": [
+      [
+        {
+          "item": "item_sobi_mask",
+          "count": 1
+        },
+        {
+          "item": "item_ring_of_protection",
+          "count": 1
+        },
+        {
+          "item": "item_circlet",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_urn_of_shadows",
+          "count": 1
+        }
+      ]
+    ],
+    "item_headdress": [
+      [
+        {
+          "item": "item_ring_of_regen",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_headdress",
+          "count": 1
+        }
+      ]
+    ],
+    "item_sheepstick": [
+      [
+        {
+          "item": "item_mystic_staff",
+          "count": 1
+        },
+        {
+          "item": "item_tiara_of_selemene",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_sheepstick",
+          "count": 1
+        }
+      ]
+    ],
+    "item_orchid": [
+      [
+        {
+          "item": "item_oblivion_staff",
+          "count": 1
+        },
+        {
+          "item": "item_claymore",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_orchid",
+          "count": 1
+        }
+      ]
+    ],
+    "item_bloodthorn": [
+      [
+        {
+          "item": "item_orchid",
+          "count": 1
+        },
+        {
+          "item": "item_oblivion_staff",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_bloodthorn",
+          "count": 1
+        }
+      ]
+    ],
+    "item_echo_sabre": [
+      [
+        {
+          "item": "item_ogre_axe",
+          "count": 1
+        },
+        {
+          "item": "item_broadsword",
+          "count": 1
+        },
+        {
+          "item": "item_void_stone",
+          "count": 1
+        }
+      ]
+    ],
+    "item_cyclone": [
+      [
+        {
+          "item": "item_staff_of_wizardry",
+          "count": 1
+        },
+        {
+          "item": "item_void_stone",
+          "count": 1
+        },
+        {
+          "item": "item_wind_lace",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_cyclone",
+          "count": 1
+        }
+      ]
+    ],
+    "item_wind_waker": [
+      [
+        {
+          "item": "item_cyclone",
+          "count": 1
+        },
+        {
+          "item": "item_mystic_staff",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_wind_waker",
+          "count": 1
+        }
+      ]
+    ],
+    "item_aether_lens": [
+      [
+        {
+          "item": "item_energy_booster",
+          "count": 1
+        },
+        {
+          "item": "item_void_stone",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_aether_lens",
+          "count": 1
+        }
+      ]
+    ],
+    "item_force_staff": [
+      [
+        {
+          "item": "item_staff_of_wizardry",
+          "count": 1
+        },
+        {
+          "item": "item_fluffy_hat",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_force_staff",
+          "count": 1
+        }
+      ]
+    ],
+    "item_hurricane_pike": [
+      [
+        {
+          "item": "item_force_staff",
+          "count": 1
+        },
+        {
+          "item": "item_dragon_lance",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_hurricane_pike",
+          "count": 1
+        }
+      ]
+    ],
+    "item_dagon": [
+      [
+        {
+          "item": "item_point_booster",
+          "count": 1
+        },
+        {
+          "item": "item_crown",
+          "count": 1
+        },
+        {
+          "item": "item_wizard_hat",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_dagon",
+          "count": 1
+        }
+      ]
+    ],
+    "item_dagon_2": [
+      [
+        {
+          "item": "item_dagon",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_dagon",
+          "count": 1
+        }
+      ]
+    ],
+    "item_dagon_3": [
+      [
+        {
+          "item": "item_dagon_2",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_dagon",
+          "count": 1
+        }
+      ]
+    ],
+    "item_dagon_4": [
+      [
+        {
+          "item": "item_dagon_3",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_dagon",
+          "count": 1
+        }
+      ]
+    ],
+    "item_dagon_5": [
+      [
+        {
+          "item": "item_dagon_4",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_dagon",
+          "count": 1
+        }
+      ]
+    ],
+    "item_ultimate_scepter": [
+      [
+        {
+          "item": "item_point_booster",
+          "count": 1
+        },
+        {
+          "item": "item_staff_of_wizardry",
+          "count": 1
+        },
+        {
+          "item": "item_ogre_axe",
+          "count": 1
+        },
+        {
+          "item": "item_blade_of_alacrity",
+          "count": 1
+        }
+      ]
+    ],
+    "item_ultimate_scepter_2": [
+      [
+        {
+          "item": "item_ultimate_scepter",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_ultimate_scepter_2",
+          "count": 1
+        }
+      ]
+    ],
+    "item_refresher": [
+      [
+        {
+          "item": "item_ring_of_tarrasque",
+          "count": 1
+        },
+        {
+          "item": "item_tiara_of_selemene",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_refresher",
+          "count": 1
+        }
+      ]
+    ],
+    "item_assault": [
+      [
+        {
+          "item": "item_buckler",
+          "count": 1
+        },
+        {
+          "item": "item_hyperstone",
+          "count": 1
+        },
+        {
+          "item": "item_platemail",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_assault",
+          "count": 1
+        }
+      ]
+    ],
+    "item_heart": [
+      [
+        {
+          "item": "item_reaver",
+          "count": 1
+        },
+        {
+          "item": "item_ring_of_tarrasque",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_heart",
+          "count": 1
+        }
+      ]
+    ],
+    "item_black_king_bar": [
+      [
+        {
+          "item": "item_mithril_hammer",
+          "count": 1
+        },
+        {
+          "item": "item_ogre_axe",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_black_king_bar",
+          "count": 1
+        }
+      ]
+    ],
+    "item_shivas_guard": [
+      [
+        {
+          "item": "item_platemail",
+          "count": 1
+        },
+        {
+          "item": "item_splintmail",
+          "count": 1
+        },
+        {
+          "item": "item_chasm_stone",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_shivas_guard",
+          "count": 1
+        }
+      ]
+    ],
+    "item_bloodstone": [
+      [
+        {
+          "item": "item_veil_of_discord",
+          "count": 1
+        },
+        {
+          "item": "item_soul_booster",
+          "count": 1
+        }
+      ]
+    ],
+    "item_sphere": [
+      [
+        {
+          "item": "item_pers",
+          "count": 1
+        },
+        {
+          "item": "item_ultimate_orb",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_sphere",
+          "count": 1
+        }
+      ]
+    ],
+    "item_lotus_orb": [
+      [
+        {
+          "item": "item_pers",
+          "count": 1
+        },
+        {
+          "item": "item_platemail",
+          "count": 1
+        },
+        {
+          "item": "item_energy_booster",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_lotus_orb",
+          "count": 1
+        }
+      ]
+    ],
+    "item_meteor_hammer": [
+      [
+        {
+          "item": "item_kaya",
+          "count": 1
+        },
+        {
+          "item": "item_crown",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_meteor_hammer",
+          "count": 1
+        }
+      ]
+    ],
+    "item_starforge": [
+      [
+        {
+          "item": "item_meteor_hammer",
+          "count": 1
+        },
+        {
+          "item": "item_ultimate_orb",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_starforge",
+          "count": 1
+        }
+      ]
+    ],
+    "item_nullifier": [
+      [
+        {
+          "item": "item_relic",
+          "count": 1
+        },
+        {
+          "item": "item_splintmail",
+          "count": 1
+        }
+      ]
+    ],
+    "item_aeon_disk": [
+      [
+        {
+          "item": "item_vitality_booster",
+          "count": 1
+        },
+        {
+          "item": "item_energy_booster",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_aeon_disk",
+          "count": 1
+        }
+      ]
+    ],
+    "item_kaya": [
+      [
+        {
+          "item": "item_staff_of_wizardry",
+          "count": 1
+        },
+        {
+          "item": "item_robe",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_kaya",
+          "count": 1
+        }
+      ]
+    ],
+    "item_spirit_vessel": [
+      [
+        {
+          "item": "item_urn_of_shadows",
+          "count": 1
+        },
+        {
+          "item": "item_diadem",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_spirit_vessel",
+          "count": 1
+        }
+      ]
+    ],
+    "item_essence_distiller": [
+      [
+        {
+          "item": "item_urn_of_shadows",
+          "count": 1
+        },
+        {
+          "item": "item_chainmail",
+          "count": 1
+        },
+        {
+          "item": "item_wizard_hat",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_essence_distiller",
+          "count": 1
+        }
+      ]
+    ],
+    "item_vanguard": [
+      [
+        {
+          "item": "item_vitality_booster",
+          "count": 1
+        },
+        {
+          "item": "item_ring_of_health",
+          "count": 1
+        }
+      ]
+    ],
+    "item_crimson_guard": [
+      [
+        {
+          "item": "item_vanguard",
+          "count": 1
+        },
+        {
+          "item": "item_buckler",
+          "count": 1
+        },
+        {
+          "item": "item_helm_of_iron_will",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_crimson_guard",
+          "count": 1
+        }
+      ]
+    ],
+    "item_blade_mail": [
+      [
+        {
+          "item": "item_broadsword",
+          "count": 1
+        },
+        {
+          "item": "item_splintmail",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_blade_mail",
+          "count": 1
+        }
+      ]
+    ],
+    "item_soul_booster": [
+      [
+        {
+          "item": "item_point_booster",
+          "count": 1
+        },
+        {
+          "item": "item_vitality_booster",
+          "count": 1
+        },
+        {
+          "item": "item_energy_booster",
+          "count": 1
+        }
+      ]
+    ],
+    "item_consecrated_wraps": [
+      [
+        {
+          "item": "item_vitality_booster",
+          "count": 1
+        },
+        {
+          "item": "item_shawl",
+          "count": 1
+        },
+        {
+          "item": "item_crown",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_consecrated_wraps",
+          "count": 1
+        }
+      ]
+    ],
+    "item_crellas_crozier": [
+      [
+        {
+          "item": "item_ghost",
+          "count": 1
+        },
+        {
+          "item": "item_soul_booster",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_crellas_crozier",
+          "count": 1
+        }
+      ]
+    ],
+    "item_rapier": [
+      [
+        {
+          "item": "item_relic",
+          "count": 1
+        },
+        {
+          "item": "item_demon_edge",
+          "count": 1
+        }
+      ]
+    ],
+    "item_monkey_king_bar": [
+      [
+        {
+          "item": "item_demon_edge",
+          "count": 1
+        },
+        {
+          "item": "item_blitz_knuckles",
+          "count": 1
+        },
+        {
+          "item": "item_quarterstaff",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_monkey_king_bar",
+          "count": 1
+        }
+      ]
+    ],
+    "item_radiance": [
+      [
+        {
+          "item": "item_relic",
+          "count": 1
+        },
+        {
+          "item": "item_talisman_of_evasion",
+          "count": 1
+        }
+      ]
+    ],
+    "item_butterfly": [
+      [
+        {
+          "item": "item_eagle",
+          "count": 1
+        },
+        {
+          "item": "item_talisman_of_evasion",
+          "count": 1
+        },
+        {
+          "item": "item_quarterstaff",
+          "count": 1
+        }
+      ]
+    ],
+    "item_greater_crit": [
+      [
+        {
+          "item": "item_lesser_crit",
+          "count": 1
+        },
+        {
+          "item": "item_demon_edge",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_greater_crit",
+          "count": 1
+        }
+      ]
+    ],
+    "item_basher": [
+      [
+        {
+          "item": "item_mithril_hammer",
+          "count": 1
+        },
+        {
+          "item": "item_belt_of_strength",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_basher",
+          "count": 1
+        }
+      ]
+    ],
+    "item_bfury": [
+      [
+        {
+          "item": "item_pers",
+          "count": 1
+        },
+        {
+          "item": "item_broadsword",
+          "count": 2
+        },
+        {
+          "item": "item_quelling_blade",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_bfury",
+          "count": 1
+        }
+      ]
+    ],
+    "item_manta": [
+      [
+        {
+          "item": "item_yasha",
+          "count": 1
+        },
+        {
+          "item": "item_diadem",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_manta",
+          "count": 1
+        }
+      ]
+    ],
+    "item_lesser_crit": [
+      [
+        {
+          "item": "item_claymore",
+          "count": 1
+        },
+        {
+          "item": "item_blades_of_attack",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_lesser_crit",
+          "count": 1
+        }
+      ]
+    ],
+    "item_dragon_lance": [
+      [
+        {
+          "item": "item_blade_of_alacrity",
+          "count": 1
+        },
+        {
+          "item": "item_belt_of_strength",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_dragon_lance",
+          "count": 1
+        }
+      ]
+    ],
+    "item_armlet": [
+      [
+        {
+          "item": "item_helm_of_iron_will",
+          "count": 1
+        },
+        {
+          "item": "item_gloves",
+          "count": 1
+        },
+        {
+          "item": "item_blades_of_attack",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_armlet",
+          "count": 1
+        }
+      ]
+    ],
+    "item_invis_sword": [
+      [
+        {
+          "item": "item_claymore",
+          "count": 1
+        },
+        {
+          "item": "item_blitz_knuckles",
+          "count": 1
+        },
+        {
+          "item": "item_shadow_amulet",
+          "count": 1
+        }
+      ]
+    ],
+    "item_silver_edge": [
+      [
+        {
+          "item": "item_invis_sword",
+          "count": 1
+        },
+        {
+          "item": "item_demon_edge",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_silver_edge",
+          "count": 1
+        }
+      ]
+    ],
+    "item_sange_and_yasha": [
+      [
+        {
+          "item": "item_sange",
+          "count": 1
+        },
+        {
+          "item": "item_yasha",
+          "count": 1
+        }
+      ]
+    ],
+    "item_kaya_and_sange": [
+      [
+        {
+          "item": "item_kaya",
+          "count": 1
+        },
+        {
+          "item": "item_sange",
+          "count": 1
+        }
+      ]
+    ],
+    "item_yasha_and_kaya": [
+      [
+        {
+          "item": "item_yasha",
+          "count": 1
+        },
+        {
+          "item": "item_kaya",
+          "count": 1
+        }
+      ]
+    ],
+    "item_satanic": [
+      [
+        {
+          "item": "item_reaver",
+          "count": 1
+        },
+        {
+          "item": "item_claymore",
+          "count": 1
+        },
+        {
+          "item": "item_lifesteal",
+          "count": 1
+        }
+      ]
+    ],
+    "item_mjollnir": [
+      [
+        {
+          "item": "item_maelstrom",
+          "count": 1
+        },
+        {
+          "item": "item_hyperstone",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_mjollnir",
+          "count": 1
+        }
+      ]
+    ],
+    "item_skadi": [
+      [
+        {
+          "item": "item_ultimate_orb",
+          "count": 2
+        },
+        {
+          "item": "item_orb_of_frost",
+          "count": 1
+        }
+      ]
+    ],
+    "item_sange": [
+      [
+        {
+          "item": "item_ogre_axe",
+          "count": 1
+        },
+        {
+          "item": "item_belt_of_strength",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_sange",
+          "count": 1
+        }
+      ]
+    ],
+    "item_helm_of_the_dominator": [
+      [
+        {
+          "item": "item_helm_of_iron_will",
+          "count": 1
+        },
+        {
+          "item": "item_crown",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_helm_of_the_dominator",
+          "count": 1
+        }
+      ]
+    ],
+    "item_maelstrom": [
+      [
+        {
+          "item": "item_mithril_hammer",
+          "count": 1
+        },
+        {
+          "item": "item_gloves",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_maelstrom",
+          "count": 1
+        }
+      ]
+    ],
+    "item_gungir": [
+      [
+        {
+          "item": "item_rod_of_atos",
+          "count": 1
+        },
+        {
+          "item": "item_point_booster",
+          "count": 1
+        },
+        {
+          "item": "item_chasm_stone",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_gungir",
+          "count": 1
+        }
+      ]
+    ],
+    "item_desolator": [
+      [
+        {
+          "item": "item_mithril_hammer",
+          "count": 2
+        },
+        {
+          "item": "item_blight_stone",
+          "count": 1
+        }
+      ]
+    ],
+    "item_yasha": [
+      [
+        {
+          "item": "item_blade_of_alacrity",
+          "count": 1
+        },
+        {
+          "item": "item_boots_of_elves",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_yasha",
+          "count": 1
+        }
+      ]
+    ],
+    "item_mask_of_madness": [
+      [
+        {
+          "item": "item_lifesteal",
+          "count": 1
+        },
+        {
+          "item": "item_quarterstaff",
+          "count": 1
+        }
+      ]
+    ],
+    "item_diffusal_blade": [
+      [
+        {
+          "item": "item_blade_of_alacrity",
+          "count": 1
+        },
+        {
+          "item": "item_robe",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_diffusal_blade",
+          "count": 1
+        }
+      ]
+    ],
+    "item_disperser": [
+      [
+        {
+          "item": "item_diffusal_blade",
+          "count": 1
+        },
+        {
+          "item": "item_eagle",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_disperser",
+          "count": 1
+        }
+      ]
+    ],
+    "item_ethereal_blade": [
+      [
+        {
+          "item": "item_ultimate_orb",
+          "count": 1
+        },
+        {
+          "item": "item_ghost",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_ethereal_blade",
+          "count": 1
+        }
+      ]
+    ],
+    "item_soul_ring": [
+      [
+        {
+          "item": "item_ring_of_protection",
+          "count": 1
+        },
+        {
+          "item": "item_gauntlets",
+          "count": 2
+        },
+        {
+          "item": "item_recipe_soul_ring",
+          "count": 1
+        }
+      ]
+    ],
+    "item_arcane_boots": [
+      [
+        {
+          "item": "item_boots",
+          "count": 1
+        },
+        {
+          "item": "item_ring_of_basilius",
+          "count": 1
+        },
+        {
+          "item": "item_wizard_hat",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_arcane_boots",
+          "count": 1
+        }
+      ]
+    ],
+    "item_octarine_core": [
+      [
+        {
+          "item": "item_soul_booster",
+          "count": 1
+        },
+        {
+          "item": "item_tiara_of_selemene",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_octarine_core",
+          "count": 1
+        }
+      ]
+    ],
+    "item_orb_of_corrosion": [
+      [
+        {
+          "item": "item_orb_of_frost",
+          "count": 1
+        },
+        {
+          "item": "item_blight_stone",
+          "count": 1
+        },
+        {
+          "item": "item_slippers",
+          "count": 2
+        }
+      ]
+    ],
+    "item_falcon_blade": [
+      [
+        {
+          "item": "item_blades_of_attack",
+          "count": 1
+        },
+        {
+          "item": "item_fluffy_hat",
+          "count": 1
+        },
+        {
+          "item": "item_sobi_mask",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_falcon_blade",
+          "count": 1
+        }
+      ]
+    ],
+    "item_mage_slayer": [
+      [
+        {
+          "item": "item_pers",
+          "count": 1
+        },
+        {
+          "item": "item_cloak",
+          "count": 1
+        },
+        {
+          "item": "item_blades_of_attack",
+          "count": 1
+        },
+        {
+          "item": "item_orb_of_venom",
+          "count": 1
+        }
+      ]
+    ],
+    "item_ancient_janggo": [
+      [
+        {
+          "item": "item_headdress",
+          "count": 1
+        },
+        {
+          "item": "item_belt_of_strength",
+          "count": 1
+        },
+        {
+          "item": "item_wind_lace",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_ancient_janggo",
+          "count": 1
+        }
+      ]
+    ],
+    "item_boots_of_bearing": [
+      [
+        {
+          "item": "item_tranquil_boots",
+          "count": 1
+        },
+        {
+          "item": "item_ancient_janggo",
+          "count": 1
+        },
+        {
+          "item": "item_ring_of_tarrasque",
+          "count": 1
+        }
+      ]
+    ],
+    "item_solar_crest": [
+      [
+        {
+          "item": "item_pavise",
+          "count": 1
+        },
+        {
+          "item": "item_chainmail",
+          "count": 1
+        },
+        {
+          "item": "item_wind_lace",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_solar_crest",
+          "count": 1
+        }
+      ]
+    ],
+    "item_pavise": [
+      [
+        {
+          "item": "item_wizard_hat",
+          "count": 1
+        },
+        {
+          "item": "item_fluffy_hat",
+          "count": 1
+        },
+        {
+          "item": "item_ring_of_protection",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_pavise",
+          "count": 1
+        }
+      ]
+    ],
+    "item_veil_of_discord": [
+      [
+        {
+          "item": "item_voodoo_mask",
+          "count": 1
+        },
+        {
+          "item": "item_robe",
+          "count": 1
+        },
+        {
+          "item": "item_fluffy_hat",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_veil_of_discord",
+          "count": 1
+        }
+      ]
+    ],
+    "item_devastator": [
+      [
+        {
+          "item": "item_witch_blade",
+          "count": 1
+        },
+        {
+          "item": "item_mystic_staff",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_devastator",
+          "count": 1
+        }
+      ]
+    ],
+    "item_guardian_greaves": [
+      [
+        {
+          "item": "item_arcane_boots",
+          "count": 1
+        },
+        {
+          "item": "item_mekansm",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_guardian_greaves",
+          "count": 1
+        }
+      ]
+    ],
+    "item_rod_of_atos": [
+      [
+        {
+          "item": "item_staff_of_wizardry",
+          "count": 1
+        },
+        {
+          "item": "item_vitality_booster",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_rod_of_atos",
+          "count": 1
+        }
+      ]
+    ],
+    "item_abyssal_blade": [
+      [
+        {
+          "item": "item_basher",
+          "count": 1
+        },
+        {
+          "item": "item_dragon_lance",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_abyssal_blade",
+          "count": 1
+        }
+      ]
+    ],
+    "item_heavens_halberd": [
+      [
+        {
+          "item": "item_ogre_axe",
+          "count": 1
+        },
+        {
+          "item": "item_helm_of_iron_will",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_heavens_halberd",
+          "count": 1
+        }
+      ]
+    ],
+    "item_skypiercer": [
+      [
+        {
+          "item": "item_heavens_halberd",
+          "count": 1
+        },
+        {
+          "item": "item_sange",
+          "count": 1
+        },
+        {
+          "item": "item_talisman_of_evasion",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_skypiercer",
+          "count": 1
+        }
+      ]
+    ],
+    "item_tranquil_boots": [
+      [
+        {
+          "item": "item_boots",
+          "count": 1
+        },
+        {
+          "item": "item_wind_lace",
+          "count": 1
+        },
+        {
+          "item": "item_ring_of_regen",
+          "count": 1
+        }
+      ]
+    ],
+    "item_glimmer_cape": [
+      [
+        {
+          "item": "item_shadow_amulet",
+          "count": 1
+        },
+        {
+          "item": "item_shawl",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_glimmer_cape",
+          "count": 1
+        }
+      ]
+    ],
+    "item_harpoon": [
+      [
+        {
+          "item": "item_echo_sabre",
+          "count": 1
+        },
+        {
+          "item": "item_dragon_lance",
+          "count": 1
+        }
+      ]
+    ],
+    "item_specialists_array": [
+      [
+        {
+          "item": "item_blade_of_alacrity",
+          "count": 1
+        },
+        {
+          "item": "item_broadsword",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_specialists_array",
+          "count": 1
+        }
+      ]
+    ],
+    "item_hydras_breath": [
+      [
+        {
+          "item": "item_specialists_array",
+          "count": 1
+        },
+        {
+          "item": "item_dragon_lance",
+          "count": 1
+        },
+        {
+          "item": "item_orb_of_venom",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_hydras_breath",
+          "count": 1
+        }
+      ]
+    ],
+    "item_berserkers_sabatons": [
+      [
+        {
+          "item": "item_phase_boots",
+          "count": 1
+        },
+        {
+          "item": "item_armlet",
+          "count": 1
+        },
+        {
+          "item": "item_recipe_berserkers_sabatons",
+          "count": 1
+        }
+      ]
+    ]
+  }
+}

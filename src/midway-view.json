@@ -1,0 +1,55 @@
+{
+  "build": "7029",
+  "sourceRevision": "11336523",
+  "catalogVersion": {
+    "build": "7026",
+    "sourceRevision": "11333096",
+    "patch": "7.42a"
+  },
+  "aliases": {
+    "item_boots_of_bearing": "item_dc_boots_of_bearing"
+  },
+  "antiques": [
+    "item_broom_handle",
+    "item_dc_apex",
+    "item_dc_arcanists_armor",
+    "item_dc_ballista",
+    "item_dc_devils_will",
+    "item_dc_elven_tunic",
+    "item_dc_enchanted_quiver",
+    "item_dc_fairy_trinket",
+    "item_dc_force_boots",
+    "item_dc_giants_ring",
+    "item_dc_havoc_hammer",
+    "item_dc_keen_optic",
+    "item_dc_khanda",
+    "item_dc_minotaur_horn",
+    "item_dc_paladin_sword",
+    "item_dc_penta_edged_sword",
+    "item_dc_princes_knife",
+    "item_dc_quickening_charm",
+    "item_dc_spell_prism",
+    "item_dc_telescope",
+    "item_dc_timeless_relic",
+    "item_dc_trickster_cloak",
+    "item_dc_trident",
+    "item_dc_vambrace",
+    "item_dc_vermillion_robe",
+    "item_dc_vindicators_axe",
+    "item_necronomicon",
+    "item_necronomicon_2",
+    "item_necronomicon_3",
+    "item_necronomicon_4",
+    "item_pelt_of_the_old_wolf",
+    "item_slippers_of_the_abyss",
+    "item_treads_of_ermacor",
+    "item_vampire_fangs",
+    "item_wand_of_the_brine",
+    "item_watchers_gaze"
+  ],
+  "overrides": {
+    "item_buckler": [],
+    "item_ring_of_basilius": [],
+    "item_headdress": []
+  }
+}

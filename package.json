@@ -1,0 +1,35 @@
+{
+  "name": "equipment-tree",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/*.test.*",
+    "data:update": "node --experimental-strip-types scripts/update-data.mjs",
+    "data:midway": "node --experimental-strip-types scripts/update-midway.mjs",
+    "data:midway-catalog": "node scripts/update-midway-catalog.mjs",
+    "data:console-items": "node scripts/update-console-items.mjs",
+    "data:midway-view": "node --experimental-strip-types scripts/update-midway-view.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.0.3",
+    "elkjs": "^0.12.2",
+    "lucide-react": "^1.88.0",
+    "pinyin-pro": "^3.29.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
