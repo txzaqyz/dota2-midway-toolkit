@@ -1,6 +1,7 @@
 export type Pixels = { width: number; height: number; data: Uint8ClampedArray }
 export type Crop = { x: number; y: number; width: number; height: number }
-export type ImageMatch = { crop: Crop; item?: string; confidence: number }
+type Candidate = { item: string; confidence: number }
+export type ImageMatch = { crop: Crop; item?: string; confidence: number; candidates: Candidate[] }
 export type ImageResults = { width: number; height: number; matches: ImageMatch[] }
 
 const coarseGrid = 3
@@ -92,19 +93,49 @@ function similarity(a: Feature, b: Feature) {
 
 type Reference = { names: string[]; coarse: Float32Array; fine: Feature }
 
+// 遮挡通常只改变局部色块。按 RGB 残差降低离群块的权重，不预设文字位置。
+// 至少保留七成权重，并惩罚缺失部分，避免仅靠一小块相似颜色确认整张图标。
+function robustSimilarity(a: Float32Array, b: Float32Array) {
+  let weight = 0, error = 0, sumA = 0, sumB = 0, aa = 0, bb = 0, ab = 0
+  for (let i = 0; i < a.length; i += 3) {
+    const diff = (a[i]-b[i])**2 + (a[i+1]-b[i+1])**2 + (a[i+2]-b[i+2])**2
+    const w = 1 / (1 + (diff / (3 * 45 ** 2)) ** 2)
+    weight += 3 * w
+    error += w * diff
+    for (let k = i; k < i+3; k++) {
+      sumA += w * a[k]
+      sumB += w * b[k]
+      aa += w * a[k] * a[k]
+      bb += w * b[k] * b[k]
+      ab += w * a[k] * b[k]
+    }
+  }
+  const coverage = weight / a.length
+  if (coverage < 0.7) return 0
+  const variance = (aa - sumA ** 2 / weight) * (bb - sumB ** 2 / weight)
+  if (variance <= 0) return 0
+  const correlation = (ab - sumA * sumB / weight) / Math.sqrt(variance)
+  return 0.55 * (1 - Math.sqrt(error / weight) / 115) + 0.45 * correlation - 0.4 * (1 - coverage)
+}
+
 export function describeIcon(names: string[], pixels: Pixels): Reference {
   const sample = createSampler(pixels)
   const crop = { x: 0, y: 0, width: pixels.width, height: pixels.height }
   return { names, coarse: sample(crop, coarseGrid, coarseGrid), fine: fineFeature(sample(crop, fineColumns, fineRows)) }
 }
 
-function backgroundRegions(image: Pixels, color: number[]) {
+function backgroundRegions(image: Pixels, color: number[], rows?: number[][]) {
   const { width, height, data } = image
   const size = width * height
   const marked = new Uint8Array(size)
   const queue = new Int32Array(size)
   const crops: Crop[] = []
-  for (let point = 0; point < size; point++) marked[point] = Number(matchesBackground(data, point * 4, color))
+  for (let y = 0; y < height; y++) {
+    const tone = rows?.[y] ?? color
+    for (let point = y * width; point < (y+1) * width; point++) {
+      marked[point] = Number(matchesBackground(data, point * 4, tone, rows ? 10 : 14))
+    }
+  }
   for (let first = 0; first < size; first++) {
     if (marked[first]) continue
     marked[first] = 1
@@ -135,8 +166,36 @@ function backgroundRegions(image: Pixels, color: number[]) {
   return crops
 }
 
-function matchesBackground(data: Uint8ClampedArray, offset: number, color: number[]) {
-  return data[offset + 3] < 30 || color.every((value, channel) => Math.abs(value - data[offset + channel]) <= 14)
+function matchesBackground(data: Uint8ClampedArray, offset: number, color: number[], tolerance = 14) {
+  return data[offset + 3] < 30 || color.every((value, channel) => Math.abs(value - data[offset + channel]) <= tolerance)
+}
+
+// 从平滑的左右边缘估计每行底色，适应渐变面板及另一边被裁到图标边界的情况。
+function panelRegions(image: Pixels) {
+  const { data, width, height } = image
+  if (width < 14 || height < 10) return []
+  const crops: Crop[] = []
+  for (const x of [0, width - 1]) {
+    const rows: number[][] = []
+    let smooth = 0
+    for (let y = 0; y < height; y++) {
+      const offset = (y * width + x) * 4
+      rows.push([data[offset], data[offset+1], data[offset+2]])
+      if (y && matchesBackground(data, offset, rows[y-1], 5)) smooth++
+    }
+    if (smooth < (height - 1) * 0.9) continue
+    for (const crop of backgroundRegions(image, rows[0], rows).slice(0,120)) {
+      if (!crops.some(other => overlapping(other,crop))) crops.push(crop)
+    }
+  }
+  return crops.filter(crop => hasGridPeer(crop, crops))
+}
+
+function hasGridPeer(crop: Crop, crops: Crop[]) {
+  const dx = crop.width * 0.12, dy = crop.height * 0.12
+  return crops.some(other => other !== crop &&
+    Math.abs(crop.width - other.width) <= dx && Math.abs(crop.height - other.height) <= dy &&
+    (Math.abs(crop.x - other.x) <= dx || Math.abs(crop.y - other.y) <= dy))
 }
 
 function borderRegions(image: Pixels) {
@@ -213,21 +272,25 @@ export function matchImage(image: Pixels, references: Reference[]): ImageResults
   const coarseBuffer = new Float32Array(coarseGrid * coarseGrid * 3)
   const coarseLimit = coarseBuffer.length * 31 ** 2
   const inside = ({ x, y, width: w, height: h }: Crop) => x >= 0 && y >= 0 && x + w <= width && y + h <= height
-  function assess(crop: Crop) {
+  function assess(crop: Crop, robust = false) {
     const fine = fineFeature(sample(crop, fineColumns, fineRows))
-    let score = 0, second = 0, winner: Reference | undefined
+    const top: { item: string; score: number }[] = []
     for (const candidate of references) {
-      const value = similarity(fine, candidate.fine)
-      if (value > score) {
-        second = score
-        score = value
-        winner = candidate
-      } else second = Math.max(second, value)
+      let value = similarity(fine, candidate.fine)
+      if (robust) value = Math.max(value, robustSimilarity(fine.values, candidate.fine.values))
+      if (top.length === 3 && value <= top[2].score) continue
+      for (const item of candidate.names) {
+        const index = top.findIndex(row => row.score < value)
+        top.splice(index < 0 ? top.length : index, 0, { item, score: value })
+        if (top.length > 3) top.pop()
+      }
     }
+    const score = top[0]?.score ?? 0
+    const second = top[1]?.score ?? 0
+    const candidates = top.map(({ item, score }) => ({ item, confidence: Math.min(100, Math.round(score * 100)) }))
     return {
-      crop, confidence: Math.min(100, Math.round(score * 100)), score,
-      item: score >= minimumScore && score - second >= minimumMargin && winner?.names.length === 1
-        ? winner.names[0] : undefined,
+      crop, candidates, confidence: candidates[0]?.confidence ?? 0, score,
+      item: score >= minimumScore && score - second >= minimumMargin ? top[0].item : undefined,
     }
   }
 
@@ -251,14 +314,26 @@ export function matchImage(image: Pixels, references: Reference[]): ImageResults
     return best
   }
   const geometry = borderRegions(image)
-  const found = geometry.crops.slice(0, 120).map(assess)
-  if (!geometry.flat || !found.length || found.some(({ item }) => !item)) {
+  const found = geometry.crops.slice(0, 120).map(crop => assess(crop, true))
+  if (!geometry.flat || !found.length) {
+    const panel = panelRegions(image).map(crop => assess(crop, true))
+    found.push(...panel)
+  }
+  const coverage = found.reduce((sum, row) => sum + row.crop.width * row.crop.height, 0) / (width * height)
+  // 明确的网格即使无法匹配，也保留完整裁剪，不用局部高分滑窗替换待确认项。
+  if (!found.length || (coverage < 0.55 && (!geometry.flat || found.some(row => !row.item)))) {
     if (!geometry.flat) {
       for (const color of hudBackdrops(image)) {
-        for (const crop of backgroundRegions(image, color).slice(0, 40)) {
-          if (found.some((previous) => previous.item && overlapping(previous.crop, crop))) continue
-          const candidate = refine(crop, true)
-          if (candidate.score >= 0.84) found.push(candidate)
+        const regions = backgroundRegions(image, color).slice(0, 40)
+        for (const crop of regions) {
+          if (found.some((previous) => overlapping(previous.crop, crop))) continue
+          const direct = assess(crop, true)
+          if (hasGridPeer(crop, regions)) {
+            found.push(direct)
+          } else {
+            const candidate = direct.score >= 0.84 ? direct : refine(crop, true)
+            if (candidate.score >= 0.84) found.push(candidate)
+          }
         }
       }
     }
@@ -284,7 +359,7 @@ export function matchImage(image: Pixels, references: Reference[]): ImageResults
     for (const { crop } of proposals.sort((a, b) => a.distance - b.distance)) {
       if (checked.length >= 300) break
       if (checked.some((previous) => overlapping(previous, crop))
-        || found.some((previous) => previous.item && overlapping(previous.crop, crop))) continue
+        || found.some((previous) => overlapping(previous.crop, crop))) continue
       checked.push(crop)
       const best = refine(crop, false)
       if (best.score >= 0.84) found.push(best)

@@ -237,6 +237,17 @@ export function ImageRecognition({ items, find, open }: {
                   </div>
                   <button type="button" className="recognition-link" onClick={() => setEditing(editing === index ? undefined : index)}>{item ? '修改' : '选择装备'}</button>
                 </div>
+                {!item && !!row.candidates?.length && <div className="recognition-candidates" role="group" aria-label={`第 ${index + 1} 项候选装备`}>
+                  {row.candidates.map(candidate => {
+                    const option = items.get(candidate.item)
+                    return option && <button key={option.name} type="button" onClick={() => {
+                      update(index, { item: option.name, included: true, manual: true })
+                      setEditing(undefined)
+                    }}>
+                      <ItemIcon item={option} /><span>{itemLabel(option)}</span><small>{candidate.confidence}%</small>
+                    </button>
+                  })}
+                </div>}
                 {editing === index && <SearchReplacement find={find} close={() => setEditing(undefined)} choose={(replacement) => {
                   update(index, { item: replacement.name, included: true, manual: true })
                   setEditing(undefined)

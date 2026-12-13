@@ -61,4 +61,32 @@ test('leaves a shared icon unconfirmed even when its image matches exactly', () 
   assert.equal(result.matches.length, 1)
   assert.equal(result.matches[0].item, undefined)
   assert.equal(result.matches[0].confidence, 100)
+  assert.deepEqual(result.matches[0].candidates.map(c => c.item).slice(0,2), ['first', 'another'])
+})
+
+test('渐变背景的多行图标支持不同位置的文字底板，未知图标保留裁剪和候选', () => {
+  const image = render(161, 94, (x,y) => {
+    const col = Math.floor((x-6)/52), row = Math.floor((y-9)/42)
+    const u = x-6-col*52, v = y-9-row*42
+    if (col<0 || col>2 || row<0 || row>1 || u>=width || v>=height) return [12+y,8,16+y/2]
+    if (col===1 && row===1) return [215,215,215]
+    const left = col===0 ? 0 : 23, top = row===0 ? 0 : 21
+    if (u>=left && u<left+21 && v>=top && v<top+11) {
+      return u%6===1 && v%10>1 ? [255,255,255] : [5,5,5]
+    }
+    return paints[col](u,v)
+  })
+  const {matches} = matchImage(image,icons)
+  assert.deepEqual(matches.map(m=>m.item),['first','second','third','first',undefined,'third'])
+  assert.deepEqual(matches[4].crop,{x:58,y:51,width,height})
+  assert.equal(matches[4].candidates.length,3)
+  assert.ok(matches[4].candidates.every((c,i,list)=>!i || list[i-1].confidence>=c.confidence))
+})
+
+test('高分近似图标不自动勾选，保留前三个不同候选', () => {
+  const near = describeIcon(['near'],render(width,height,(x,y)=>paints[0](x,y).map(v=>v+2)))
+  const {matches} = matchImage(compose([{left:5,top:5,icon:0}]),[...icons,near])
+  assert.equal(matches.length,1)
+  assert.equal(matches[0].item,undefined)
+  assert.deepEqual(matches[0].candidates.slice(0,2).map(c=>c.item),['first','near'])
 })

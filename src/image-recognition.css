@@ -64,6 +64,14 @@
 .recognition-row-name small { font-size: 11px; }
 .recognition-success { color: #92d0c7; }
 .recognition-pending { color: #ecc08b; }
+.recognition-candidates { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px 25px; }
+.recognition-candidates button {
+  display: flex; align-items: center; gap: 6px; font-size: 12px; color: #f1dfe9;
+  background: #332635; border: 1px solid #5a4154; border-radius: 6px; padding: 5px 7px;
+}
+.recognition-candidates button:hover { background: #503340; border-color: #da9481; }
+.recognition-candidates .item-icon { width: 29px; height: 21px; }
+.recognition-candidates small { color: #edc696; }
 .recognition-link { padding: 6px 7px; border: 0; border-radius: 5px; background: transparent; color: #efb8b1; font-size: 12px; }
 .recognition-link:hover { background: #4a3343; }
 .recognition-manual { margin: 5px 0 7px; }
