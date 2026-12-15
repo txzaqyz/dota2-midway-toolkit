@@ -88,7 +88,7 @@ function CommandCard({ command }: { command: Command }) {
         {preview ? <code ref={code}>{preview.text}</code> :
           <span role="status">{parameter === 'unit' ? '英雄名单不可用' : '请输入有效的正整数'}</span>}
         <button type="button" disabled={!preview} aria-label={`复制${title}指令`} onClick={copy}>
-          {notice === '已复制' ? <Check size={15} /> : <Copy size={15} />}复制
+          {notice === '已复制' ? <><Check size={15} />已复制</> : <><Copy size={15} />复制</>}
         </button>
       </div>
       <footer>
@@ -106,10 +106,11 @@ export default function MidwayConsole() {
   return (
     <section className="catalog console-page" aria-labelledby="console-title">
       <div className="catalog-heading">
-        <h2 id="console-title">迷乱奇境 · 实用指令</h2>
+        <h2 id="console-title">实用指令</h2>
         <span>指令标志核对构建 {consoleBuild}</span>
       </div>
       <p className="console-intro">仅用于本地单人局。先启动地图，再按使用条件开启作弊。聊天指令按 Enter 输入，控制台指令在游戏控制台输入。</p>
+      <div className="command-workspace">
       <nav className="catalog-filter-options command-groups" aria-label="指令分类">
         {groups.map((group) => <button key={group} aria-pressed={active === group}
           onClick={() => setActive(group)}>{group}</button>)}
@@ -121,6 +122,7 @@ export default function MidwayConsole() {
               <ItemGenerator command={command} tryCopy={tryCopy} />
             </Suspense> :
           <CommandCard key={command.id} command={command} />)}
+      </div>
       </div>
       <p className="console-note">已验证 · 用户在奇境中实测有效　／　资料支持 · 有公开用法，未逐项实测　／　待验证 · 奇境中的效果或适用条件仍不确定</p>
     </section>

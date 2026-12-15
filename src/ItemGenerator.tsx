@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Check, Copy, Search, Terminal, X } from 'lucide-react'
 import { MidwayHeroFilter } from './MidwayHeroFilter'
-import { midwayHeroes } from './midway-view'
-import { ItemPrices } from './ItemFacts'
+import { graph, midwayHeroes } from './midway-view'
+import { EnhancementSlots, ItemPrices } from './ItemFacts'
 import { stageOptions } from './catalog'
 import type { CraftStage } from './catalog'
 import { PreviewFacts, useItemPreview } from './CatalogEquipmentGrid'
@@ -22,17 +22,22 @@ function icon(item: ConsoleItem) {
 }
 
 function facts(item: ConsoleItem) {
+  const equipment = graph.items.get(item.name)
   return <>
     <div className="preview-heading">
       {icon(item)}
       <div><h3>{item.label}</h3><p>{kinds[item.kind]} · {item.heroes === null ? '通用' :
         item.heroes.length ? '适用 ' + item.heroes.length + ' 位英雄' : '未列入英雄池'}</p></div>
     </div>
-    <code className="preview-key">{item.name}</code>
-    {item.kind === 'equipment' && <ItemPrices views={[{ mode: 'midway', details: item.details }]} />}
+    {equipment && <div className="preview-metrics">
+      <ItemPrices views={[{ mode: 'midway', details: item.details }]} />
+      <EnhancementSlots view={{ mode: 'midway', enhancementSlotCount: equipment.enhancementSlotCount }} showMode={false} />
+    </div>}
+    {equipment && <p className="preview-note">槽位为商店装备容量，指令直接生成无槽位。</p>}
     <PreviewFacts view={{ mode: 'midway', details: item.details }} compare={false} />
     {item.details.notes?.map((note, i) => <p className="item-description" key={i}>{note}</p>)}
     {item.kind === 'augment' && !item.categories?.includes('tool') && <p className="item-description">多档数值仅供对照，直接生成仅为普通品质。</p>}
+    <code className="preview-key">{item.name}</code>
   </>
 }
 
@@ -144,7 +149,7 @@ export default function ItemGenerator({ command, tryCopy }: {
           <button disabled={!lines.length} onClick={() => update()}>清空</button>
           <button disabled={!lines.length} onClick={() => copy(lines.map(line => line.text).join('\n'), lines.length + ' 条指令')}><Copy size={14} />全部复制</button>
         </div>
-        <p role="status">{notice || command.description}</p>
+        <p role="status" data-copied={notice.startsWith('已复制') || undefined}>{notice || command.description}</p>
         {manual && <textarea readOnly aria-label="手动复制指令" value={manual} onFocus={e => e.target.select()} autoFocus />}
         {!lines.length && <><code className="command-format">{command.format}</code><p>点击图标添加或移除物品。切换类型和英雄会保留已选物品。</p></>}
         <div className="batch-lines">

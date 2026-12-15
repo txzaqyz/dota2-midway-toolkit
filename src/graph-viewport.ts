@@ -12,7 +12,8 @@ export function fitFocusedGraph(frame: GraphFrame, width: number, height: number
   const bottom = 61
   const availableWidth = width - side * 2
   const availableHeight = height - top - bottom
-  const fullZoom = Math.min(1.2, availableWidth / (maxX - minX), availableHeight / (maxY - minY))
+  const readableZoom = Math.min(1.65, Math.max(1.2, width / 760))
+  const fullZoom = Math.min(readableZoom, availableWidth / (maxX - minX), availableHeight / (maxY - minY))
   const centeredZoom = availableWidth / (2 * Math.max(focus.x - minX, maxX - focus.x))
   const zoom = Math.max(frame.minZoom ?? minZoom, Math.min(fullZoom, Math.max(centeredZoom, fullZoom * 0.88)))
   const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))

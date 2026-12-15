@@ -33,6 +33,11 @@ const antique: ConsoleItem = {
   },
 }
 
+function Rate({ value, win = false }: { value: number; win?: boolean }) {
+  return <span className="stats-bar" data-win={win || undefined}
+    style={{ backgroundSize: pct(value) + ' 3px, 100% 3px' }}>{pct(value)}</span>
+}
+
 function useSort(initial: keyof Metrics) {
   const [metric, setMetric] = useState(initial)
   const [asc, setAsc] = useState(false)
@@ -90,8 +95,7 @@ function RankTable({ sample, tab, open }: { sample: Sample; tab: Tab; open: (nam
               <span>{item.label}{item.variant && ' · ' + item.variant}
                 {(id === 931 || id === 12854) && ' #' + id}{item === antique && '（无图鉴）'}</span>
               {link && <ArrowUpRight size={13} />}</button></td>
-            <td><span className="stats-bar" style={{ backgroundSize: pct(pick) + ' 100%' }}>{pct(pick)}</span></td>
-            <td>{pct(win)}</td>
+            <td><Rate value={pick} /></td><td><Rate value={win} win /></td>
             <td className={delta >= 0 ? 'stats-green' : 'stats-red'}>{delta > 0 && '+'}{(delta * 100).toFixed(1)}</td>
             {gear && <td>{cost && delta > 0 ? num(Math.round(cost / (100 * delta))) : '—'}</td>}
             {tab === 'augments' && <td>{level?.toFixed(2) ?? '—'}</td>}
@@ -180,13 +184,14 @@ export default function HeroStats({ active, open }: { active: boolean; open: (na
           <tbody>{rankings(heroes, metric, asc).map((h, i) => <tr key={h.id} className={h === hero ? 'is-current' : ''}
             onClick={() => { select(h); setAll(false) }}>
             <td><button className="stats-object" aria-pressed={h === hero}><small>{i + 1}</small><img src={h.image} alt="" />{h.label}</button></td>
-            <td className="stats-green">{pct(h.win)}</td><td>{pct(h.pick)}</td><td>{num(h.runs)}</td>
+            <td><Rate value={h.win} win /></td><td><Rate value={h.pick} /></td><td>{num(h.runs)}</td>
           </tr>)}</tbody>
         </table></div>
       </section>
       <section className="stats-panel stats-detail">
         <div className="stats-hero"><img src={hero.image} alt="" /><div><h2>{hero.label}</h2>
-          <p>{num(hero.runs)} 场 · {num(hero.wins)} 胜</p></div>
+          <p>{num(hero.wins)} 胜</p></div>
+          <div className="stats-runs">总场次<b>{num(hero.runs)}</b></div>
           <div>胜率<b>{pct(hero.win)}</b></div><div>选择率<b>{pct(hero.pick)}</b></div>
         </div>
         <div className="stats-tabs">{(Object.keys(tabs) as Tab[]).map(t =>

@@ -4,7 +4,7 @@ import { Check } from 'lucide-react'
 import { previewEffects, previewGap, previewPlacement } from './equipment-preview'
 import { itemLabel } from './graph'
 import type { Item } from './graph'
-import { EnhancementSlots, ItemAttributes, ItemPrices } from './ItemFacts'
+import { EffectText, EnhancementSlots, ItemAttributes, ItemPrices } from './ItemFacts'
 import { ItemIcon } from './ItemIcon'
 import { itemDetailViews, itemModeLabel, itemModeViews } from './item-mode'
 import type { ItemMode, ItemModeView } from './item-mode'
@@ -45,13 +45,13 @@ export function PreviewFacts({ view, compare }: { view: ItemModeView; compare: b
           <h4>{label}</h4>
           {effects.map(({ title, text }, index) => (
             <div className="item-effect" key={index}>
-              {title && <h5>{title}</h5>}
-              {text && <p>{text}</p>}
+              {title && <h5>{title.replace(/^(主动|被动)[：:]\s*(?=.)/, '')}</h5>}
+              {text && <p><EffectText text={text} /></p>}
             </div>
           ))}
         </section>
       ))}
-      {details?.description && <p className="item-description">{details.description}</p>}
+      {details?.description && <p className="item-description"><EffectText text={details.description} /></p>}
     </div>
   )
 }
@@ -64,12 +64,14 @@ export function EquipmentPreviewContent({ item, modes }: { item: Item; modes: It
       <header className="preview-heading">
         <ItemIcon item={item} />
         <div>
-          <h3>{itemLabel(item)}</h3>
           <p>{views.map(({ mode }) => itemModeLabel(mode)).join(' · ')}</p>
-          <ItemPrices views={views} />
+          <h3>{itemLabel(item)}</h3>
+          <div className="preview-metrics">
+            <ItemPrices views={views} />
+            {views.map(view => <EnhancementSlots key={view.mode} view={view} showMode={modes.length > 1} />)}
+          </div>
         </div>
       </header>
-      {views.map((view) => <EnhancementSlots key={view.mode} view={view} showMode={modes.length > 1} />)}
       {details.map((view) => <PreviewFacts key={view.mode} view={view} compare={details.length > 1} />)}
     </>
   )
@@ -108,8 +110,10 @@ const CatalogCard = memo(function CatalogCard({
     <span className="catalog-item-title">
       <span className="catalog-item-name">{itemLabel(item)}</span>
     </span>
-    <ItemPrices views={views} compact />
-    <EnhancementSlots view={midway} showMode={modes.includes('original')} compact />
+    <span className="gear-metrics">
+      <ItemPrices views={views} compact />
+      <EnhancementSlots view={midway} showMode={modes.includes('original')} compact />
+    </span>
   </button>
 })
 

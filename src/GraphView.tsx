@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Background, ReactFlow, ReactFlowProvider, useReactFlow, useViewportStore } from '@xyflow/react'
-import { ArrowUp, Maximize, Minus, Plus } from 'lucide-react'
+import { ArrowUp, Maximize, Minus, Plus, PanelRightClose, PanelRightOpen } from 'lucide-react'
 import { EquipmentCard, RecipeLine } from './GraphElements'
 import { itemLabel } from './graph'
 import type { EquipmentGraph, Item, RecipeChoices } from './graph'
 import { ItemIcon } from './ItemIcon'
-import { EnhancementSlots, ItemAttributes, ItemPrices } from './ItemFacts'
+import { EffectText, EnhancementSlots, ItemAttributes, ItemPrices } from './ItemFacts'
 import { itemDetailViews, itemModeLabel, itemModeViews } from './item-mode'
 import type { ItemMode } from './item-mode'
 import { fitFocusedGraph, maxZoom, minZoom } from './graph-viewport'
@@ -73,10 +73,12 @@ function SelectionDetail({ graph, item, modes, select, upstream, downstream, rec
         <div>
           <div className="detail-mode">{views.map(({ mode }) => itemModeLabel(mode)).join(' · ')}{item.quality ? ` · ${item.quality}` : ''}</div>
           <h3>{itemLabel(item)}</h3>
-          <ItemPrices views={views} />
+          <div className="preview-metrics">
+            <ItemPrices views={views} />
+            {views.map(view => <EnhancementSlots key={view.mode} view={view} showMode={modes.length > 1} />)}
+          </div>
         </div>
       </div>
-      {views.map((view) => <EnhancementSlots key={view.mode} view={view} showMode={modes.length > 1} />)}
       <div className="selection-counts"><span>上游材料 <b>{upstream}</b></span><span>下游装备 <b>{downstream}</b></span></div>
       {children ?? (recipes.length > 0 && <section className="recipe-list" aria-label="合成配方">
         <h4>直接配方</h4>
@@ -91,11 +93,11 @@ function SelectionDetail({ graph, item, modes, select, upstream, downstream, rec
         const { description, effects, lore, notes } = info ?? {}
         return <div className="item-mode-content" key={mode}>
           {details.length > 1 && <h4 className="item-mode-heading">{itemModeLabel(mode)}</h4>}
-          {description && <p className="item-description">{description}</p>}
+          {description && <p className="item-description"><EffectText text={description} /></p>}
           {effects?.map(({ title, text }, index) => (
-            <section className="item-effect" key={index}>
+            <section className="item-effect" key={index} data-passive={/^(被动|升级)[：:]/.test(title) || undefined}>
               {title && <h4>{title}</h4>}
-              {text && <p>{text}</p>}
+              {text && <p><EffectText text={text} /></p>}
             </section>
           ))}
           {!description && !effects?.length && !lore && <p className="detail-empty">暂无描述</p>}
@@ -141,6 +143,7 @@ function restoreView(previous: SavedView | undefined, frame: Frame, width: numbe
 }
 
 function ViewControls({ frame, saved }: { frame: Frame; saved: React.RefObject<SavedView | undefined> }) {
+  const motion = (duration: number) => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : duration
   const { zoomIn, zoomOut, setViewport, viewportInitialized } = useReactFlow()
   const zoom = useViewportStore((state) => Math.round(state.transform[2] * 100))
   const width = useViewportStore((state) => state.width)
@@ -155,10 +158,10 @@ function ViewControls({ frame, saved }: { frame: Frame; saved: React.RefObject<S
 
   return (
     <div className="view-controls" aria-label="画布控制">
-      <button type="button" onClick={() => void zoomOut({ duration: 180 })} title="缩小" aria-label="缩小"><Minus size={17} /></button>
+      <button type="button" onClick={() => void zoomOut({ duration: motion(180) })} title="缩小" aria-label="缩小"><Minus size={17} /></button>
       <span aria-label="缩放比例">{zoom}%</span>
-      <button type="button" onClick={() => void zoomIn({ duration: 180 })} title="放大" aria-label="放大"><Plus size={17} /></button>
-      <button type="button" onClick={() => void setViewport(fitFocusedGraph(frame, width, height), { duration: 300 })}
+      <button type="button" onClick={() => void zoomIn({ duration: motion(180) })} title="放大" aria-label="放大"><Plus size={17} /></button>
+      <button type="button" onClick={() => void setViewport(fitFocusedGraph(frame, width, height), { duration: motion(300) })}
         title="适应画布" aria-label="适应画布"><Maximize size={16} /></button>
     </div>
   )
@@ -180,6 +183,7 @@ export default function GraphView({ active, graph, item, modes, select, targets,
   const [focus, setFocus] = useState<string>()
   const [inspected, setInspected] = useState<Set<string>>(() => new Set())
   const [detail, setDetail] = useState(item)
+  const [collapsed, collapse] = useState(false)
   const [result, setLayout] = useState<SingleLayout | FusionLayout>()
   const layout = useMemo(() => {
     if (!result || !('owners' in result)) return result
@@ -279,7 +283,7 @@ export default function GraphView({ active, graph, item, modes, select, targets,
   }
 
   return (
-    <div ref={content} className="detail-content" onScrollCapture={(event) => {
+    <div ref={content} className="detail-content" data-collapsed={collapsed || undefined} onScrollCapture={(event) => {
       const target = event.target as HTMLElement
       if (target.classList.contains('selection')) scroll.current.top = target.scrollTop
       if (target.classList.contains('route-list')) scroll.current.left = target.scrollLeft
@@ -318,13 +322,17 @@ export default function GraphView({ active, graph, item, modes, select, targets,
               proOptions={{ hideAttribution: true }}
               ariaLabelConfig={{ 'node.a11yDescription.default': '按回车查看装备合成路径' }}
             >
-              <Background color="#382e3d" gap={22} size={1} />
+              <Background color="var(--line-strong)" gap={22} size={1} />
             </ReactFlow>
             <ViewControls frame={frame} saved={saved} />
           </ReactFlowProvider>
           {pending && <p className="recipe-status" role="status">正在排布所选配方…</p>}
           {failed && <p className="recipe-status" role="status">无法显示所选配方，请重试。</p>}
           <div className="direction"><ArrowUp size={15} aria-hidden /> 合成方向</div>
+          <button className="toggle-detail" aria-expanded={!collapsed} onClick={() => collapse(!collapsed)}>
+            {collapsed ? <PanelRightOpen size={16} /> : <PanelRightClose size={16} />}
+            {collapsed ? '展开详情' : '收起详情'}
+          </button>
         </div>
       </div>
       <SelectionDetail key={detail.name} graph={graph} item={detail} modes={modes} select={select}

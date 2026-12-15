@@ -217,6 +217,15 @@ test('fitting an asymmetric graph places the focus on the centerline and keeps t
   assert.ok(y >= 28 && y + frame.maxY * zoom <= 589)
 })
 
+test('小图在宽屏适度放大，矮画布仍为底部工具栏保留空间', () => {
+  const frame = { minX: -180, minY: 0, maxX: 180, maxY: 300, focus: { x: 0, y: 25 } }
+  const normal = fitFocusedGraph(frame, 800, 800)
+  const wide = fitFocusedGraph(frame, 1900, 1000)
+  assert.ok(wide.zoom > normal.zoom && wide.zoom <= 1.65)
+  const compact = fitFocusedGraph(frame, 1900, 400)
+  assert.ok(compact.y >= 28 && compact.y + frame.maxY * compact.zoom <= 400 - 61)
+})
+
 test('cross-layer routes stay clear of shared component cards', async () => {
   const { nodes, edges } = await getLayout(graph, 'item_boots_of_bearing')
   assert.ok(edges.some(({ source, data }) => source === 'item_wind_lace' && data.points.length > 4))

@@ -52,7 +52,7 @@ export const RecipeLine = memo(function RecipeLine(props: EdgeProps<EquipmentEdg
     return <g className={`fusion-edge${data.dim ? ' is-dim' : ''}`}>
       <title>{data.endpoints + '\n' + uses.map(({ owner, variant, count }) =>
         `${owner.number} · ${owner.label} · 配方 ${variant + 1} ×${count}`).join('\n')}</title>
-      <path d={path} fill="none" stroke="#1c1720" strokeWidth={shared ? 6 : 5} pointerEvents="stroke" />
+      <path d={path} fill="none" stroke="var(--canvas)" strokeWidth={shared ? 6 : 5} pointerEvents="stroke" />
       {uses.map(({ owner }, index) => <path key={owner.name} d={path} fill="none"
         stroke={owner.color} strokeWidth={shared ? 3 : 2} pointerEvents="stroke"
         pathLength={shared ? uses.length * 3 : undefined}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createDisplayGraph } from '../src/graph.ts'
-import { captureGear, restoreGear, decodeLoadouts, moveGear, selectionGear } from '../src/loadouts.ts'
+import { captureGear, restoreGear, decodeLoadouts, moveGear, selectionGear, saveDraft } from '../src/loadouts.ts'
 import { updateTabs } from '../src/tabs.ts'
 
 const items = Object.fromEntries(['ore','gem','ring','staff','crown'].map((name,id) =>
@@ -11,6 +11,19 @@ const graph = createDisplayGraph(items, recipes)
 const saved = captureGear(graph, 'crown', new Map([['staff',1]]))
 const ring = captureGear(graph, 'ring')
 const set = { id:'one', hero:'mars', title:'出装', gear:[ring,saved] }
+
+test('拓扑另存保留同名套装，指定覆盖只替换对应英雄的目标，保留顺序和配方', () => {
+  const draft = { ...set, id:'', gear:[saved,ring] }
+  const copies = saveDraft([set],draft)
+  assert.equal(copies.length,2)
+  assert.notEqual(copies[0].id,set.id)
+  const changed = saveDraft(copies,{...draft,title:' 更新 '},set.id)
+  assert.equal(changed[0],copies[0])
+  assert.deepEqual(changed[1],{...set,title:'更新',gear:[saved,ring]})
+  assert.equal(restoreGear(graph,changed[1].gear).targets[0].choices.get('staff'),1)
+  assert.throws(()=>saveDraft([set],{...draft,hero:'axe'},set.id))
+  assert.throws(()=>saveDraft([set],{...draft,gear:[]}))
+})
 
 test('同英雄多套存档往返，调整顺序不修改原记录，异常存档不静默覆盖', () => {
   const all = [set,{...set,id:'two',title:'另一套'}]

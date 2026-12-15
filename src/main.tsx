@@ -1,7 +1,7 @@
 import { lazy, memo, StrictMode, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowUpRight, Bookmark, ListChecks, Combine, Network, Plus, Search, X } from 'lucide-react'
+import { ArrowUpRight, Bookmark, BookmarkPlus, ListChecks, Combine, Plus, Search, X, LayoutGrid, Terminal, Calculator, ChartColumn } from 'lucide-react'
 import { equipmentSource, meta } from './equipment'
 import { catalogGroups, catalogIndex, graph, midwayHeroes } from './midway-view'
 import { CatalogEquipmentGrid } from './CatalogEquipmentGrid'
@@ -140,6 +140,7 @@ const EquipmentCatalog = memo(function EquipmentCatalog({ filters, change, selec
   change: (filters: CatalogFilters) => void
   select: (item: Item) => void
 }) {
+  const content = useRef<HTMLDivElement>(null)
   const groups = useMemo(() => search ? [{ label: '', items: search }]
     : catalogGroups(filterCatalog(catalogIndex, filters), !!filters.hero), [search, filters])
   const matches = useMemo(() => groups.flatMap(group => group.items), [groups])
@@ -153,10 +154,15 @@ const EquipmentCatalog = memo(function EquipmentCatalog({ filters, change, selec
     setSelection(next)
   }
   return (
-    <section className="catalog" aria-labelledby="catalog-title">
+    <section className="catalog library" aria-labelledby="catalog-title">
+      <MidwayHeroFilter heroes={midwayHeroes} selected={filters.hero} change={hero => {
+        content.current?.scrollTo(0, 0)
+        change({ ...filters, hero })
+      }} />
+      <div className="library-content" ref={content}>
       <div className="catalog-heading">
-        <h2 id="catalog-title" tabIndex={-1}>迷乱奇境 · 装备图鉴</h2>
-        <span aria-live="polite">{search && '搜索结果 '}{matches.length} 项</span>
+        <h2 id="catalog-title" tabIndex={-1}>{search ? '搜索结果' : filters.hero?.label ?? '装备图鉴'}</h2>
+        <span aria-live="polite">{matches.length} 件装备</span>
         <div className="catalog-actions">
           <button aria-pressed={!!selection} onClick={() => setSelection(selection ? undefined : new Set())}>
             <ListChecks size={16} aria-hidden />多选模式
@@ -178,7 +184,6 @@ const EquipmentCatalog = memo(function EquipmentCatalog({ filters, change, selec
         <CatalogFilterGroup label="合成阶段" options={stageOptions} selected={filters.stages}
           change={(stages) => change({ ...filters, stages })} />
       </div>
-      <MidwayHeroFilter heroes={midwayHeroes} selected={filters.hero} change={(hero) => change({ ...filters, hero })} />
       {children}
       {groups.map(({ label, items }) => {
         const grid = items.length
@@ -188,24 +193,26 @@ const EquipmentCatalog = memo(function EquipmentCatalog({ filters, change, selec
           <h3>{label}<span>{items.length} 件</span></h3>{grid}
         </section> : <div key="all">{grid}</div>
       })}
+      </div>
     </section>
   )
 })
 
 type Tab = { name: string; label: string; item?: Item }
 
-function EquipmentTabs({ opened, active, select, close, catalog, merge, closeAll }: {
+function EquipmentTabs({ opened, active, select, close, catalog, merge, save, closeAll }: {
   opened: Tab[]
   active?: string
   select: (name: string) => void
   close: (name: string) => void
   catalog: () => void
   merge: () => void
+  save: () => void
   closeAll: () => void
 }) {
   useEffect(() => {
     document.querySelector('.equipment-tab-frame.is-active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  }, [active])
+  }, [active, opened])
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number
@@ -223,7 +230,13 @@ function EquipmentTabs({ opened, active, select, close, catalog, merge, closeAll
 
   return (
     <div className="equipment-tab-bar">
-      <div className="equipment-tab-list" role="tablist" aria-label="已打开的装备">
+      <div className="equipment-tab-list" role="tablist" aria-label="已打开的装备"
+        onWheel={event => {
+          const list = event.currentTarget
+          if (!event.ctrlKey && !event.deltaX && list.scrollWidth > list.clientWidth) {
+            list.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 16 : 1)
+          }
+        }}>
         {opened.map(({ name, label, item }, index) => (
           <div className={`equipment-tab-frame${name === active ? ' is-active' : ''}`} key={name}>
             <button type="button" className="equipment-tab" role="tab" id={`equipment-tab-${name}`}
@@ -242,6 +255,9 @@ function EquipmentTabs({ opened, active, select, close, catalog, merge, closeAll
       </div>
       <button type="button" className="equipment-tab-add" onClick={catalog} aria-label="打开装备图鉴" title="打开装备图鉴">
         <Plus size={19} aria-hidden />
+      </button>
+      <button className="tab-action save-tabs" aria-haspopup="dialog" onClick={save} disabled={!opened.some(t => t.item)}>
+        <BookmarkPlus size={15} aria-hidden />保存套装
       </button>
       <button className="tab-action merge-tabs" disabled={opened.length < 2}
         title={opened.some(tab => !tab.item) ? '按当前装备和配方更新融合图' : '融合已打开的独立装备'}
@@ -264,7 +280,7 @@ function App() {
   const [consoleOpened, setConsoleOpened] = useState(false)
   const [query, setQuery] = useState('')
   const [tabs, dispatch] = useReducer(updateTabs, { open: [] })
-  const [showSets, setShowSets] = useState(false)
+  const [showSets, setShowSets] = useState<'manage' | 'save'>()
   const [filters, setFilters] = useState<CatalogFilters>({ modes: ['midway'], stages: ['final'], uses: [] })
   const [selection, setSelection] = useState<Set<string>>()
   const [sets, setSets] = useState(readStorage)
@@ -337,28 +353,31 @@ function App() {
   }
 
   const tabBar = useMemo(() => opened.length > 0 && <EquipmentTabs opened={opened} active={tabs.active} select={(name) => dispatch({ type: 'select', name })}
-    close={close} catalog={() => catalog()} closeAll={() => catalog(true)}
+    close={close} catalog={() => catalog()} closeAll={() => catalog(true)} save={() => setShowSets('save')}
     merge={() => dispatch({ type: 'merge' })} />, [opened, tabs.active])
 
   return (
     <main className="app">
       <header className="topbar">
         <div className="brand">
-          <div className="brand-mark"><Network size={26} strokeWidth={1.7} aria-hidden /></div>
-          <div>
-            <span className="brand-kicker">DOTA 2</span>
-            <h1 className="app-heading">DOTA 2 装备图鉴</h1>
+          <div className="brand-lockup">
+            <svg viewBox="0 0 40 44" className="brand-mark" fill="currentColor" aria-hidden="true">
+              <path d="M20 0 39 11 31 14 20 8 9 14 1 11Z M1 14 8 17 8 29 17 35 17 43 1 33Z M39 14 32 17 32 29 23 35 23 43 39 33Z"/>
+              <path d="M20 12 29 21 20 32 11 21Z" fill="none" stroke="currentColor" strokeWidth="2"/>
+              <path d="M20 16 23 21 20 28 17 21Z"/>
+            </svg>
+            <h1><span className="brand-kicker">DOTA 2</span>迷乱奇境</h1>
+          </div>
             <nav className="app-navigation" aria-label="网站功能">
               <button type="button" aria-current={inCatalog ? 'page' : undefined}
-                onClick={() => setPage('catalog')}>装备图鉴</button>
+                onClick={() => setPage('catalog')}><LayoutGrid />装备图鉴</button>
               <button type="button" aria-current={page === 'console' ? 'page' : undefined}
-                onClick={() => { setConsoleOpened(true); setPage('console') }}>实用指令</button>
+                onClick={() => { setConsoleOpened(true); setPage('console') }}><Terminal />实用指令</button>
               <button type="button" aria-current={page === 'calculator' ? 'page' : undefined}
-                onClick={() => setPage('calculator')}>强化计算器</button>
+                onClick={() => setPage('calculator')}><Calculator />强化计算器</button>
               <button type="button" aria-current={page === 'stats' ? 'page' : undefined}
-                onClick={() => setPage('stats')}>英雄数据排行</button>
+                onClick={() => setPage('stats')}><ChartColumn />英雄数据排行</button>
             </nav>
-          </div>
         </div>
         {inCatalog && <div className="search-tools">
           <EquipmentSearch query={query} matches={matches} setQuery={setQuery} select={pick} />
@@ -367,7 +386,7 @@ function App() {
             dispatch({ type: 'batch', names })
           }} />
           <button className="loadout-trigger" aria-label="我的套装" title="我的套装" aria-haspopup="dialog"
-            onClick={() => setShowSets(true)}><Bookmark size={17} /><span>我的套装</span></button>
+            onClick={() => setShowSets('manage')}><Bookmark size={17} /><span>我的套装</span></button>
         </div>}
         <a className="version" href={`https://www.dota2.com/patches/${meta.patch}`} target="_blank" rel="noreferrer">
           <i aria-hidden /><div><strong>{meta.patch}</strong><span>构建 {meta.build}</span></div>
@@ -375,14 +394,14 @@ function App() {
         </a>
       </header>
       {showSets && <Suspense fallback={null}>
-        <LoadoutDialog hero={filters.hero?.id} choices={tabs.choices} close={() => setShowSets(false)}
+        <LoadoutDialog saveTabs={showSets === 'save'} hero={filters.hero?.id} choices={tabs.choices} close={() => setShowSets(undefined)}
           sets={sets} setSets={next => {
             if (current && !next.includes(current)) selectSet()
             setSets(next)
           }}
           names={tabs.open.filter(name => graph.items.has(name))} open={targets => {
             dispatch({ type: 'restore', targets })
-            setShowSets(false)
+            setShowSets(undefined)
             setPage('catalog')
           }} />
       </Suspense>}

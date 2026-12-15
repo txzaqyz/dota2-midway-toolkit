@@ -3,6 +3,15 @@ import { enhancementSlotLabel } from './graph'
 import { itemModeLabel, itemPriceRows, midwayLabel } from './item-mode'
 import type { ItemModeView } from './item-mode'
 
+export function EffectText({ text }: { text: string }) {
+  return <>{text.split(/([+−-]?\d+(?:\.\d+)?(?:[%％]|秒|点|次|层|倍|码)?)/g)
+    .map((part, i) => {
+      if (!(i % 2)) return part
+      const kind = part.endsWith('秒') ? 'time' : /[%％]$/.test(part) ? 'percent' : 'amount'
+      return <b className="effect-value" data-value={kind} key={i}>{part}</b>
+    })}</>
+}
+
 export function ItemPrices({ views, compact = false }: { views: ItemModeView[]; compact?: boolean }) {
   return <span className={`item-prices${compact ? ' item-prices-compact' : ''}`}>
     {itemPriceRows(views).map(({ mode, price }) => {

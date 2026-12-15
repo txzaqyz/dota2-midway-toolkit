@@ -9,6 +9,18 @@ export function loadoutId() {
   return crypto.getRandomValues(new Uint32Array(4)).join('-')
 }
 
+// 覆盖目标由英雄和存档 ID 共同确定，同名新套装不替换旧记录。
+export function saveDraft(sets: Loadout[], draft: Loadout, overwrite?: string) {
+  const title = draft.title.trim()
+  if (!draft.hero || !title || !draft.gear.length) throw new Error('请选择英雄、填写名称并添加装备')
+  if (overwrite && !sets.some(s => s.id === overwrite && s.hero === draft.hero)) {
+    throw new Error('请选择当前英雄已有的套装')
+  }
+  const id = overwrite || draft.id
+  return id ? sets.map(s => s.id === id ? { ...draft, title, id } : s)
+    : [{ ...draft, title, id: loadoutId() }, ...sets]
+}
+
 export function readStorage() {
   try {
     return decodeLoadouts(localStorage.getItem(storageKey))

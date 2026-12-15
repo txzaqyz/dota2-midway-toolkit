@@ -33,16 +33,23 @@ function Results({ plans }: { plans: Plan[] }) {
         <div>最大基础属性总加成<strong>+{best.total}%</strong></div>
         <div>最终属性倍率<strong>×{best.factor}</strong></div>
       </div>
-      <div className="aug-title"><h3>最优排列 · 从上到下</h3>{counts(best)}</div>
+      <div className="aug-title"><h3>最优排列</h3>{counts(best)}</div>
+      <ol className="aug-sequence" aria-label="从左到右对应从上到下的槽位">
+        {best.slots.map(({type},i) => <li key={i} data-linked={['AB','BA'].includes(best.path.slice(i,i+2)) || undefined}
+          title={`第 ${i+1} 槽 · ${names[type]}`}>
+          {badge(type)}<small>{i+1}</small>
+        </li>)}
+      </ol>
+      <p><i /> 金线连接有效相邻强化，共 {best.edges} 处。从左到右对应装备从上到下的槽位。</p>
+      <h3 className="aug-breakdown">逐槽计算</h3>
       <div className="aug-scroll">
         <table aria-label="最优排列计算明细">
           <thead><tr>{['槽位与强化','原始数值','相邻增幅','全局增幅','理论值','预计显示'].map(h => <th key={h}>{h}</th>)}</tr></thead>
           <tbody>{best.slots.map((slot,i) => {
-            const linked = ['AB','BA'].includes(best.path.slice(i,i+2))
             const base = slot.type === 'B'
             return <tr key={i}>
               <th scope="row"><div className="aug-slot"><small>{i+1}</small>
-                <span className={linked ? 'aug-link' : undefined}>{badge(slot.type)}</span>{names[slot.type]}</div></th>
+                <b data-type={slot.type}>{slot.type}</b>{names[slot.type]}</div></th>
               <td>{slot.original}%</td>
               <td>{base ? '+' + slot.adjacent + '%' : '—'}</td>
               <td>{base ? '+' + slot.global + '%' : '—'}</td>
@@ -52,7 +59,7 @@ function Results({ plans }: { plans: Plan[] }) {
           })}</tbody>
         </table>
       </div>
-      <p><i /> 金线表示有效相邻，共 {best.edges} 处。仅 B 计入总加成，A 和 G 显示自身数值。预计显示按槽向上取整。</p>
+      <p>仅 B 计入总加成，A 和 G 显示自身数值。预计显示按槽向上取整。</p>
     </section>
     <section className="aug-panel aug-ranks">
       <div className="aug-title"><h3>数量组合排名</h3><span>前 {plans.length} 组 · 含最优方案</span></div>
@@ -61,7 +68,7 @@ function Results({ plans }: { plans: Plan[] }) {
         <table aria-label="数量组合排名">
           <thead><tr>{['排名','代表排列','强化数量','总加成','最终倍率','落后（百分点）'].map(h => <th key={h}>{h}</th>)}</tr></thead>
           <tbody>{plans.map((plan,i) => <tr key={plan.path}>
-            <th scope="row">{i+1}</th>
+            <th scope="row">{i+1}{i < 2 && <small>{plan.gap === '0' ? '最优' : '次优'}</small>}</th>
             <td><div className="aug-path">{plan.slots.map(({type},j) =>
               <b data-type={type} key={j} title={names[type]}>{type}</b>)}</div></td>
             <td>{counts(plan)}</td><td className="aug-value">+{plan.total}%</td>
@@ -78,7 +85,7 @@ export default function AugmentCalculator() {
   const [count, setCount] = useState(defaultCount)
   const valid = types.every(k => validRate(input[k]))
   return <section className="catalog aug-page" aria-labelledby="aug-heading">
-    <div className="catalog-heading"><h2 id="aug-heading">迷乱奇境 · 强化搭配计算器</h2></div>
+    <div className="catalog-heading"><h2 id="aug-heading">强化搭配计算器</h2></div>
     <div className="aug-layout">
       <section className="aug-panel aug-settings">
         <div className="aug-title"><h3>强化参数</h3>

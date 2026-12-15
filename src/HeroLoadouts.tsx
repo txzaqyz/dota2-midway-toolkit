@@ -78,7 +78,7 @@ export function HeroLoadouts({ hero, sets, setSets, selection, current, select, 
       </button>}
       {current && <>
         <button onClick={() => start('rename')}>重命名</button>
-        <button onClick={() => start('delete')}>删除</button>
+        <button className="danger-action" onClick={() => start('delete')}>删除</button>
       </>}
       {message && !(dirty && message === '已保存') && <small role="status">{message}</small>}
     </div>
@@ -86,7 +86,8 @@ export function HeroLoadouts({ hero, sets, setSets, selection, current, select, 
       {action === 'delete' ? <span>确定删除「{current?.title}」？</span> :
         <input autoFocus aria-label="套装名称" maxLength={48} placeholder="输入套装名称"
           value={title} onChange={e => setTitle(e.target.value)} />}
-      <button disabled={action !== 'delete' && !title.trim() || action === 'copy' && !selection?.size}>
+      <button className={action === 'delete' ? 'danger-action' : undefined}
+        disabled={action !== 'delete' && !title.trim() || action === 'copy' && !selection?.size}>
         {action === 'delete' ? '确认删除' : '确认保存'}
       </button>
       <button type="button" onClick={() => start()}>取消</button>
