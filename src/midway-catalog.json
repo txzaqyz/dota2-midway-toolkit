@@ -1,6 +1,6 @@
 {
-  "build": "7026",
-  "sourceRevision": "11333096",
+  "build": "7033",
+  "sourceRevision": "11340912",
   "patch": "7.42a",
   "heroes": [
     {
@@ -189,7 +189,6 @@
         "item_ultimate_scepter",
         "item_black_king_bar",
         "item_aghanims_shard",
-        "item_falcon_blade",
         "item_devastator",
         "item_starforge",
         "item_wand_of_the_brine",
@@ -206,7 +205,8 @@
         "item_dc_trident",
         "item_dc_vermillion_robe",
         "item_dc_apex",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_dc_princes_knife"
       ]
     },
     {
@@ -460,7 +460,6 @@
       "items": [
         "item_hurricane_pike",
         "item_mjollnir",
-        "item_desolator",
         "item_greater_crit",
         "item_butterfly",
         "item_satanic",
@@ -487,7 +486,8 @@
         "item_slippers_of_the_abyss",
         "item_dc_princes_knife",
         "item_dc_apex",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_watchers_gaze"
       ]
     },
     {
@@ -509,7 +509,6 @@
         "item_aghanims_shard",
         "item_berserkers_sabatons",
         "item_hydras_breath",
-        "item_falcon_blade",
         "item_wind_waker",
         "item_ristuls_devotion",
         "item_treads_of_ermacor",
@@ -522,7 +521,8 @@
         "item_watchers_gaze",
         "item_dc_ballista",
         "item_dc_apex",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_dc_princes_knife"
       ]
     },
     {
@@ -842,7 +842,6 @@
         "item_ultimate_scepter",
         "item_aghanims_shard",
         "item_berserkers_sabatons",
-        "item_falcon_blade",
         "item_wind_waker",
         "item_ristuls_devotion",
         "item_treads_of_ermacor",
@@ -854,7 +853,8 @@
         "item_dc_elven_tunic",
         "item_watchers_gaze",
         "item_dc_apex",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_dc_princes_knife"
       ]
     },
     {
@@ -988,7 +988,6 @@
       "id": "npc_dota_hero_dawnbreaker",
       "label": "破晓辰星",
       "items": [
-        "item_desolator",
         "item_black_king_bar",
         "item_greater_crit",
         "item_assault",
@@ -1015,7 +1014,8 @@
         "item_dc_vermillion_robe",
         "item_dc_apex",
         "item_dc_arcanists_armor",
-        "item_dc_vindicators_axe"
+        "item_dc_vindicators_axe",
+        "item_watchers_gaze"
       ]
     },
     {
@@ -1037,7 +1037,6 @@
         "item_dc_boots_of_bearing",
         "item_ristuls_devotion",
         "item_starforge",
-        "item_radiance",
         "item_wand_of_the_brine",
         "item_necronomicon_4",
         "item_dc_havoc_hammer",
@@ -1050,7 +1049,8 @@
         "item_dc_arcanists_armor",
         "item_treads_of_ermacor",
         "item_dc_devils_will",
-        "item_dc_trident"
+        "item_dc_trident",
+        "item_dc_vermillion_robe"
       ]
     }
   ],

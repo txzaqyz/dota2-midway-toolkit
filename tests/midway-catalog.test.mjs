@@ -26,6 +26,16 @@ test('the client hero pools use localized names, distinct equipment IDs and loca
   const bex = catalog.heroes.find(({ id }) => id === 'npc_dota_hero_bex')
   const dawn = catalog.heroes.find(({ id }) => id === 'npc_dota_hero_dawnbreaker')
   assert.equal(bex.label, '贝格至友')
+  assert.ok(bex.items.includes('item_dc_vermillion_robe'))
+  assert.ok(!bex.items.includes('item_radiance'))
+  for (const id of ['venomancer', 'troll_warlord', 'ursa']) {
+    const pool = catalog.heroes.find(h => h.id === 'npc_dota_hero_' + id).items
+    assert.ok(pool.includes('item_dc_princes_knife'))
+  }
+  for (const id of ['dawnbreaker', 'gyrocopter']) {
+    const pool = catalog.heroes.find(h => h.id === 'npc_dota_hero_' + id).items
+    assert.ok(pool.includes('item_watchers_gaze'))
+  }
   assert.equal(dawn.label, '破晓辰星')
   assert.ok(dawn.items.includes('item_monkey_king_bar'))
   assert.ok(catalog.heroes.find(({ id }) => id === 'npc_dota_hero_gyrocopter').items.includes('item_monkey_king_bar'))

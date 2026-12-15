@@ -56,7 +56,7 @@ export function PreviewFacts({ view, compare }: { view: ItemModeView; compare: b
   )
 }
 
-function EquipmentPreviewContent({ item, modes }: { item: Item; modes: ItemMode[] }) {
+export function EquipmentPreviewContent({ item, modes }: { item: Item; modes: ItemMode[] }) {
   const views = itemModeViews(item, modes)
   const details = itemDetailViews(views)
   return (

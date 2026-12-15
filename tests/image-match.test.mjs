@@ -90,3 +90,24 @@ test('高分近似图标不自动勾选，保留前三个不同候选', () => {
   assert.equal(matches[0].item,undefined)
   assert.deepEqual(matches[0].candidates.slice(0,2).map(c=>c.item),['first','near'])
 })
+
+test('外框和渐变不能让完整的一行或一列提前结束检测，空格不补图标', () => {
+  for (const [cols, rows, horizontal] of [[4, 3, false], [2, 4, true]]) {
+    const w = 22 + cols*50, h = 22 + rows*39
+    const image = render(w, h, (x, y) => {
+      const edge = Math.min(x,y,w-1-x,h-1-y)
+      if (edge < 4) return [16,10,21]
+      if (edge < 6) return [240,183,50]
+      const col = Math.floor((x-14)/50), row = Math.floor((y-14)/39)
+      const u = x-14-col*50, v = y-14-row*39
+      if (col>=0 && row>=0 && col<cols && row<rows && u<width && v<height &&
+          !(col===cols-1 && row===rows-1)) {
+        return paints[(col+row*cols)%3](u,v)
+      }
+      const t = horizontal ? x/w : y/h
+      return [12+36*t,10,18+22*t]
+    })
+    const {matches} = matchImage(image, icons)
+    assert.deepEqual(matches.map(m=>m.item), Array.from({length:cols*rows-1},(_,i)=>names[i%3]))
+  }
+})

@@ -19,6 +19,10 @@ const run = promisify(execFile)
 const execute = (args) => run(executable, ['-i', archive, ...args], { windowsHide: true, maxBuffer: 20 * 1024 * 1024 })
 const readJson = async (name) => JSON.parse(await readFile(new URL(`../src/${name}.json`, import.meta.url), 'utf8'))
 const [original, midway, catalog] = await Promise.all(['equipment', 'midway', 'midway-catalog'].map(readJson))
+if ([original.meta, midway.meta, catalog].some(v =>
+  v.build !== build || v.sourceRevision !== sourceRevision || v.patch !== original.meta.patch)) {
+  throw new Error('请先用同一客户端依次更新原版、迷乱奇境和英雄池快照')
+}
 const oldItems = { ...original.items, ...midway.items }
 const heroList = await readFile(resolve(addon, 'herolist.txt'), 'utf8')
 const heroIds = [...heroList.matchAll(/"(npc_dota_hero_\w+)"\s*"(-?\d+)"/g)].filter(m => Number(m[2])).map(m => m[1])
@@ -90,6 +94,10 @@ for (const { kind, name, label, details, image } of output) {
   await writeFile(new URL('../public/items/' + icon + '.png', import.meta.url),
     await readFile(new URL('../public/' + image, import.meta.url)))
   extra[name] = { id: ids.get(name), name, label, details, icon, scroll: false, mode: 'midway' }
+  // 此构建的购买槽位计数器显式排除 ID 609。其他构建重新核验。
+  if (build === '7033' && sourceRevision === '11340912' && ids.get(name) === 609) {
+    extra[name].enhancementSlotCount = 0
+  }
 }
 const catalogVersion = { build: catalog.build, sourceRevision: catalog.sourceRevision, patch: catalog.patch }
 if (await readFile(resolve(game, 'dota/steam.inf'), 'utf8') !== steamInfo) throw new Error('提取期间客户端已更新')

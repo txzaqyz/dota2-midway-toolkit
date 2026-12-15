@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>装备截图回归检查</title>
+<pre id="report">正在加载本地图标库…</pre>
+<script type="module">
+  import { graph } from '../src/midway-view.ts'
+  const worker = new Worker(new URL('../src/image-match.worker.ts', import.meta.url), { type: 'module' })
+  const report = document.querySelector('#report')
+  const groups = new Map()
+  for (const { name, icon } of graph.items.values()) {
+    if (!groups.has(icon)) groups.set(icon, [])
+    groups.get(icon).push(name)
+  }
+  const sources = [...groups].map(([icon, names]) => ({
+    url: new URL('../items/' + icon + '.png', location.href).href, names,
+  }))
+  // 前两份原图 SHA-256 相同，复用一份文件，分别检查两次上传。
+  const gradient = ['gradient-grid', [8,168,329], [18,139], 148,108,
+    ['octarine_core','ultimate_scepter','guardian_greaves','dc_spell_prism','dc_trident','bloodstone']]
+  const cases = [gradient, gradient,
+    ['framed-grid', [25,185,346], [31,152], 148,108,
+      ['ultimate_scepter','octarine_core','dc_boots_of_bearing','shivas_guard','kaya_and_sange','guardian_greaves']],
+    ['percent-grid', [13,173,334], [16,136], 148,108,
+      ['greater_crit','hydras_breath','mjollnir','satanic','monkey_king_bar','treads_of_ermacor']],
+    ['icon-row', [4,76,147,219,291,362], [11], 70,52,
+      ['octarine_core','dc_timeless_relic','dc_spell_prism','treads_of_ermacor','kaya_and_sange','dc_paladin_sword']],
+  ]
+  try {
+    for (const [id, [name, xs, ys, width, height, expected]] of cases.entries()) {
+      const response = await fetch('./fixtures/' + name + '.png')
+      if (!response.ok) throw Error('缺少样本 ' + name)
+      const file = await response.blob()
+      const matches = await new Promise((resolve, reject) => {
+        worker.onerror = e => reject(Error(e.message))
+        worker.onmessage = ({data}) => data.error ? reject(Error(data.error)) : resolve(data.result.matches)
+        worker.postMessage({id, file, sources})
+      })
+      const correct = matches.filter(({crop, item}, i) => item === 'item_' + expected[i] &&
+        Math.abs(crop.x - xs[i % xs.length]) <= 2 && Math.abs(crop.y - ys[Math.floor(i / xs.length)]) <= 2 &&
+        Math.abs(crop.width - width) <= 3 && Math.abs(crop.height - height) <= 3)
+      report.textContent += '\n' + (id+1) + ' ' + name + '  检测 ' + matches.length + '  正确 ' + correct.length
+      if (matches.length !== expected.length || correct.length !== expected.length) throw Error(JSON.stringify(matches))
+    }
+    report.dataset.status = 'passed'
+    report.textContent += '\n全部通过'
+  } catch (error) {
+    report.dataset.status = 'failed'
+    report.textContent += '\n失败 ' + error.message
+    throw error
+  } finally {
+    worker.terminate()
+  }
+</script>
+</html>

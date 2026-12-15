@@ -7,6 +7,9 @@ import rules from './midway-view.json' with { type: 'json' }
 
 const version = rules.catalogVersion
 if (rules.build !== shop.build || rules.sourceRevision !== shop.sourceRevision ||
+    shop.build !== meta.build || shop.sourceRevision !== meta.sourceRevision ||
+    shop.catalogVersion.build !== meta.build || shop.catalogVersion.sourceRevision !== meta.sourceRevision ||
+    shop.catalogVersion.patch !== meta.patch ||
     version.build !== meta.build || version.sourceRevision !== meta.sourceRevision || version.patch !== meta.patch ||
     !heroes.length || heroes.length !== Object.keys(shop.pools).length) {
   throw new Error('奇境图鉴与商店快照不匹配，请同步装备池和图鉴规则')

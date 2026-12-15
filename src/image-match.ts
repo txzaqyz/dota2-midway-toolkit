@@ -124,7 +124,7 @@ export function describeIcon(names: string[], pixels: Pixels): Reference {
   return { names, coarse: sample(crop, coarseGrid, coarseGrid), fine: fineFeature(sample(crop, fineColumns, fineRows)) }
 }
 
-function backgroundRegions(image: Pixels, color: number[], rows?: number[][]) {
+function backgroundRegions(image: Pixels, color: number[], rows?: number[][], columns?: number[][]) {
   const { width, height, data } = image
   const size = width * height
   const marked = new Uint8Array(size)
@@ -133,7 +133,7 @@ function backgroundRegions(image: Pixels, color: number[], rows?: number[][]) {
   for (let y = 0; y < height; y++) {
     const tone = rows?.[y] ?? color
     for (let point = y * width; point < (y+1) * width; point++) {
-      marked[point] = Number(matchesBackground(data, point * 4, tone, rows ? 10 : 14))
+      marked[point] = Number(matchesBackground(data, point * 4, columns?.[point % width] ?? tone, rows || columns ? 10 : 14))
     }
   }
   for (let first = 0; first < size; first++) {
@@ -196,6 +196,57 @@ function hasGridPeer(crop: Crop, crops: Crop[]) {
   return crops.some(other => other !== crop &&
     Math.abs(crop.width - other.width) <= dx && Math.abs(crop.height - other.height) <= dy &&
     (Math.abs(crop.x - other.x) <= dx || Math.abs(crop.y - other.y) <= dy))
+}
+
+// 从相邻图标之间取样，沿缝隙估计整行或整列底色，绕开外框。
+// 仅补入真实连通域，不按网格尺寸凭空填满缺口。每个方向最多两次全图扫描。
+function completeGrid(image: Pixels, anchors: Crop[]) {
+  const { width, height, data } = image
+  const extra: Crop[] = []
+  for (const vertical of [true, false]) {
+    const axis = vertical ? 'x' : 'y'
+    const size = vertical ? 'width' : 'height'
+    const cross = vertical ? 'y' : 'x'
+    const span = vertical ? 'height' : 'width'
+    const length = vertical ? height : width
+    const sorted = [...anchors, ...extra].sort((a, b) => a[axis] - b[axis])
+    // 同一条轨道上仅当相邻框之间或两端还能放下一个图标时才需要补扫。
+    function hasSpace(crop: Crop) {
+      const start = crop[cross], end = start + crop[span]
+      let before = 0, after = length
+      for (const other of [...sorted, ...extra]) {
+        if (Math.abs(other[axis] - crop[axis]) > crop[size] * 0.12) continue
+        if (other[cross] >= end) after = Math.min(after, other[cross])
+        if (other[cross] + other[span] <= start) before = Math.max(before, other[cross] + other[span])
+      }
+      return Math.max(start - before, after - end) >= crop[span] * 0.9
+    }
+    const gaps = new Set<number>()
+    for (const a of sorted) {
+      if (gaps.size >= 2) break
+      if (!hasSpace(a)) continue
+      const end = a[axis] + a[size]
+      const b = sorted.find(c => c[axis] > end && Math.abs(c[cross] - a[cross]) < a[span] * 0.1 &&
+        Math.abs(c[size] - a[size]) < a[size] * 0.12 && Math.abs(c[span] - a[span]) < a[span] * 0.12)
+      if (!b || b[axis] - end > a[size] * 0.6) continue
+      const gap = Math.floor((end + b[axis] - 1) / 2)
+      if (gaps.has(gap)) continue
+      gaps.add(gap)
+      const tones = Array.from({ length }, (_, i) => {
+        const offset = (vertical ? i * width + gap : gap * width + i) * 4
+        return [data[offset], data[offset + 1], data[offset + 2]]
+      })
+      const regions = vertical ? backgroundRegions(image, tones[0], tones)
+        : backgroundRegions(image, tones[0], undefined, tones)
+      for (const crop of regions) {
+        if (anchors.length + extra.length >= 120) return extra
+        if (!hasGridPeer(crop, sorted) || sorted.some(c => overlapping(c, crop)) ||
+            extra.some(c => overlapping(c, crop))) continue
+        extra.push(crop)
+      }
+    }
+  }
+  return extra
 }
 
 function borderRegions(image: Pixels) {
@@ -318,6 +369,19 @@ export function matchImage(image: Pixels, references: Reference[]): ImageResults
   if (!geometry.flat || !found.length) {
     const panel = panelRegions(image).map(crop => assess(crop, true))
     found.push(...panel)
+  }
+  const anchors = found.map(row => row.crop).filter((crop, _, all) => hasGridPeer(crop, all))
+  if (anchors.length >= 2) {
+    // 连通域有时还包含整个外框，不能让它在重叠过滤时吞掉内部的格子。
+    for (let i = found.length - 1; i >= 0; i--) {
+      const box = found[i].crop
+      if (anchors.filter(c => c.width * c.height * 2 < box.width * box.height && overlapping(box, c)).length >= 2) {
+        found.splice(i, 1)
+      }
+    }
+    for (const crop of completeGrid(image, anchors)) {
+      if (!found.some(row => overlapping(row.crop, crop))) found.push(assess(crop, true))
+    }
   }
   const coverage = found.reduce((sum, row) => sum + row.crop.width * row.crop.height, 0) / (width * height)
   // 明确的网格即使无法匹配，也保留完整裁剪，不用局部高分滑窗替换待确认项。

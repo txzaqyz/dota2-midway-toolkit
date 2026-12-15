@@ -1,0 +1,642 @@
+{
+  "879": {
+    "key": "techies_sticky_bomb",
+    "label": "粘性炸弹",
+    "tex": "techies_sticky_bomb"
+  },
+  "1105": {
+    "key": "venomancer_noxious_plague",
+    "label": "恶性瘟疫",
+    "tex": "venomancer_noxious_plague"
+  },
+  "1214": {
+    "key": "mirana_solar_flare",
+    "label": "太阳金辉",
+    "tex": "mirana_solar_flare"
+  },
+  "1498": {
+    "key": "kez_echo_slash",
+    "label": "回音重斩",
+    "tex": "kez_echo_slash"
+  },
+  "1499": {
+    "key": "kez_grappling_claw",
+    "label": "制敌爪钩",
+    "tex": "kez_grappling_claw"
+  },
+  "1500": {
+    "key": "kez_kazurai_katana",
+    "label": "影武长刀",
+    "tex": "kez_kazurai_katana"
+  },
+  "1501": {
+    "key": "kez_raptor_dance",
+    "label": "猛禽之舞",
+    "tex": "kez_raptor_dance"
+  },
+  "1502": {
+    "key": "kez_falcon_rush",
+    "label": "天隼冲击",
+    "tex": "kez_falcon_rush"
+  },
+  "1503": {
+    "key": "kez_talon_toss",
+    "label": "利爪飞掷",
+    "tex": "kez_talon_toss"
+  },
+  "1504": {
+    "key": "kez_shodo_sai",
+    "label": "翔影之钗",
+    "tex": "kez_shodo_sai"
+  },
+  "1506": {
+    "key": "kez_ravens_veil",
+    "label": "渡鸦之纱",
+    "tex": "kez_ravens_veil"
+  },
+  "1660": {
+    "key": "largo_frogstomp",
+    "label": "蛙力千钧",
+    "tex": "largo_frogstomp"
+  },
+  "1661": {
+    "key": "largo_croak_of_genius",
+    "label": "灵呱一闪",
+    "tex": "largo_croak_of_genius"
+  },
+  "1662": {
+    "key": "largo_amphibian_rhapsody",
+    "label": "两栖狂想曲",
+    "tex": "largo_amphibian_rhapsody"
+  },
+  "1964": {
+    "key": "bex_shriek",
+    "label": "舒格斯尖啸",
+    "tex": "bex_shriek"
+  },
+  "1966": {
+    "key": "bex_howling_mass",
+    "label": "神嚎之沌",
+    "tex": "bex_howling_mass"
+  },
+  "1968": {
+    "key": "bex_cosmic_horrors",
+    "label": "寰宇魔物",
+    "tex": "bex_cosmic_horrors"
+  },
+  "1970": {
+    "key": "bex_eldritch_grasp",
+    "label": "邪异之握",
+    "tex": "bex_eldritch_grasp"
+  },
+  "5031": {
+    "key": "kunkka_torrent",
+    "label": "洪流",
+    "tex": "kunkka_torrent"
+  },
+  "5032": {
+    "key": "kunkka_tidebringer",
+    "label": "潮汐使者",
+    "tex": "kunkka_tidebringer"
+  },
+  "5035": {
+    "key": "kunkka_ghostship",
+    "label": "幽灵船",
+    "tex": "kunkka_ghostship"
+  },
+  "5041": {
+    "key": "lina_light_strike_array",
+    "label": "光击阵",
+    "tex": "lina_light_strike_array"
+  },
+  "5042": {
+    "key": "lina_fiery_soul",
+    "label": "炽魂",
+    "tex": "lina_fiery_soul"
+  },
+  "5043": {
+    "key": "lina_laguna_blade",
+    "label": "神灭斩",
+    "tex": "lina_laguna_blade"
+  },
+  "5048": {
+    "key": "mirana_arrow",
+    "label": "月神之箭",
+    "tex": "mirana_arrow"
+  },
+  "5050": {
+    "key": "mirana_leap",
+    "label": "跳跃",
+    "tex": "mirana_leap"
+  },
+  "5126": {
+    "key": "crystal_maiden_crystal_nova",
+    "label": "冰霜新星",
+    "tex": "crystal_maiden_crystal_nova"
+  },
+  "5154": {
+    "key": "sniper_shrapnel",
+    "label": "榴霰弹",
+    "tex": "sniper_shrapnel"
+  },
+  "5178": {
+    "key": "venomancer_venomous_gale",
+    "label": "瘴气",
+    "tex": "venomancer_venomous_gale"
+  },
+  "5180": {
+    "key": "venomancer_plague_ward",
+    "label": "瘟疫守卫",
+    "tex": "venomancer_plague_ward"
+  },
+  "5233": {
+    "key": "dazzle_poison_touch",
+    "label": "剧毒之触",
+    "tex": "dazzle_poison_touch"
+  },
+  "5234": {
+    "key": "dazzle_shallow_grave",
+    "label": "薄葬",
+    "tex": "dazzle_shallow_grave"
+  },
+  "5256": {
+    "key": "dark_seer_ion_shell",
+    "label": "离子外壳",
+    "tex": "dark_seer_ion_shell"
+  },
+  "5357": {
+    "key": "ursa_earthshock",
+    "label": "震撼大地",
+    "tex": "ursa_earthshock"
+  },
+  "5358": {
+    "key": "ursa_overpower",
+    "label": "超强力量",
+    "tex": "ursa_overpower"
+  },
+  "5360": {
+    "key": "ursa_enrage",
+    "label": "激怒",
+    "tex": "ursa_enrage"
+  },
+  "5363": {
+    "key": "gyrocopter_flak_cannon",
+    "label": "高射火炮",
+    "tex": "gyrocopter_flak_cannon"
+  },
+  "5364": {
+    "key": "gyrocopter_call_down",
+    "label": "召唤飞弹",
+    "tex": "gyrocopter_call_down"
+  },
+  "5370": {
+    "key": "invoker_quas",
+    "label": "冰",
+    "tex": "invoker_quas"
+  },
+  "5371": {
+    "key": "invoker_wex",
+    "label": "雷",
+    "tex": "invoker_wex"
+  },
+  "5372": {
+    "key": "invoker_exort",
+    "label": "火",
+    "tex": "invoker_exort"
+  },
+  "5471": {
+    "key": "keeper_of_the_light_illuminate",
+    "label": "冲击波",
+    "tex": "keeper_of_the_light_illuminate"
+  },
+  "5473": {
+    "key": "keeper_of_the_light_chakra_magic",
+    "label": "查克拉魔法",
+    "tex": "keeper_of_the_light_chakra_magic"
+  },
+  "5474": {
+    "key": "keeper_of_the_light_spirit_form",
+    "label": "灵魂形态",
+    "tex": "keeper_of_the_light_spirit_form"
+  },
+  "5476": {
+    "key": "keeper_of_the_light_blinding_light",
+    "label": "致盲之光",
+    "tex": "keeper_of_the_light_blinding_light"
+  },
+  "5508": {
+    "key": "troll_warlord_berserkers_rage",
+    "label": "狂战士之怒",
+    "tex": "troll_warlord_berserkers_rage"
+  },
+  "5509": {
+    "key": "troll_warlord_whirling_axes_ranged",
+    "label": "旋风飞斧（远程）",
+    "tex": "troll_warlord_whirling_axes_ranged"
+  },
+  "5510": {
+    "key": "troll_warlord_whirling_axes_melee",
+    "label": "旋风飞斧（近战）",
+    "tex": "troll_warlord_whirling_axes_melee"
+  },
+  "5511": {
+    "key": "troll_warlord_fervor",
+    "label": "热血战魂",
+    "tex": "troll_warlord_fervor"
+  },
+  "5512": {
+    "key": "troll_warlord_battle_trance",
+    "label": "战斗专注",
+    "tex": "troll_warlord_battle_trance"
+  },
+  "5527": {
+    "key": "shredder_chakram",
+    "label": "锯齿飞轮",
+    "tex": "shredder_chakram"
+  },
+  "5596": {
+    "key": "legion_commander_press_the_attack",
+    "label": "强攻",
+    "tex": "legion_commander_press_the_attack"
+  },
+  "5599": {
+    "key": "techies_land_mines",
+    "label": "感应地雷",
+    "tex": "techies_land_mines"
+  },
+  "5601": {
+    "key": "techies_suicide",
+    "label": "爆破起飞！",
+    "tex": "techies_suicide"
+  },
+  "5751": {
+    "key": "muerta_dead_shot",
+    "label": "弹无虚发",
+    "tex": "muerta_dead_shot"
+  },
+  "5752": {
+    "key": "muerta_the_calling",
+    "label": "唤魂",
+    "tex": "muerta_the_calling"
+  },
+  "5753": {
+    "key": "muerta_gunslinger",
+    "label": "神枪在手",
+    "tex": "muerta_gunslinger"
+  },
+  "5754": {
+    "key": "muerta_pierce_the_veil",
+    "label": "越界",
+    "tex": "muerta_pierce_the_veil"
+  },
+  "6470": {
+    "key": "void_spirit_dissimilate",
+    "label": "异化",
+    "tex": "void_spirit_dissimilate"
+  },
+  "6480": {
+    "key": "snapfire_scatterblast",
+    "label": "电光石火",
+    "tex": "snapfire_scatterblast"
+  },
+  "6482": {
+    "key": "snapfire_mortimer_kisses",
+    "label": "蜥蜴绝吻",
+    "tex": "snapfire_mortimer_kisses"
+  },
+  "6483": {
+    "key": "snapfire_firesnap_cookie",
+    "label": "龙炎饼干",
+    "tex": "snapfire_firesnap_cookie"
+  },
+  "6488": {
+    "key": "snapfire_lil_shredder",
+    "label": "霹雳铁手",
+    "tex": "snapfire_lil_shredder"
+  },
+  "7301": {
+    "key": "spirit_breaker_bulldoze",
+    "label": "威吓",
+    "tex": "spirit_breaker_bulldoze"
+  },
+  "7705": {
+    "key": "void_spirit_astral_step",
+    "label": "太虚之径",
+    "tex": "void_spirit_astral_step"
+  },
+  "7902": {
+    "key": "dawnbreaker_fire_wreath",
+    "label": "星破天惊",
+    "tex": "dawnbreaker_fire_wreath"
+  },
+  "7906": {
+    "key": "dawnbreaker_solar_guardian",
+    "label": "天光现世",
+    "tex": "dawnbreaker_solar_guardian"
+  },
+  "7914": {
+    "key": "dawnbreaker_celestial_hammer",
+    "label": "上界重锤",
+    "tex": "dawnbreaker_celestial_hammer"
+  },
+  "8106": {
+    "key": "hoodwink_sharpshooter",
+    "label": "一箭穿心",
+    "tex": "hoodwink_sharpshooter"
+  },
+  "8158": {
+    "key": "hoodwink_bushwhack",
+    "label": "野地奇袭",
+    "tex": "hoodwink_bushwhack"
+  },
+  "8198": {
+    "key": "marci_unleash",
+    "label": "怒拳破",
+    "tex": "marci_unleash"
+  },
+  "8235": {
+    "key": "marci_companion_run",
+    "label": "回身踢",
+    "tex": "marci_companion_run"
+  },
+  "8429": {
+    "key": "hoodwink_acorn_shot",
+    "label": "爆栗出击",
+    "tex": "hoodwink_acorn_shot"
+  },
+  "9501": {
+    "key": "hoodwink_scurry",
+    "label": "密林奔走",
+    "tex": "hoodwink_scurry"
+  },
+  "12000": {
+    "key": "shredder_reactive_armor_dc",
+    "label": "活性护甲",
+    "tex": "shredder_reactive_armor"
+  },
+  "12010": {
+    "key": "legion_commander_gladiators_unite",
+    "label": "格斗士集结！",
+    "tex": "legion_commander_gladiators_unite"
+  },
+  "12012": {
+    "key": "largo_dc_catchy_lick",
+    "label": "动人之舐",
+    "tex": "largo_catchy_lick"
+  },
+  "12013": {
+    "key": "venomancer_snakekiss",
+    "label": "蛇吻",
+    "tex": "venomancer_snakebite"
+  },
+  "12014": {
+    "key": "lina_dragon_slave_dc",
+    "label": "龙破斩",
+    "tex": "lina_dragon_slave"
+  },
+  "12015": {
+    "key": "crystal_maiden_frostbite_dc",
+    "label": "冰封禁制",
+    "tex": "crystal_maiden_frostbite"
+  },
+  "12016": {
+    "key": "crystal_maiden_brilliance_aura_dc",
+    "label": "奥术光环",
+    "tex": "crystal_maiden_brilliance_aura"
+  },
+  "12017": {
+    "key": "crystal_maiden_freezing_field_dc",
+    "label": "极寒领域",
+    "tex": "crystal_maiden_freezing_field"
+  },
+  "12019": {
+    "key": "sniper_take_aim_dc",
+    "label": "瞄准",
+    "tex": "sniper_take_aim"
+  },
+  "12020": {
+    "key": "sniper_assassinate_dc",
+    "label": "暗杀",
+    "tex": "sniper_assassinate"
+  },
+  "12021": {
+    "key": "shredder_whirling_death_dc",
+    "label": "死亡旋风",
+    "tex": "shredder_whirling_death"
+  },
+  "12114": {
+    "key": "dark_seer_wall_of_replica_dc",
+    "label": "复制之墙",
+    "tex": "dark_seer_wall_of_replica"
+  },
+  "12115": {
+    "key": "void_spirit_aether_remnant_dc",
+    "label": "残阴",
+    "tex": "void_spirit_aether_remnant"
+  },
+  "12116": {
+    "key": "void_spirit_resonant_pulse_dc",
+    "label": "共鸣脉冲",
+    "tex": "void_spirit_resonant_pulse"
+  },
+  "12118": {
+    "key": "legion_commander_overwhelming_odds_dc",
+    "label": "压倒性优势",
+    "tex": "legion_commander_overwhelming_odds"
+  },
+  "12119": {
+    "key": "dark_seer_vacuum_dc",
+    "label": "真空",
+    "tex": "dark_seer_vacuum"
+  },
+  "12120": {
+    "key": "dark_seer_surge_dc",
+    "label": "奔腾不息",
+    "tex": "dark_seer_surge"
+  },
+  "12123": {
+    "key": "axe_counter_helix_dc",
+    "label": "反击螺旋",
+    "tex": "axe_counter_helix"
+  },
+  "12124": {
+    "key": "axe_culling_blade_dc",
+    "label": "淘汰之刃",
+    "tex": "axe_culling_blade"
+  },
+  "12125": {
+    "key": "axe_battle_hunger_dc",
+    "label": "战斗饥渴",
+    "tex": "axe_battle_hunger"
+  },
+  "12132": {
+    "key": "kunkka_x_marks_the_spot_dc",
+    "label": "X标记",
+    "tex": "kunkka_x_marks_the_spot"
+  },
+  "12145": {
+    "key": "gyrocopter_rocket_barrage_dc",
+    "label": "火箭弹幕",
+    "tex": "gyrocopter_rocket_barrage"
+  },
+  "12146": {
+    "key": "shredder_timber_chain_dc",
+    "label": "伐木锯链",
+    "tex": "shredder_timber_chain"
+  },
+  "12595": {
+    "key": "axe_berserkers_call_dc",
+    "label": "狂战士之吼",
+    "tex": "axe_berserkers_call"
+  },
+  "12690": {
+    "key": "mirana_starfall_dc",
+    "label": "群星风暴",
+    "tex": "mirana_starfall"
+  },
+  "13030": {
+    "key": "arc_warden_tempest_double_dc",
+    "label": "风暴双雄",
+    "tex": "arc_warden_tempest_double"
+  },
+  "13031": {
+    "key": "arc_warden_flux_dc",
+    "label": "乱流",
+    "tex": "arc_warden_flux"
+  },
+  "13032": {
+    "key": "arc_warden_magnetic_field_dc",
+    "label": "磁场",
+    "tex": "arc_warden_magnetic_field"
+  },
+  "13036": {
+    "key": "arc_warden_spark_wraith_dc",
+    "label": "闪光幽魂",
+    "tex": "arc_warden_spark_wraith"
+  },
+  "13070": {
+    "key": "techies_reactive_tazer_dc",
+    "label": "活性电击",
+    "tex": "techies_reactive_tazer"
+  },
+  "13073": {
+    "key": "sniper_headshot_dc",
+    "label": "爆头",
+    "tex": "sniper_headshot"
+  },
+  "13124": {
+    "key": "marci_grapple_dc",
+    "label": "过肩摔",
+    "tex": "marci_grapple"
+  },
+  "13126": {
+    "key": "marci_bodyguard_dc",
+    "label": "护卫术",
+    "tex": "marci_bodyguard"
+  },
+  "13162": {
+    "key": "gyrocopter_homing_missile_dc",
+    "label": "追踪导弹",
+    "tex": "gyrocopter_homing_missile"
+  },
+  "13168": {
+    "key": "spirit_breaker_nether_strike_dc",
+    "label": "幽冥一击",
+    "tex": "spirit_breaker_nether_strike"
+  },
+  "13169": {
+    "key": "spirit_breaker_charge_of_darkness_dc",
+    "label": "暗影冲刺",
+    "tex": "spirit_breaker_charge_of_darkness"
+  },
+  "13170": {
+    "key": "spirit_breaker_greater_bash_dc",
+    "label": "巨力重击",
+    "tex": "spirit_breaker_greater_bash"
+  },
+  "13189": {
+    "key": "dazzle_shadow_wave_dc",
+    "label": "暗影波",
+    "tex": "dazzle_shadow_wave"
+  },
+  "13190": {
+    "key": "ursa_fury_swipes_dc",
+    "label": "怒意狂击",
+    "tex": "ursa_fury_swipes"
+  },
+  "13235": {
+    "key": "oracle_fortunes_end_dc",
+    "label": "气运之末",
+    "tex": "oracle_fortunes_end"
+  },
+  "13247": {
+    "key": "dazzle_nothl_projection_dc",
+    "label": "虚无投影",
+    "tex": "dazzle_nothl_projection"
+  },
+  "13250": {
+    "key": "oracle_fates_edict_dc",
+    "label": "命运敕令",
+    "tex": "oracle_fates_edict"
+  },
+  "13251": {
+    "key": "oracle_purifying_flames_dc",
+    "label": "涤罪之焰",
+    "tex": "oracle_purifying_flames"
+  },
+  "13252": {
+    "key": "oracle_false_promise_dc",
+    "label": "虚妄之诺",
+    "tex": "oracle_false_promise"
+  },
+  "13280": {
+    "key": "legion_commander_moment_of_courage_dc",
+    "label": "勇气之霎",
+    "tex": "legion_commander_moment_of_courage"
+  },
+  "13333": {
+    "key": "windrunner_shackleshot_dc",
+    "label": "束缚击",
+    "tex": "windrunner_shackleshot"
+  },
+  "13334": {
+    "key": "windrunner_powershot_dc",
+    "label": "强力击",
+    "tex": "windrunner_powershot"
+  },
+  "13335": {
+    "key": "windrunner_windrun_dc",
+    "label": "风行",
+    "tex": "windrunner_windrun"
+  },
+  "13338": {
+    "key": "windrunner_focusfire_dc",
+    "label": "集中火力",
+    "tex": "windrunner_focusfire"
+  },
+  "13353": {
+    "key": "mars_spear_dc",
+    "label": "战神迅矛",
+    "tex": "mars_spear"
+  },
+  "13354": {
+    "key": "mars_gods_rebuke_dc",
+    "label": "神之谴戒",
+    "tex": "mars_gods_rebuke"
+  },
+  "13355": {
+    "key": "mars_bulwark_dc",
+    "label": "护身甲盾",
+    "tex": "mars_bulwark"
+  },
+  "13357": {
+    "key": "mars_arena_of_blood_dc",
+    "label": "热血竞技场",
+    "tex": "mars_arena_of_blood"
+  },
+  "13495": {
+    "key": "dawnbreaker_luminosity_dc",
+    "label": "熠熠生辉",
+    "tex": "dawnbreaker_luminosity"
+  }
+}

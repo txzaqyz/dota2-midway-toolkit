@@ -1,7 +1,7 @@
 import { lazy, memo, StrictMode, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowUpRight, ListChecks, Combine, Network, Plus, Search, X } from 'lucide-react'
+import { ArrowUpRight, Bookmark, ListChecks, Combine, Network, Plus, Search, X } from 'lucide-react'
 import { equipmentSource, meta } from './equipment'
 import { catalogGroups, catalogIndex, graph, midwayHeroes } from './midway-view'
 import { CatalogEquipmentGrid } from './CatalogEquipmentGrid'
@@ -14,12 +14,16 @@ import { ItemIcon } from './ItemIcon'
 import { ImageRecognition } from './ImageRecognition'
 import { findEquipment } from './equipment-search'
 import { normalizeQuery } from './search-index'
-import { updateTabs } from './tabs'
+import { fusionId, updateTabs } from './tabs'
+import { HeroLoadouts } from './HeroLoadouts'
+import { readStorage, restoreGear, selectionGear, type Loadout } from './loadouts'
 import './styles.css'
 
 const GraphView = lazy(() => import('./GraphView'))
 const MidwayConsole = memo(lazy(() => import('./MidwayConsole')))
 const AugmentCalculator = memo(lazy(() => import('./AugmentCalculator')))
+const HeroStats = memo(lazy(() => import('./HeroStats')))
+const LoadoutDialog = lazy(() => import('./LoadoutDialog'))
 
 function EquipmentSearch({ query, matches, setQuery, select }: {
   query: string
@@ -126,7 +130,8 @@ function CatalogFilterGroup<Value extends string>({ label, options, selected, ch
   )
 }
 
-const EquipmentCatalog = memo(function EquipmentCatalog({ filters, change, select, selection, setSelection, search, batch }: {
+const EquipmentCatalog = memo(function EquipmentCatalog({ filters, change, select, selection, setSelection, search, batch, children }: {
+  children?: React.ReactNode
   selection?: Set<string>
   setSelection: (next?: Set<string>) => void
   search?: Item[]
@@ -174,6 +179,7 @@ const EquipmentCatalog = memo(function EquipmentCatalog({ filters, change, selec
           change={(stages) => change({ ...filters, stages })} />
       </div>
       <MidwayHeroFilter heroes={midwayHeroes} selected={filters.hero} change={(hero) => change({ ...filters, hero })} />
+      {children}
       {groups.map(({ label, items }) => {
         const grid = items.length
           ? <CatalogEquipmentGrid items={items} modes={filters.modes} select={select} selection={selection} />
@@ -237,7 +243,8 @@ function EquipmentTabs({ opened, active, select, close, catalog, merge, closeAll
       <button type="button" className="equipment-tab-add" onClick={catalog} aria-label="打开装备图鉴" title="打开装备图鉴">
         <Plus size={19} aria-hidden />
       </button>
-      <button className="tab-action merge-tabs" disabled={opened.filter(({ item }) => item).length < 2}
+      <button className="tab-action merge-tabs" disabled={opened.length < 2}
+        title={opened.some(tab => !tab.item) ? '按当前装备和配方更新融合图' : '融合已打开的独立装备'}
         onClick={merge}><Combine size={15} aria-hidden />融合拓扑图</button>
       <button className="tab-action" onClick={closeAll}><X size={15} aria-hidden />关闭全部</button>
     </div>
@@ -252,23 +259,34 @@ function VisitedPanel({ active, children }: { active: boolean; children: React.R
 }
 
 function App() {
-  const [page, setPage] = useState<'catalog' | 'console' | 'calculator'>('catalog')
+  const [page, setPage] = useState<'catalog' | 'console' | 'calculator' | 'stats'>('catalog')
   const inCatalog = page === 'catalog'
   const [consoleOpened, setConsoleOpened] = useState(false)
   const [query, setQuery] = useState('')
   const [tabs, dispatch] = useReducer(updateTabs, { open: [] })
+  const [showSets, setShowSets] = useState(false)
   const [filters, setFilters] = useState<CatalogFilters>({ modes: ['midway'], stages: ['final'], uses: [] })
   const [selection, setSelection] = useState<Set<string>>()
-  const serial = useRef(0)
+  const [sets, setSets] = useState(readStorage)
+  const [editing, setEditing] = useState<string>()
+  const current = selection ? sets?.find(s => s.id === editing && s.hero === filters.hero?.id) : undefined
+  function selectSet(set?: Loadout) {
+    setEditing(set?.id)
+    setSelection(set && new Set(restoreGear(graph, set.gear).targets.map(t => t.name)))
+  }
   const opened = useMemo(() => tabs.open.map((name) => {
     const item = graph.items.get(name)
-    return { name, item, label: item ? itemLabel(item) : `融合图 ${name.split('-')[1]} · ${tabs.fusions![name].length} 件` }
-  }), [tabs.open, tabs.fusions])
+    return { name, item, label: item ? itemLabel(item) : `融合图 · ${tabs.fusion!.length} 件` }
+  }), [tabs.open, tabs.fusion])
   const matches = useMemo(() => findEquipment(query), [query])
 
   const select = useCallback((item: Item) => {
     dispatch({ type: 'select', name: item.name })
   }, [])
+  const openStatsItem = useCallback((name: string) => {
+    const item = graph.items.get(name)
+    if (item) { select(item); setPage('catalog') }
+  }, [select])
 
   const multi = !!selection && !tabs.active
   const pick = useCallback((item: Item) => {
@@ -283,7 +301,7 @@ function App() {
 
   const panels = useMemo(() => opened.map(({ name, item }) => {
     const inactive = name !== tabs.active
-    const targets = tabs.fusions?.[name]
+    const targets = name === fusionId ? tabs.fusion : undefined
     return (
       <section key={name} className="equipment-panel" role="tabpanel" id={`equipment-panel-${name}`}
         aria-labelledby={`equipment-tab-${name}`} aria-hidden={inactive} inert={inactive}>
@@ -298,7 +316,11 @@ function App() {
     )
   }), [opened, tabs, filters.modes, select, inCatalog])
 
-  const batch = useCallback((names: string[]) => dispatch({ type: 'batch', names }), [])
+  const batch = useCallback((names: string[]) => {
+    if (!current) return dispatch({ type: 'batch', names })
+    const gear = selectionGear(graph, new Set(names), current, tabs.choices)
+    dispatch({ type: 'restore', targets: restoreGear(graph, gear).targets })
+  }, [current, tabs.choices])
 
   function catalog(all = false) {
     dispatch({ type: all ? 'closeAll' : 'catalog' })
@@ -316,7 +338,7 @@ function App() {
 
   const tabBar = useMemo(() => opened.length > 0 && <EquipmentTabs opened={opened} active={tabs.active} select={(name) => dispatch({ type: 'select', name })}
     close={close} catalog={() => catalog()} closeAll={() => catalog(true)}
-    merge={() => dispatch({ type: 'merge', name: `fusion-${++serial.current}` })} />, [opened, tabs.active])
+    merge={() => dispatch({ type: 'merge' })} />, [opened, tabs.active])
 
   return (
     <main className="app">
@@ -333,6 +355,8 @@ function App() {
                 onClick={() => { setConsoleOpened(true); setPage('console') }}>实用指令</button>
               <button type="button" aria-current={page === 'calculator' ? 'page' : undefined}
                 onClick={() => setPage('calculator')}>强化计算器</button>
+              <button type="button" aria-current={page === 'stats' ? 'page' : undefined}
+                onClick={() => setPage('stats')}>英雄数据排行</button>
             </nav>
           </div>
         </div>
@@ -342,19 +366,41 @@ function App() {
             setQuery('')
             dispatch({ type: 'batch', names })
           }} />
+          <button className="loadout-trigger" aria-label="我的套装" title="我的套装" aria-haspopup="dialog"
+            onClick={() => setShowSets(true)}><Bookmark size={17} /><span>我的套装</span></button>
         </div>}
         <a className="version" href={`https://www.dota2.com/patches/${meta.patch}`} target="_blank" rel="noreferrer">
           <i aria-hidden /><div><strong>{meta.patch}</strong><span>构建 {meta.build}</span></div>
           <ArrowUpRight size={15} aria-hidden />
         </a>
       </header>
+      {showSets && <Suspense fallback={null}>
+        <LoadoutDialog hero={filters.hero?.id} choices={tabs.choices} close={() => setShowSets(false)}
+          sets={sets} setSets={next => {
+            if (current && !next.includes(current)) selectSet()
+            setSets(next)
+          }}
+          names={tabs.open.filter(name => graph.items.has(name))} open={targets => {
+            dispatch({ type: 'restore', targets })
+            setShowSets(false)
+            setPage('catalog')
+          }} />
+      </Suspense>}
       <div className="equipment-workspace" hidden={!inCatalog}>
         {tabBar}
         <div className="equipment-workspace-content">
           {panels}
-          {!tabs.active && <EquipmentCatalog filters={filters} change={setFilters} select={pick}
-            selection={selection} setSelection={setSelection} search={selection && normalizeQuery(query) ? matches : undefined}
-            batch={batch} />}
+          {!tabs.active && <EquipmentCatalog filters={filters} change={next => {
+            if (next.hero !== filters.hero) setEditing(undefined)
+            setFilters(next)
+          }} select={pick} selection={selection} setSelection={next => {
+            if (!next) setEditing(undefined)
+            setSelection(next)
+          }} search={selection && normalizeQuery(query) ? matches : undefined} batch={batch}>
+            {filters.hero && <HeroLoadouts key={filters.hero.id + (current?.id ?? (selection ? 'new' : ''))}
+              hero={filters.hero.id} sets={sets} setSets={setSets} selection={selection}
+              current={current} select={selectSet} choices={tabs.choices} />}
+          </EquipmentCatalog>}
         </div>
       </div>
       {consoleOpened && <div className="console-workspace" hidden={page !== 'console'}>
@@ -369,10 +415,17 @@ function App() {
           </Suspense>
         </VisitedPanel>
       </div>
+      <div hidden={page !== 'stats'} style={{ minHeight: 0, minWidth: 0 }}>
+        <VisitedPanel active={page === 'stats'}>
+          <Suspense fallback={<p className="view-status" role="status">正在加载英雄统计…</p>}>
+            <HeroStats active={page === 'stats'} open={openStatsItem} />
+          </Suspense>
+        </VisitedPanel>
+      </div>
       <footer className="footer">
-        {page === 'calculator' ? <span>迷乱奇境 · 本地理论计算</span> : !inCatalog ? <span>迷乱奇境 · 本地单人测试</span> : tabs.active ? (
+        {page === 'stats' ? <span>迷乱奇境 · 本地统计快照</span> : page === 'calculator' ? <span>迷乱奇境 · 本地理论计算</span> : !inCatalog ? <span>迷乱奇境 · 本地单人测试</span> : tabs.active ? (
           <>
-            {tabs.fusions?.[tabs.active] ? <span>点击图例聚焦路线 · 点击节点查看详情</span> :
+            {tabs.active === fusionId ? <span>点击节点多选 · 点击空白清除 · 图例聚焦路线</span> :
               <div className="legend" aria-label="装备拓扑图例"><span className="legend-selected">目标装备</span><span className="legend-upstream">上游材料</span><span className="legend-downstream">下游装备</span></div>}
             <div className="gestures">拖动平移 <i /> 滚轮缩放</div>
           </>

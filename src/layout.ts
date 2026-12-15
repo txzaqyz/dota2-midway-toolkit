@@ -145,9 +145,9 @@ function withQuantities(nodes: EquipmentNode[], edges: EquipmentEdge[]) {
 
 // 每个目标单独遍历，保留下游自动选中的实际配方。只合并几何路径，不合计不同路线的需求。
 export async function getFusionLayout(graph: EquipmentGraph, targets: RouteTarget[]) {
-  const owners = targets.map(({ name }, i) => ({
+  const owners = targets.map(({ name, colorIndex }, i) => ({
     name, label: itemLabel(graph.items.get(name)!), number: i + 1,
-    color: `hsl(${(12 + i * 137.508) % 360} 80% 72%)`,
+    color: `hsl(${(12 + (colorIndex ?? i) * 137.508) % 360} 80% 72%)`,
   }))
   const members = new Map<string, Owner[]>()
   const uses = new Map<string, RecipeUse[]>()
@@ -202,40 +202,50 @@ export async function getFusionLayout(graph: EquipmentGraph, targets: RouteTarge
     edge.data!.uses = uses.get(edge.id)
     edge.data!.endpoints = itemLabel(graph.items.get(edge.source)!) + ' → ' + itemLabel(graph.items.get(edge.target)!)
   }
-  return { nodes: withQuantities(nodes, edges), edges, owners }
+  return { nodes: withQuantities(nodes, edges), edges, owners, targets }
 }
 
 export type FusionLayout = Awaited<ReturnType<typeof getFusionLayout>>
 
 // 每个目标只沿自己的配方继续追踪，防止在共享材料处切换路线。
-export function highlightFusionNode(layout: FusionLayout, selected: string): FusionLayout {
-  // 只看当前融合快照的依赖。存在入边时反向查材料，否则正向查升级。
-  const materials = layout.edges.some(edge => edge.target === selected)
-  const linksByNode = new Map<string, EquipmentEdge[]>()
+export function highlightFusionNodes(layout: FusionLayout, selected: ReadonlySet<string>): FusionLayout {
+  if (!selected.size) return layout
+  const incoming = new Map<string, EquipmentEdge[]>()
+  const outgoing = new Map<string, EquipmentEdge[]>()
   for (const edge of layout.edges) {
-    const from = materials ? edge.target : edge.source
-    const links = linksByNode.get(from) ?? []
-    links.push(edge)
-    linksByNode.set(from, links)
+    if (!incoming.has(edge.target)) incoming.set(edge.target, [])
+    if (!outgoing.has(edge.source)) outgoing.set(edge.source, [])
+    incoming.get(edge.target)!.push(edge)
+    outgoing.get(edge.source)!.push(edge)
   }
-  const nodes = new Set([selected])
+  const nodes = new Set(selected)
   const edges = new Set<string>()
-  for (const owner of layout.nodes.find(node => node.id === selected)!.data.owners!) {
-    const pending = new Set([selected])
-    for (const id of pending) {
-      for (const edge of linksByNode.get(id) ?? []) {
-        if (!edge.data!.uses!.some(use => use.owner === owner)) continue
-        const next = materials ? edge.source : edge.target
-        pending.add(next)
-        nodes.add(next)
-        edges.add(edge.id)
+  // 同方向、同路线共享一次遍历。每次从当前选择重算并集，取消不误删共享路径。
+  for (const links of [incoming, outgoing]) {
+    const roots = new Map<Owner, Set<string>>()
+    for (const node of layout.nodes) {
+      if (!selected.has(node.id) || incoming.has(node.id) !== (links === incoming)) continue
+      for (const owner of node.data.owners!) {
+        if (!roots.has(owner)) roots.set(owner, new Set())
+        roots.get(owner)!.add(node.id)
+      }
+    }
+    for (const [owner, pending] of roots) {
+      for (const id of pending) {
+        for (const edge of links.get(id) ?? []) {
+          if (!edge.data!.uses!.some(use => use.owner === owner)) continue
+          const next = links === incoming ? edge.source : edge.target
+          pending.add(next)
+          nodes.add(next)
+          edges.add(edge.id)
+        }
       }
     }
   }
   return {
     ...layout,
     nodes: layout.nodes.map(node => ({ ...node, data: { ...node.data,
-      inspected: node.id === selected, dim: !nodes.has(node.id) } })),
+      inspected: selected.has(node.id), dim: !nodes.has(node.id) } })),
     edges: layout.edges.map(edge => ({ ...edge, data: { ...edge.data!, dim: !edges.has(edge.id) } })),
   }
 }

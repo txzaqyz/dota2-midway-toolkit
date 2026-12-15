@@ -1,4 +1,5 @@
 import catalog from './console-items.json' with { type: 'json' }
+import { meta } from './equipment.ts'
 import type { Item } from './graph.ts'
 import { commandPreview } from './midway-console.ts'
 import { createIndexedSearch } from './search-index.ts'
@@ -7,6 +8,10 @@ import { filterCatalog } from './catalog.ts'
 import { itemLabel } from './graph.ts'
 import type { CraftStage } from './catalog.ts'
 
+if (catalog.build !== meta.build || catalog.sourceRevision !== meta.sourceRevision) {
+  throw new Error('指令物品与图鉴构建不一致，请同步指令物品快照')
+}
+export const itemBuild = catalog.build
 export const kinds = { equipment: '装备', souvenir: '纪念品', augment: '镶嵌强化' }
 export type Kind = keyof typeof kinds
 export const categories = {

@@ -6,9 +6,9 @@ import { ItemPrices } from './ItemFacts'
 import { stageOptions } from './catalog'
 import type { CraftStage } from './catalog'
 import { PreviewFacts, useItemPreview } from './CatalogEquipmentGrid'
-import { categories, equipmentGroups, groupSouvenirs, itemCommands, itemSearch, kinds } from './console-items'
+import { categories, equipmentGroups, groupSouvenirs, itemBuild, itemCommands, itemSearch, kinds } from './console-items'
 import type { Category, Kind, ConsoleItem } from './console-items'
-import { consoleBuild, sources } from './midway-console'
+import { sources } from './midway-console'
 import type { Command } from './midway-console'
 import type { ItemMode } from './item-mode'
 
@@ -158,7 +158,7 @@ export default function ItemGenerator({ command, tryCopy }: {
         </div>
       </section>
     </div>
-    <footer>来源 · 本地游戏文件 {consoleBuild}、用户实测
+    <footer>来源 · 本地游戏文件 {itemBuild}、用户实测
       {command.sources.map(key => <a key={key} href={sources[key].url} target="_blank" rel="noreferrer">{sources[key].label}</a>)}
     </footer>
   </article>

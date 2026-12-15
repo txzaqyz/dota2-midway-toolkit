@@ -22,6 +22,8 @@ const standardHeadings = {
   max_target_distance: '最大目标距离', max_throw_duration: '最长投掷时间',
   abilitycooldown: '冷却时间', abilitymanacost: '魔法消耗', abilitylevel: '技能等级',
   affix_bonus_pct: '%强化加成', duration: '持续时间',
+  bash_lifesteal_pct: '%重击吸血', headshot_damage_multiplier: '爆头伤害倍率',
+  tidebringer_charges: '潮汐使者能量点数', bonus_move_speed: '移动速度加成',
 }
 
 function pushScope(scopes, name, hero) {

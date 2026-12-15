@@ -11,7 +11,7 @@ import type { ItemMode } from './item-mode'
 import { fitFocusedGraph, maxZoom, minZoom } from './graph-viewport'
 import type { RouteTarget } from './tabs'
 import { FusionLegend, FusionRecipes, routeCounts } from './FusionDetails'
-import { focusFusion, getFusionLayout, getLayout, highlightFusionNode, nodeHeight, nodeWidth } from './layout'
+import { focusFusion, getFusionLayout, getLayout, highlightFusionNodes, nodeHeight, nodeWidth } from './layout'
 import type { EquipmentEdge, EquipmentNode, FusionLayout } from './layout'
 import '@xyflow/react/dist/style.css'
 
@@ -109,8 +109,36 @@ function SelectionDetail({ graph, item, modes, select, upstream, downstream, rec
   )
 }
 
-type Frame = Parameters<typeof fitFocusedGraph>[0]
+type Frame = Parameters<typeof fitFocusedGraph>[0] & {
+  route?: string
+  anchors?: Map<string, { x: number; y: number }>
+}
 type SavedView = { frame: Frame; width: number; height: number; viewport: ReturnType<typeof fitFocusedGraph> }
+
+function restoreView(previous: SavedView | undefined, frame: Frame, width: number, height: number) {
+  const fit = fitFocusedGraph(frame, width, height)
+  if (!previous || previous.width !== width || previous.height !== height) return fit
+  const { frame: old, viewport } = previous
+  if (old === frame) return viewport
+  if (!old.anchors || !frame.anchors || old.route !== frame.route) return fit
+  const before = fitFocusedGraph(old, width, height)
+  // 自动适配的视野继续容纳全图。手动缩放或平移后，锚定最靠近视口中心的保留节点。
+  const { x, y, zoom } = viewport
+  if (Math.abs(before.zoom - zoom) < 0.001 && Math.hypot(before.x - x, before.y - y) < 1) return fit
+  let best = Infinity
+  let view = fit
+  for (const [id, point] of old.anchors) {
+    const next = frame.anchors.get(id)
+    if (!next) continue
+    const px = x + point.x * zoom, py = y + point.y * zoom
+    const distance = Math.hypot(px - width / 2, py - height / 2)
+    if (distance < best && px >= 0 && px <= width && py >= 0 && py <= height) {
+      view = { x: px - next.x * zoom, y: py - next.y * zoom, zoom }
+      best = distance
+    }
+  }
+  return view
+}
 
 function ViewControls({ frame, saved }: { frame: Frame; saved: React.RefObject<SavedView | undefined> }) {
   const { zoomIn, zoomOut, setViewport, viewportInitialized } = useReactFlow()
@@ -120,9 +148,7 @@ function ViewControls({ frame, saved }: { frame: Frame; saved: React.RefObject<S
 
   useLayoutEffect(() => {
     if (!viewportInitialized || !width || !height) return
-    const previous = saved.current
-    const viewport = previous?.frame === frame && previous.width === width && previous.height === height
-      ? previous.viewport : fitFocusedGraph(frame, width, height)
+    const viewport = restoreView(saved.current, frame, width, height)
     saved.current = { frame, width, height, viewport }
     void setViewport(viewport)
   }, [viewportInitialized, width, height, frame, saved, setViewport])
@@ -152,18 +178,21 @@ export default function GraphView({ active, graph, item, modes, select, targets,
   select: (item: Item) => void
 }) {
   const [focus, setFocus] = useState<string>()
-  const [inspected, setInspected] = useState<string>()
+  const [inspected, setInspected] = useState<Set<string>>(() => new Set())
   const [detail, setDetail] = useState(item)
   const [result, setLayout] = useState<SingleLayout | FusionLayout>()
-  const layout = useMemo(() => result && 'owners' in result ? focusFusion(result, focus) : result, [result, focus])
+  const layout = useMemo(() => {
+    if (!result || !('owners' in result)) return result
+    return result.targets === targets ? focusFusion(result, focus) : undefined
+  }, [result, focus, targets])
   // 节点高亮只改变绘制样式，保留原视野、详情计数和布局。
-  const drawing = useMemo(() => inspected && layout && 'owners' in layout
-    ? highlightFusionNode(layout, inspected) : layout, [layout, inspected])
-  const [failedChoices, setFailedChoices] = useState<RecipeChoices>()
+  const drawing = useMemo(() => layout && 'owners' in layout
+    ? highlightFusionNodes(layout, inspected) : layout, [layout, inspected])
+  const [failedChoices, setFailedChoices] = useState<RecipeChoices | RouteTarget[]>()
   const saved = useRef<SavedView>(undefined)
   const content = useRef<HTMLDivElement>(null)
   const scroll = useRef({ detail, top: 0, left: 0 })
-  const failed = failedChoices === choices
+  const failed = failedChoices === (targets ?? choices)
   const pending = !failed && (!layout || ('choices' in layout && layout.choices !== choices))
 
   useEffect(() => {
@@ -173,15 +202,23 @@ export default function GraphView({ active, graph, item, modes, select, targets,
       if (!current) return
       return targets ? getFusionLayout(graph, targets) : getLayout(graph, item.name, choices)
     }).then((result) => {
-      if (current && result) setLayout(result)
+      if (!current || !result) return
+      if ('owners' in result) {
+        const ids = new Set(result.nodes.map(node => node.id))
+        setInspected(previous => new Set([...previous].filter(id => ids.has(id))))
+        setFocus(previous => result.owners.some(o => o.name === previous) ? previous : undefined)
+        setDetail(previous => ids.has(previous.name) ? previous : item)
+      }
+      setFailedChoices(undefined)
+      setLayout(result)
     }).catch((error: unknown) => {
       if (current) {
         console.error(error)
-        setFailedChoices(choices)
+        setFailedChoices(targets ?? choices)
       }
     })
     return () => { current = false }
-  }, [graph, item.name, choices, targets])
+  }, [graph, item, choices, targets])
 
   const frame = useMemo(() => {
     if (!layout) return undefined
@@ -197,10 +234,12 @@ export default function GraphView({ active, graph, item, modes, select, targets,
       maxY: Math.max(...points.map(({ y }) => y)),
     }
     const selected = layout.nodes.find(({ id }) => id === item.name)!.position
-    return { ...bounds, minZoom: targets ? 0.008 : minZoom, focus: targets
+    const anchors = targets ? new Map(layout.nodes.filter(node => !node.data.dim).map(({ id, position }) =>
+      [id, { x: position.x + nodeWidth / 2, y: position.y + nodeHeight / 2 }])) : undefined
+    return { ...bounds, anchors, route: focus, minZoom: targets ? 0.008 : minZoom, focus: targets
       ? { x: (bounds.minX + bounds.maxX) / 2, y: (bounds.minY + bounds.maxY) / 2 }
       : { x: selected.x + nodeWidth / 2, y: selected.y + nodeHeight / 2 } }
-  }, [layout, item.name, targets])
+  }, [layout, item.name, targets, focus])
 
   // 后台标签不保留 DOM。详情换装备时从顶部读，切回同一标签时接续原位置。
   const visible = active && !!layout
@@ -224,13 +263,17 @@ export default function GraphView({ active, graph, item, modes, select, targets,
   function inspect(node: Item) {
     if (!fusion) return select(node)
     setFocus(undefined)
-    setInspected(inspected === node.name ? undefined : node.name)
+    setInspected(current => {
+      const next = new Set(current)
+      if (!next.delete(node.name)) next.add(node.name)
+      return next
+    })
     setDetail(node)
   }
   const currentChoices = failed && single ? single.choices : choices
   const counts = single ?? routeCounts(fusion!, detail.name)
   function highlight(name?: string) {
-    setInspected(undefined)
+    setInspected(new Set())
     setFocus(name)
     if (name) setDetail(graph.items.get(name)!)
   }
@@ -241,8 +284,8 @@ export default function GraphView({ active, graph, item, modes, select, targets,
       if (target.classList.contains('selection')) scroll.current.top = target.scrollTop
       if (target.classList.contains('route-list')) scroll.current.left = target.scrollLeft
     }}>
-      <div className={focus || inspected ? 'graph-area route-focused' : 'graph-area'}>
-        {fusion && <FusionLegend graph={graph} owners={fusion.owners} focus={focus} inspecting={!!inspected} highlight={highlight} />}
+      <div className={focus || inspected.size ? 'graph-area route-focused' : 'graph-area'}>
+        {fusion && <FusionLegend graph={graph} owners={fusion.owners} focus={focus} inspecting={inspected.size > 0} highlight={highlight} />}
         <div className="canvas" aria-label="装备合成拓扑图" aria-busy={pending} onKeyDown={(event) => {
           if (event.key === 'Escape' && fusion) highlight()
           if (event.key !== 'Enter' && event.key !== ' ') return

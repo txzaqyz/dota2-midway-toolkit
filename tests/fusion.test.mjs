@@ -76,16 +76,29 @@ test('无阻挡时分层采样与完整竖切线贝塞尔的坐标和斜率一�
 
 test('叶子查成品，非叶子查材料，遍历不经共享节点串入其他配方', async () => {
   const result = await layout.getFusionLayout(graph, routes)
-  const view = layout.highlightFusionNode(result, 'ring')
+  const view = layout.highlightFusionNodes(result, new Set(['ring']))
   assert.deepEqual(view.nodes.filter(n => !n.data.dim).map(n => n.id).sort(), ['a', 'ring', 'staff'])
   assert.deepEqual(view.edges.filter(e => !e.data.dim).map(e => e.id).sort(), ['ring:staff', 'staff:a'])
-  const lit = id => layout.highlightFusionNode(result, id).edges.filter(e => !e.data.dim).map(e => e.id).sort()
+  const lit = id => layout.highlightFusionNodes(result, new Set([id])).edges.filter(e => !e.data.dim).map(e => e.id).sort()
   assert.deepEqual(lit('staff'), ['gem:staff', 'ore:staff', 'ring:staff'])
   assert.deepEqual(lit('a'), ['ore:staff', 'ring:staff', 'staff:a'])
   assert.deepEqual(lit('b'), ['gem:staff', 'ore:staff', 'staff:b'])
   assert.deepEqual(lit('alone'), [])
   assert.deepEqual(lit('ore'), ['ore:staff', 'staff:a', 'staff:b'])
   assert.ok(result.nodes.every(n => !n.data.dim))
+})
+
+test('多选按各自方向合并，取消后保留共享边，不串入互斥路线', async () => {
+  const result = await layout.getFusionLayout(graph, routes)
+  const view = (...ids) => layout.highlightFusionNodes(result, new Set(ids))
+  const lit = (...ids) => view(...ids).edges.filter(e => !e.data.dim).map(e => e.id).sort()
+  assert.deepEqual(lit('ring','b'), ['gem:staff','ore:staff','ring:staff','staff:a','staff:b'])
+  assert.deepEqual(lit('a','ring'), ['ore:staff','ring:staff','staff:a'])
+  assert.deepEqual(lit('ring'), ['ring:staff','staff:a'])
+  assert.deepEqual(lit('a','b'), ['gem:staff','ore:staff','ring:staff','staff:a','staff:b'])
+  assert.deepEqual(lit('b'), ['gem:staff','ore:staff','staff:b'])
+  assert.deepEqual(view('a','ring').nodes.filter(n => n.data.inspected).map(n => n.id).sort(), ['a','ring'])
+  assert.equal(view(), result)
 })
 
 test('从下游推导实际使用的备选配方，重复关系不累加用量', async () => {

@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import test from 'node:test'
 import data from '../src/console-items.json' with { type: 'json' }
 import catalog from '../src/midway-catalog.json' with { type: 'json' }
-import { consoleBuild } from '../src/midway-console.ts'
+import { meta } from '../src/equipment.ts'
 import { buildSearchKeys } from '../src/search.ts'
 import { categories, groupSouvenirs, itemCommands, itemSearch, items } from '../src/console-items.ts'
 
@@ -40,7 +40,7 @@ test('纪念品按真实英雄归属分组，共享主池物品归通用，专�
   const tibia = items.get('item_dark_carnival_relic_aggrons_lucky_tibia')
   assert.ok(groups('npc_dota_hero_invoker').common.includes(tibia))
   assert.ok(groups('npc_dota_hero_axe').common.includes(tibia))
-  assert.deepEqual([groups(mars).primary.length, groups(mars).common.length], [4, 31])
+  assert.deepEqual([groups(mars).primary.length, groups(mars).common.length], [4, 30])
   assert.deepEqual(groups(mars).primary.map(i=>i.label).sort(), ['大角斗场','全面谴戒','军团战旗','猎枪'].sort())
   assert.equal(groups('').common.length,59)
   for (const hero of ['', ...catalog.heroes.map(h => h.id)]) {
@@ -52,8 +52,21 @@ test('纪念品按真实英雄归属分组，共享主池物品归通用，专�
     assert.equal(primary.length + common.length, search('souvenir', hero, '').length)
   }
 })
+test('7033 移出英雄池的纪念品及其强化仍在全库，按英雄筛选时隐藏', () => {
+  const search = itemSearch({})
+  for (const [hero, key] of [[mars, 'froglings'], ['npc_dota_hero_largo', 'death_ward']]) {
+    const relic = 'item_dark_carnival_relic_' + key
+    const affixes = [...items.values()].filter(i => i.name.startsWith('item_dark_carnival_affix_relic_' + key + '_'))
+    assert.equal(affixes.length, 2)
+    for (const item of [items.get(relic), ...affixes]) {
+      assert.ok(search(item.kind, '', '').includes(item))
+      assert.ok(!search(item.kind, hero, '').includes(item))
+    }
+  }
+})
 test('快照中内部名唯一，英雄、简中提示与本地图标完整', () => {
-  assert.equal(data.build, consoleBuild)
+  assert.equal(data.build, meta.build)
+  assert.equal(data.sourceRevision, meta.sourceRevision)
   assert.deepEqual(data.missing, [])
   assert.equal(new Set(data.entries.map(i=>i.name)).size,data.entries.length)
   assert.equal(items.size, 183 + 184 + 834)

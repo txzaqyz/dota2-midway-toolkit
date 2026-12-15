@@ -36,6 +36,7 @@ test('两页按英雄及合成阶段使用同一装备池，保留所有材料�
 test('魔晶有真实图标，直接池、指定升级和其他英雄装备保持隔离', () => {
   const shard = graph.items.get('item_aghanims_shard')
   assert.equal(shard.id,609)
+  assert.equal(shard.enhancementSlotCount,0)
   assert.ok(existsSync(new URL('../public/items/'+shard.icon+'.png', import.meta.url)))
   assert.ok(shop.pools.npc_dota_hero_bex.direct.includes('item_dc_vermillion_robe'))
   assert.ok(!shop.pools.npc_dota_hero_bex.direct.includes('item_radiance'))

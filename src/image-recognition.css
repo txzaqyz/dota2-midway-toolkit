@@ -1,7 +1,7 @@
 .search-tools { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .search-tools .search { flex: 1; }
 
-.image-search-button, .recognition-toolbar button, .recognition-footer button {
+.search-tools > button, .recognition-toolbar button, .recognition-footer button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -13,8 +13,8 @@
   font-size: 12px;
   white-space: nowrap;
 }
-.image-search-button { height: 46px; padding: 0 10px; }
-.image-search-button:hover, .recognition-toolbar button:hover, .recognition-footer button:hover { border-color: #be756f; background: #503240; }
+.search-tools > button { height: 46px; padding: 0 10px; }
+.search-tools > button:hover, .recognition-toolbar button:hover, .recognition-footer button:hover { border-color: #be756f; background: #503240; }
 
 .recognition-dialog {
   width: min(610px, calc(100vw - 28px));
@@ -97,9 +97,9 @@
 .recognition-footer span { color: #cfbbc8; font-size: 12px; }
 .recognition-footer button { background: #573343; border-color: #9f585f; font-weight: 600; }
 
-@media (max-width: 780px) {
+@media (max-width: 920px) {
   .search-tools { grid-row: 2; grid-column: 1 / -1; }
-  .image-search-button { height: 42px; }
+  .search-tools > button { height: 42px; }
 }
 
 @media (max-width: 370px) {

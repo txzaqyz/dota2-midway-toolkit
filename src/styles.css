@@ -59,6 +59,12 @@ h1 { margin: 4px 0 0; font-size: 25px; line-height: 1.16; font-weight: 700; lett
 .app-navigation button:hover, .app-navigation button[aria-current="page"] { color: #f5d9d4; }
 .app-navigation button[aria-current="page"] { border-bottom-color: var(--selected); }
 .topbar > .version { grid-column: -2; grid-row: 1; }
+@media (min-width: 921px) and (max-width: 1140px), (max-width: 440px) {
+  .search-tools .loadout-trigger span { display: none; }
+}
+@media (min-width: 921px) and (max-width: 1050px) {
+  .search-tools .image-search-button span, .search kbd { display: none; }
+}
 .equipment-workspace[hidden] { display: none; }
 
 .search {
@@ -698,7 +704,7 @@ h1 { margin: 4px 0 0; font-size: 25px; line-height: 1.16; font-weight: 700; lett
 .source:hover { color: #f0bdaf; }
 .gestures { white-space: nowrap; }
 
-@media (max-width: 780px) {
+@media (max-width: 920px) {
   .equipment-tab-bar { gap: 4px; }
   .tab-action { padding: 5px 6px; font-size: 11px; }
   .tab-action svg { display: none; }
@@ -735,6 +741,8 @@ h1 { margin: 4px 0 0; font-size: 25px; line-height: 1.16; font-weight: 700; lett
 }
 
 @media (max-width: 560px) {
+  .topbar .version { display: none; }
+  .app-navigation { flex-wrap: wrap; }
   .app-navigation { gap: 2px; }
   .app-navigation button { padding-inline: 3px; }
   .brand { gap: 6px; }

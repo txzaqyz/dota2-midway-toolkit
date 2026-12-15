@@ -15,6 +15,7 @@
     "data:midway": "node --experimental-strip-types scripts/update-midway.mjs",
     "data:midway-catalog": "node scripts/update-midway-catalog.mjs",
     "data:console-items": "node scripts/update-console-items.mjs",
+    "data:stats": "node --experimental-strip-types scripts/update-stats.mjs",
     "data:midway-view": "node --experimental-strip-types scripts/update-midway-view.mjs"
   },
   "dependencies": {

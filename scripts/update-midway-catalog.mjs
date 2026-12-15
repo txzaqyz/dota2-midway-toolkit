@@ -52,7 +52,7 @@ const { heroes, enhancementSlotCount, details } = extractMidwayCatalog({
 })
 // These Windows server revisions initialize purchase_extra_data.socket_count
 // with the verified recursive material counter.
-const verifiedSocketRevisions = { '7023': '11328685', '7026': '11333096' }
+const verifiedSocketRevisions = { '7023': '11328685', '7026': '11333096', '7033': '11340912' }
 if (!['7014', '7016'].includes(build) && verifiedSocketRevisions[build] !== sourceRevision) {
   for (const name of Object.keys(enhancementSlotCount)) enhancementSlotCount[name] = null
   console.log(`Equipment socket capacity is unverified for client build ${build}.`)
