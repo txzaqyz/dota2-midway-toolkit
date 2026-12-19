@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync,
 import assert from 'node:assert/strict'
 import { setTimeout as pause } from 'node:timers/promises'
 import { graph, midwayHeroes } from '../src/midway-view.ts'
-import { items } from '../src/console-items.ts'
+import { statsItems as items } from '../src/hero-stats.ts'
 import rules from '../src/midway-view.json' with { type: 'json' }
 import abilities from './stats-abilities.json' with { type: 'json' }
 
@@ -19,7 +19,7 @@ function read(key, path, version) {
     if (version ? cached.updated === version : Date.now() - statSync(file).mtimeMs < 3 * 3600000) return cached
   }
   requests++
-  const raw = execFileSync('curl', ['-fsS', '--retry', '2', '--max-time', '40',
+  const raw = execFileSync('curl', ['-fsS', '--retry', '2', '--retry-all-errors', '--max-time', '40',
     'https://midwaystats.com/data/' + path + '.json'], { encoding: 'utf8', maxBuffer: 8 << 20 })
   const data = JSON.parse(raw)
   assert(data.updated && (!version || data.updated === version), '来源正在切换统计周期，稍后用 --force 重试 ' + key)

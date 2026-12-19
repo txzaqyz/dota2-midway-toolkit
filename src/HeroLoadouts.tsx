@@ -65,7 +65,6 @@ export function HeroLoadouts({ hero, sets, setSets, selection, current, select, 
     setSets(next)
     if (operation !== 'rename') select(saved)
     start()
-    setMessage(operation === 'delete' ? '套装已删除' : '已保存')
   }
 
   return <section className="hero-sets" aria-label="已保存套装">
@@ -80,7 +79,7 @@ export function HeroLoadouts({ hero, sets, setSets, selection, current, select, 
         <button onClick={() => start('rename')}>重命名</button>
         <button className="danger-action" onClick={() => start('delete')}>删除</button>
       </>}
-      {message && !(dirty && message === '已保存') && <small role="status">{message}</small>}
+      {message && <small role="alert">{message}</small>}
     </div>
     {action && <form onSubmit={e => { e.preventDefault(); commit(action) }}>
       {action === 'delete' ? <span>确定删除「{current?.title}」？</span> :

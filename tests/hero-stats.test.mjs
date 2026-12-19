@@ -1,9 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { rankings, teammates } from '../src/hero-stats.ts'
+import { rankings, teammates, statsItems } from '../src/hero-stats.ts'
 import { midwayHeroes, graph } from '../src/midway-view.ts'
 import { items } from '../src/console-items.ts'
+
+test('跨版本统计可读取历史强化且不会扩充当前指令白名单', () => {
+  const name = 'item_dark_carnival_affix_ursa_fury_swipes_dc_bonus_reset_time'
+  assert.equal(statsItems.get(name)?.kind, 'augment')
+  assert.notEqual(statsItems, items)
+  for (const [key, item] of items) assert.equal(statsItems.get(key), item)
+})
 
 const read = key => JSON.parse(readFileSync('src/stats-data/' + key + '.json', 'utf8'))
 const index = read('index')
@@ -34,7 +41,7 @@ function checkTable(t, kind) {
       assert.ok(existsSync('public/stats/unwavering_condition.png'))
       continue
     }
-    const item = items.get(r.name)
+    const item = statsItems.get(r.name)
     assert.equal(item?.kind, kind, r.name)
     assert.ok(existsSync('public/' + item.image), item.image)
     if (kind === 'equipment') {

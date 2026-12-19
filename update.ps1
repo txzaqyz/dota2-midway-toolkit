@@ -1,13 +1,14 @@
 ﻿[CmdletBinding()]
 param(
     [string]$Game = "${env:ProgramFiles(x86)}\Steam\steamapps\common\dota 2 beta\game",
-    [string]$Cli = "$PSScriptRoot\.dota-source\source2viewer-21.2\Source2Viewer-CLI.exe",
+    [string]$Cli,
     [ValidatePattern('^\d+\.\d+[a-z]?$')][string]$Patch,
     [switch]$SkipStats,
     [switch]$NoDev
 )
 
 $ErrorActionPreference = 'Stop'
+if (!$Cli) { $Cli = Join-Path $PSScriptRoot '.dota-source\source2viewer-21.2\Source2Viewer-CLI.exe' }
 
 function Invoke-ToolkitStep([string]$Title, [string[]]$Arguments) {
     Write-Host ">>> $Title" -ForegroundColor Cyan

@@ -1,12 +1,12 @@
 {
   "meta": {
     "patch": "7.42a",
-    "build": "7033",
-    "sourceRevision": "11340912",
+    "build": "7044",
+    "sourceRevision": "11357690",
     "sourceHashes": {
       "itemSource": "0096b9d08b",
       "shopSource": "00fa400562",
-      "languageSource": "0022742816",
+      "languageSource": "0008deea7f",
       "itemIdSource": "00effb9cca"
     },
     "source": "client-vpk"

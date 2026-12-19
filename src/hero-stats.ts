@@ -1,3 +1,17 @@
+import { items, type ConsoleItem } from './console-items.ts'
+
+// 统计窗口跨版本时保留 7035 的历史词条，不能写回当前指令白名单。
+const resetTime: ConsoleItem = {
+  name: 'item_dark_carnival_affix_ursa_fury_swipes_dc_bonus_reset_time',
+  label: '怒意狂击 · 重置时间、重置时间（首领）', kind: 'augment',
+  image: 'console/ursa_fury_swipes_png-bd889cc9.png', heroes: ['npc_dota_hero_ursa'],
+  details: {
+    stats: ['重置时间', '重置时间（首领）'].map(label => ({ label, value: '1 / 1.5 / 2 / 2.5' })),
+    notes: ['构建 7035 的历史强化，7041 已移除。'],
+  },
+}
+export const statsItems = new Map([[resetTime.name, resetTime] as const, ...items])
+
 export type Metrics = { runs: number; pick: number; win: number }
 export type Entry = Metrics & { id: string | number; name: string; cost?: number; level?: number }
 export type Sample = { runs: number; base: number; laterRuns?: number; rows: Entry[] }

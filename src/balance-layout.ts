@@ -6,6 +6,53 @@ type RankedNode = XYPosition & { id: string }
 type RoutedEdge = Relation & { points: XYPosition[] }
 export const parentStripHeight = 30
 
+// 完整图的层、锚点和通道不变。仅当邻位腾空时，允许基础材料向仍需它的成品靠拢。
+export function compactLeaves(
+  nodes: { id: string; position: XYPosition; height?: number; data: { stage: string; target?: unknown } }[],
+  original: { source: string; target: string }[],
+  edges: { source: string; target: string; data?: { points: XYPosition[] } }[],
+  visible: Set<string>, width: number, height: number,
+) {
+  const positions = new Map(nodes.map(n => [n.id, n.position]))
+  const affected = new Set(original.filter(e => !visible.has(e.source)).map(e => e.target))
+  const rows = new Map<number, typeof nodes>()
+  for (const node of nodes) {
+    const y = node.position.y
+    if (!rows.has(y)) rows.set(y, [])
+    rows.get(y)!.push(node)
+  }
+  const shifts = new Map<string, number>()
+  for (const [y, row] of rows) {
+    if (row.every(n => visible.has(n.id))) continue
+    row.sort((a,b) => a.position.x - b.position.x)
+    for (const [i, node] of row.entries()) {
+      if (!visible.has(node.id) || node.data.target || node.data.stage !== 'base') continue
+      const links = edges.filter(e => e.source === node.id)
+      if (!links.some(e => affected.has(e.target))) continue
+      const parents = links.map(e => positions.get(e.target)!.x)
+      const x = node.position.x
+      const offset = (Math.min(...parents) + Math.max(...parents)) / 2 - x
+      const neighbor = row[i + Math.sign(offset)]
+      if (!neighbor || visible.has(neighbor.id)) continue
+      // 最多移动不到半个卡宽，即使空位两边同时收拢也不会交换次序。
+      const dx = Math.sign(offset) * Math.min(Math.abs(offset), width * .35)
+      const left = x + Math.min(dx, 0) - 10, right = x + width + Math.max(dx, 0) + 10
+      const bottom = y + (node.height ?? height)
+      const obstructed = edges.some(edge => {
+        const points = edge.data!.points
+        for (let j = 0; j < points.length - 1; j += 3) {
+          if (points[j].y <= y || points[j+3].y >= bottom) continue
+          const segment = points.slice(j, j+4)
+          if (segment.some(p => p.x >= left) && segment.some(p => p.x <= right)) return true
+        }
+        return false
+      })
+      if (!obstructed) shifts.set(node.id, dx)
+    }
+  }
+  return shifts
+}
+
 function addEdge(groups: Map<string, RoutedEdge[]>, name: string, edge: RoutedEdge) {
   const group = groups.get(name)
   if (group) group.push(edge)

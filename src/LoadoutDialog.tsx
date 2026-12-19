@@ -17,7 +17,7 @@ export default function LoadoutDialog({ hero, names, choices, open, close, sets,
   hero?: string
   names: string[]
   choices?: Record<string, RecipeChoices>
-  open: (targets: RouteTarget[]) => void
+  open: (targets: RouteTarget[], set: Loadout) => void
   close: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -57,10 +57,20 @@ export default function LoadoutDialog({ hero, names, choices, open, close, sets,
     !draft.gear.some(g => g.name === item.name)) : []
   const changeGear = (gear: Loadout['gear']) => { if (draft) edit({ ...draft, gear }) }
 
-  return <dialog ref={dialog} className="loadouts" aria-labelledby="loadout-title" onCancel={close}>
+  function dismiss() {
+    const modal = dialog.current
+    if (!modal?.open) return
+    // 立即恢复背景交互，仅保留淡出所需的 DOM。新打开的弹窗使用独立实例。
+    modal.close()
+    const exits = modal.getAnimations()
+    if (exits.length) void Promise.allSettled(exits.map(effect => effect.finished)).then(close)
+    else close()
+  }
+
+  return <dialog ref={dialog} className="loadouts" aria-labelledby="loadout-title" onCancel={event => { event.preventDefault(); dismiss() }}>
     <header>
       <h2 id="loadout-title">{draft ? draft.id ? '编辑套装' : names.length ? '保存套装' : '新建套装' : '我的套装'}</h2>
-      <button aria-label="关闭我的套装" onClick={close}><X size={18} /></button>
+      <button aria-label="关闭我的套装" onClick={dismiss}><X size={18} /></button>
     </header>
     {error && <p role="alert">{error}</p>}
     {notice && <p role="status">{notice}</p>}
@@ -113,7 +123,7 @@ export default function LoadoutDialog({ hero, names, choices, open, close, sets,
         </div>}
         <footer>
           <small>{!selected ? '请选择英雄' : !draft.title.trim() ? '请输入套装名称' : !draft.gear.length ? '请添加装备' : ''}</small>
-          <button onClick={() => { if (saveTabs) close(); else edit(undefined); setError('') }}>取消</button>
+          <button onClick={() => { if (saveTabs) dismiss(); else edit(undefined); setError('') }}>取消</button>
           <button className="loadout-primary" disabled={!selected || !draft.title.trim() || !draft.gear.length}
             onClick={() => persist(saveDraft(sets, draft, target?.id))}>{target ? '确认覆盖' : '保存套装'}</button>
         </footer>
@@ -130,7 +140,7 @@ export default function LoadoutDialog({ hero, names, choices, open, close, sets,
           return <article key={set.id}>
             <div className="loadout-row">
               <button className="loadout-open" disabled={!targets.length} aria-label={'打开套装 ' + set.title}
-                onClick={() => open(targets)}>
+                onClick={() => open(targets, set)}>
                 <span className="loadout-owner">
                   {owner && <img src={import.meta.env.BASE_URL + 'heroes/' + owner.id + '.png'} alt="" />}
                   {owner?.label ?? '英雄已移除'}

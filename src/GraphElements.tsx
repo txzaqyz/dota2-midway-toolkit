@@ -1,10 +1,12 @@
 import { BaseEdge, getBezierPath, Handle, Position } from '@xyflow/react'
 import type { EdgeProps, NodeProps } from '@xyflow/react'
 import { memo } from 'react'
+import { Coins } from 'lucide-react'
 import { itemLabel } from './graph'
 import type { EquipmentEdge, EquipmentNode } from './layout'
 import { ItemIcon } from './ItemIcon'
 import { toBezierPath } from './edge-path'
+import { PurchaseButtons } from './PurchaseBar'
 
 export const EquipmentCard = memo(function EquipmentCard({ data }: NodeProps<EquipmentNode>) {
   const { item, focus, quantities, quantityLabel, owners, target, variants, dim } = data
@@ -16,9 +18,10 @@ export const EquipmentCard = memo(function EquipmentCard({ data }: NodeProps<Equ
   const color = target?.color ?? owners?.[0].color
   return (
     <div className={`equipment-card ${owners ? 'fusion-card' : focus}${dim ? ' is-dim' : ''}${target ? ' is-target' : ''}`}
-      data-inspected={data.inspected || undefined} style={color ? { borderColor: color } : undefined} title={title}>
+      data-stage={data.stage} data-inspected={data.inspected || undefined} style={color ? { borderColor: color } : undefined} title={title}>
       <Handle type="target" position={Position.Bottom} isConnectable={false} />
       {owners && <>
+        <PurchaseButtons name={item.name} label={itemLabel(item)} />
         <i className="route-stripe">{owners.map((owner) =>
           <i key={owner.name} style={{ background: owner.color }} />)}</i>
         <b className="route-badge" style={{ color }}>
@@ -28,9 +31,12 @@ export const EquipmentCard = memo(function EquipmentCard({ data }: NodeProps<Equ
         </b>
       </>}
       <ItemIcon item={item} />
-      <span>
+      <span className="node-caption">
         {itemLabel(item)}
-        {quantities?.map((count) => <strong key={count} className="node-quantity">×{count}</strong>)}
+        <small className="node-value">
+          {item.details?.cost != null && <><Coins size={11} aria-hidden />{item.details.cost.toLocaleString('zh-CN')}</>}
+          {quantities?.map((count) => <strong key={count} className="node-quantity">×{count}</strong>)}
+        </small>
       </span>
       {parents && <div className="direct-parents" title={`直接合成：${parentNames}`}>
         <b>用于</b>

@@ -2,8 +2,10 @@ import type { Edge, Node, XYPosition } from '@xyflow/react'
 import type { ElkNode } from 'elkjs'
 import { itemLabel, traceItem } from './graph.ts'
 import type { RouteTarget } from './tabs.ts'
+import type { Visibility } from './purchase.ts'
 import type { EquipmentGraph, Item, RecipeChoices, Recipes, Relation } from './graph.ts'
-import { balanceLayout } from './balance-layout.ts'
+import { balanceLayout, compactLeaves, parentStripHeight } from './balance-layout.ts'
+import { craftStage, type CraftStage } from './catalog.ts'
 import { recipeLayers } from './recipe-layers.ts'
 
 export type Focus = 'selected' | 'upstream' | 'downstream'
@@ -11,7 +13,7 @@ export type Owner = { name: string; label: string; color: string; number: number
 export type RecipeUse = { owner: Owner; variant: number; count: number }
 type Ownership = { owners?: Owner[]; dim?: boolean }
 export type EquipmentNode = Node<Ownership & {
-  item: Item; focus: Focus; quantities?: number[]; quantityLabel?: string
+  item: Item; stage: CraftStage; focus: Focus; quantities?: number[]; quantityLabel?: string
   target?: Owner; variants?: Map<number, Owner[]>
   parents?: Item[]
   inspected?: boolean
@@ -96,6 +98,7 @@ async function draw(graph: EquipmentGraph, names: string[], relations: Relation[
       zIndex: id === selected ? 3 : 2,
       data: {
         item,
+        stage: craftStage(graph, id, 'midway'),
         focus: id === selected ? 'selected' : upstream.has(id) ? 'upstream' : 'downstream',
       },
     }
@@ -144,20 +147,48 @@ function withQuantities(nodes: EquipmentNode[], edges: EquipmentEdge[]) {
 }
 
 // 每个目标单独遍历，保留下游自动选中的实际配方。只合并几何路径，不合计不同路线的需求。
-export async function getFusionLayout(graph: EquipmentGraph, targets: RouteTarget[]) {
+export type FusionLayout = { nodes: EquipmentNode[]; edges: EquipmentEdge[]; owners: Owner[]; targets: RouteTarget[] }
+
+export async function getFusionLayout(graph: EquipmentGraph, targets: RouteTarget[], visibility?: Visibility,
+  full?: FusionLayout): Promise<FusionLayout> {
+  if (visibility) {
+    if (full?.targets !== targets) full = await getFusionLayout(graph, targets)
+    if (!visibility.hidden.length && !visibility.blocked.some(row => row.length)) return full
+  }
+  const hidden = new Set(visibility?.hidden)
   const owners = targets.map(({ name, colorIndex }, i) => ({
     name, label: itemLabel(graph.items.get(name)!), number: i + 1,
-    color: `hsl(${(12 + (colorIndex ?? i) * 137.508) % 360} 80% 72%)`,
+    color: `hsl(${(12 + (colorIndex ?? i) * 137.508) % 360} 80% var(--route-lightness, 72%))`,
   }))
   const members = new Map<string, Owner[]>()
   const uses = new Map<string, RecipeUse[]>()
   const variants = new Map<string, Map<number, Owner[]>>()
   const recipes: Recipes = {}
   const byName = new Map(owners.map((owner) => [owner.name, owner]))
-  const names = new Set(byName.keys())
+  const names = new Set(targets.filter(t => !hidden.has(t.name)).map(t => t.name))
   targets.forEach(({ name, choices }, i) => {
+    if (hidden.has(name)) return
     const owner = owners[i]
     const trace = traceItem(graph, name, choices ?? new Map())
+    if (hidden.size || visibility?.blocked[i]?.length) {
+      const blocked = new Set(visibility?.blocked[i])
+      const paths = new Set<string>()
+      for (const up of [true, false]) {
+        const seen = up ? trace.upstream : trace.downstream
+        seen.clear()
+        const queue = new Set([name])
+        for (const key of queue) {
+          for (const edge of (up ? graph.incoming : graph.outgoing).get(key)!) {
+            const next = up ? edge.source : edge.target
+            if (!trace.edges.has(edge.id) || blocked.has(edge.id) || hidden.has(next)) continue
+            paths.add(edge.id)
+            seen.add(next)
+            queue.add(next)
+          }
+        }
+      }
+      trace.edges = paths
+    }
     for (const id of [name, ...trace.upstream, ...trace.downstream]) {
       names.add(id)
       const group = members.get(id) ?? []
@@ -165,6 +196,7 @@ export async function getFusionLayout(graph: EquipmentGraph, targets: RouteTarge
       members.set(id, group)
     }
     for (const [target, [recipe]] of Object.entries(trace.activeRecipes)) {
+      if (target !== name && !trace.upstream.has(target) && !trace.downstream.has(target)) continue
       const variant = graph.recipes[target].indexOf(recipe)
       const groups = variants.get(target) ?? new Map<number, Owner[]>()
       if (!groups.has(variant)) {
@@ -186,15 +218,22 @@ export async function getFusionLayout(graph: EquipmentGraph, targets: RouteTarge
   const relations = graph.edges.filter(({ id }) => uses.has(id)).map((edge) => ({
     ...edge, counts: [...new Set(uses.get(edge.id)!.map(({ count }) => count))],
   }))
-  const { nodes, edges } = await draw(graph, [...names], relations, recipes, new Set())
+  const visibleOwners = owners.filter(o => !hidden.has(o.name))
+  if (!names.size) return { nodes: [] as EquipmentNode[], edges: [] as EquipmentEdge[], owners: visibleOwners, targets }
+  const { nodes, edges } = full
+    ? projectFusion(full, names, uses)
+    : await draw(graph, [...names], relations, recipes, new Set())
   // 只统计融合图内的直接出边，按成品在画布上的左右位置排列。共享路线不重复计数。
   const positions = new Map(nodes.map(({ id, position }) => [id, position.x]))
   for (const node of nodes) {
     const target = byName.get(node.id)
     const direct = graph.outgoing.get(node.id)!.filter(({ id }) => uses.has(id))
-    const parents = direct.length > 1 && !graph.incoming.get(node.id)!.some(({ id }) => uses.has(id))
+    const parents = direct.length > 1 && (full ? node.data.parents : !graph.incoming.get(node.id)!.some(({ id }) => uses.has(id)))
       ? direct.map(({ target }) => graph.items.get(target)!).sort((a, b) => positions.get(a.name)! - positions.get(b.name)!)
       : undefined
+    node.height = nodeHeight + (parents ? parentStripHeight : 0)
+    // 固定尺寸来自布局。保留 React Flow 已测的连接点，避免更新数据时卸载再创建 SVG 路径。
+    node.measured = { width: nodeWidth, height: node.height }
     node.data = { ...node.data, parents, target, owners: members.get(node.id), variants: variants.get(node.id) }
     if (target) node.zIndex = 3
   }
@@ -202,10 +241,26 @@ export async function getFusionLayout(graph: EquipmentGraph, targets: RouteTarge
     edge.data!.uses = uses.get(edge.id)
     edge.data!.endpoints = itemLabel(graph.items.get(edge.source)!) + ' → ' + itemLabel(graph.items.get(edge.target)!)
   }
-  return { nodes: withQuantities(nodes, edges), edges, owners, targets }
+  return { nodes: withQuantities(nodes, edges), edges, owners: visibleOwners, targets }
 }
 
-export type FusionLayout = Awaited<ReturnType<typeof getFusionLayout>>
+// 每次都从未裁剪的几何快照投影，不把上一次的收缩量累加到下一次。
+function projectFusion(full: FusionLayout, names: Set<string>, uses: Map<string, RecipeUse[]>) {
+  const retained = full.edges.filter(edge => uses.has(edge.id))
+  const shifts = compactLeaves(full.nodes, full.edges, retained, names, nodeWidth, nodeHeight)
+  const nodes = full.nodes.filter(node => names.has(node.id)).map(node => ({
+    ...node, position: { ...node.position, x: node.position.x + (shifts.get(node.id) ?? 0) },
+  }))
+  const edges = retained.map(edge => {
+    const dx = shifts.get(edge.source)
+    const data = edge.data!
+    // 移动材料端点及其第一控制点，保留跨层曲线的避障通道和接缝切线。
+    const points = dx ? data.points.map((p, i) => i < 2 ? { x: p.x + dx, y: p.y } : p) : data.points
+    const counts = [...new Set(uses.get(edge.id)!.map(use => use.count))]
+    return { ...edge, data: { ...data, points, relation: { ...data.relation, counts } } }
+  })
+  return { nodes, edges }
+}
 
 // 每个目标只沿自己的配方继续追踪，防止在共享材料处切换路线。
 export function highlightFusionNodes(layout: FusionLayout, selected: ReadonlySet<string>): FusionLayout {

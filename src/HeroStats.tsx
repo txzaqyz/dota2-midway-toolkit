@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ChartNoAxesCombined, ChevronDown, ChevronUp } from 'lucide-react'
 import { EquipmentPreviewContent, PreviewFacts, useItemPreview } from './CatalogEquipmentGrid'
-import { items, kinds, type ConsoleItem } from './console-items'
+import { kinds, type ConsoleItem } from './console-items'
 import { graph, midwayHeroes } from './midway-view'
-import { rankings, teammates, type Metrics, type Sample, type Team } from './hero-stats'
+import { statsItems as items, rankings, teammates, type Metrics, type Sample, type Team } from './hero-stats'
 import index from './stats-data/index.json'
 import './hero-stats.css'
 

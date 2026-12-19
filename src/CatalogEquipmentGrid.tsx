@@ -149,6 +149,7 @@ export function useItemPreview<T>(items: T[], modes: ItemMode[], render: (item: 
 
   const closeSoon = useCallback(() => {
     if (timers.current.close !== undefined) return
+    card.current?.setAttribute('data-leaving', '')
     timers.current.close = window.setTimeout(() => {
       delete timers.current.close
       setPreview(undefined)
@@ -158,6 +159,7 @@ export function useItemPreview<T>(items: T[], modes: ItemMode[], render: (item: 
   const openSoon = useCallback((item: T, anchor: HTMLButtonElement, previewed: boolean) => {
     cancelTimer(timers.current, 'open')
     if (previewed) {
+      card.current?.removeAttribute('data-leaving')
       cancelTimer(timers.current, 'close')
       return
     }
@@ -165,6 +167,7 @@ export function useItemPreview<T>(items: T[], modes: ItemMode[], render: (item: 
       delete timers.current.open
       if (!anchor.isConnected) return
       cancelTimer(timers.current, 'close')
+      card.current?.removeAttribute('data-leaving')
       setPreview({ item, anchor })
     }, openDelay)
   }, [])
@@ -207,7 +210,10 @@ export function useItemPreview<T>(items: T[], modes: ItemMode[], render: (item: 
       const { clientX, clientY } = event
       const overPreview = containsPoint(card.current, clientX, clientY, previewGap)
       if (overPreview) cancelTimer(timers.current, 'open')
-      if (overPreview || containsPoint(anchor, clientX, clientY)) cancelTimer(timers.current, 'close')
+      if (overPreview || containsPoint(anchor, clientX, clientY)) {
+        if (timers.current.close !== undefined) card.current?.removeAttribute('data-leaving')
+        cancelTimer(timers.current, 'close')
+      }
       else closeSoon()
     }
     function wheel(event: WheelEvent) {

@@ -3,6 +3,7 @@ import { Background, ReactFlow, ReactFlowProvider, useReactFlow, useViewportStor
 import { ArrowUp, Maximize, Minus, Plus, PanelRightClose, PanelRightOpen } from 'lucide-react'
 import { EquipmentCard, RecipeLine } from './GraphElements'
 import { itemLabel } from './graph'
+import { stageOptions } from './catalog'
 import type { EquipmentGraph, Item, RecipeChoices } from './graph'
 import { ItemIcon } from './ItemIcon'
 import { EffectText, EnhancementSlots, ItemAttributes, ItemPrices } from './ItemFacts'
@@ -11,6 +12,10 @@ import type { ItemMode } from './item-mode'
 import { fitFocusedGraph, maxZoom, minZoom } from './graph-viewport'
 import type { RouteTarget } from './tabs'
 import { FusionLegend, FusionRecipes, routeCounts } from './FusionDetails'
+import { purchases, emptyProgress } from './purchase'
+import { PurchaseBar, PurchaseButtons, PurchaseContext } from './PurchaseBar'
+import { readMatch, saveMatch, type SetContext } from './purchase-session'
+import { scrollFee } from './equipment'
 import { focusFusion, getFusionLayout, getLayout, highlightFusionNodes, nodeHeight, nodeWidth } from './layout'
 import type { EquipmentEdge, EquipmentNode, FusionLayout } from './layout'
 import '@xyflow/react/dist/style.css'
@@ -113,11 +118,17 @@ function SelectionDetail({ graph, item, modes, select, upstream, downstream, rec
 
 type Frame = Parameters<typeof fitFocusedGraph>[0] & {
   route?: string
+  targets?: RouteTarget[]
   anchors?: Map<string, { x: number; y: number }>
 }
 type SavedView = { frame: Frame; width: number; height: number; viewport: ReturnType<typeof fitFocusedGraph> }
 
 function restoreView(previous: SavedView | undefined, frame: Frame, width: number, height: number) {
+  // 同一次融合内的购买操作不改变分支锚点。待购栏行高微调也不应触发重新适配。
+  if (previous && frame.targets && previous.frame.targets === frame.targets &&
+      previous.frame.route === frame.route && previous.width === width && Math.abs(previous.height - height) < 60) {
+    return previous.viewport
+  }
   const fit = fitFocusedGraph(frame, width, height)
   if (!previous || previous.width !== width || previous.height !== height) return fit
   const { frame: old, viewport } = previous
@@ -142,19 +153,33 @@ function restoreView(previous: SavedView | undefined, frame: Frame, width: numbe
   return view
 }
 
-function ViewControls({ frame, saved }: { frame: Frame; saved: React.RefObject<SavedView | undefined> }) {
-  const motion = (duration: number) => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : duration
-  const { zoomIn, zoomOut, setViewport, viewportInitialized } = useReactFlow()
+function ViewControls({ frame, saved, locate }: { frame: Frame; saved: React.RefObject<SavedView | undefined>; locate?: { name: string } }) {
+  const motion = (duration: number) => document.documentElement.dataset.motion === 'full'
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? duration : 0
+  const { zoomIn, zoomOut, setViewport, viewportInitialized, setCenter, getNode, getZoom } = useReactFlow()
   const zoom = useViewportStore((state) => Math.round(state.transform[2] * 100))
   const width = useViewportStore((state) => state.width)
   const height = useViewportStore((state) => state.height)
+  const applied = useRef(false)
 
   useLayoutEffect(() => {
     if (!viewportInitialized || !width || !height) return
     const viewport = restoreView(saved.current, frame, width, height)
+    const unchanged = applied.current && saved.current?.viewport === viewport
     saved.current = { frame, width, height, viewport }
-    void setViewport(viewport)
+    applied.current = true
+    if (!unchanged) void setViewport(viewport)
   }, [viewportInitialized, width, height, frame, saved, setViewport])
+
+  const last = useRef(locate)
+  useEffect(() => {
+    if (!locate || last.current === locate || !viewportInitialized) return
+    const node = getNode(locate.name)
+    if (!node) return
+    last.current = locate
+    void setCenter(node.position.x + nodeWidth / 2, node.position.y + nodeHeight / 2,
+      { zoom: Math.max(getZoom(), 1), duration: motion(230) })
+  }, [locate, viewportInitialized, getNode, getZoom, setCenter])
 
   return (
     <div className="view-controls" aria-label="画布控制">
@@ -170,7 +195,8 @@ function ViewControls({ frame, saved }: { frame: Frame; saved: React.RefObject<S
 const defaultChoices: RecipeChoices = new Map()
 type SingleLayout = Awaited<ReturnType<typeof getLayout>>
 
-export default function GraphView({ active, graph, item, modes, select, targets, choices = defaultChoices, setChoices }: {
+export default function GraphView({ active, graph, item, modes, select, targets, context, choices = defaultChoices, setChoices }: {
+  context?: SetContext
   active: boolean
   targets?: RouteTarget[]
   choices?: RecipeChoices
@@ -184,10 +210,24 @@ export default function GraphView({ active, graph, item, modes, select, targets,
   const [inspected, setInspected] = useState<Set<string>>(() => new Set())
   const [detail, setDetail] = useState(item)
   const [collapsed, collapse] = useState(false)
+  const [locate, setLocate] = useState<{ name: string }>()
+  const [progress, update] = useState(() => (targets && readMatch(graph)?.progress) || emptyProgress())
+  const [storageError, setStorageError] = useState(false)
+  const plan = useMemo(() => targets && purchases(graph, targets, progress, scrollFee), [graph, targets, progress])
+  const visibility = plan?.visibility
+  useEffect(() => {
+    if (!targets || !plan) return
+    if (plan.valid.size !== progress.marked.size) {
+      update({ ...progress, marked: plan.valid })
+      return
+    }
+    setStorageError(!saveMatch(graph, targets, progress, context))
+  }, [graph, targets, plan, progress, context])
   const [result, setLayout] = useState<SingleLayout | FusionLayout>()
+  const baseline = useRef<{ graph: EquipmentGraph; targets: RouteTarget[]; layout: Promise<FusionLayout> }>(undefined)
   const layout = useMemo(() => {
     if (!result || !('owners' in result)) return result
-    return result.targets === targets ? focusFusion(result, focus) : undefined
+    return result.targets === targets ? focusFusion(result, result.owners.some(o => o.name === focus) ? focus : undefined) : undefined
   }, [result, focus, targets])
   // 节点高亮只改变绘制样式，保留原视野、详情计数和布局。
   const drawing = useMemo(() => layout && 'owners' in layout
@@ -202,30 +242,36 @@ export default function GraphView({ active, graph, item, modes, select, targets,
   useEffect(() => {
     let current = true
     // 避免在失活的 effect 内发起大图排布。
-    void Promise.resolve().then<SingleLayout | FusionLayout | undefined>(() => {
+    void Promise.resolve().then<SingleLayout | FusionLayout | undefined>(async () => {
       if (!current) return
-      return targets ? getFusionLayout(graph, targets) : getLayout(graph, item.name, choices)
+      if (!targets) return getLayout(graph, item.name, choices)
+      if (baseline.current?.targets !== targets || baseline.current.graph !== graph) {
+        baseline.current = { graph, targets, layout: getFusionLayout(graph, targets) }
+      }
+      const full = await baseline.current.layout
+      if (current) return getFusionLayout(graph, targets, visibility && JSON.parse(visibility), full)
     }).then((result) => {
       if (!current || !result) return
       if ('owners' in result) {
         const ids = new Set(result.nodes.map(node => node.id))
         setInspected(previous => new Set([...previous].filter(id => ids.has(id))))
         setFocus(previous => result.owners.some(o => o.name === previous) ? previous : undefined)
-        setDetail(previous => ids.has(previous.name) ? previous : item)
+        setDetail(previous => ids.has(previous.name) ? previous : result.nodes[0]?.data.item ?? item)
       }
       setFailedChoices(undefined)
       setLayout(result)
     }).catch((error: unknown) => {
       if (current) {
+        baseline.current = undefined
         console.error(error)
         setFailedChoices(targets ?? choices)
       }
     })
     return () => { current = false }
-  }, [graph, item, choices, targets])
+  }, [graph, item, choices, targets, visibility])
 
   const frame = useMemo(() => {
-    if (!layout) return undefined
+    if (!layout?.nodes.length) return undefined
     const points = layout.edges.flatMap(({ data }) => data?.dim ? [] : data?.points ?? [])
     for (const { position, height, data } of layout.nodes) {
       if (data.dim) continue
@@ -237,10 +283,10 @@ export default function GraphView({ active, graph, item, modes, select, targets,
       maxX: Math.max(...points.map(({ x }) => x)),
       maxY: Math.max(...points.map(({ y }) => y)),
     }
-    const selected = layout.nodes.find(({ id }) => id === item.name)!.position
+    const selected = (layout.nodes.find(({ id }) => id === item.name) ?? layout.nodes[0]).position
     const anchors = targets ? new Map(layout.nodes.filter(node => !node.data.dim).map(({ id, position }) =>
       [id, { x: position.x + nodeWidth / 2, y: position.y + nodeHeight / 2 }])) : undefined
-    return { ...bounds, anchors, route: focus, minZoom: targets ? 0.008 : minZoom, focus: targets
+    return { ...bounds, anchors, targets, route: focus, minZoom: targets ? 0.008 : minZoom, focus: targets
       ? { x: (bounds.minX + bounds.maxX) / 2, y: (bounds.minY + bounds.maxY) / 2 }
       : { x: selected.x + nodeWidth / 2, y: selected.y + nodeHeight / 2 } }
   }, [layout, item.name, targets, focus])
@@ -260,6 +306,16 @@ export default function GraphView({ active, graph, item, modes, select, targets,
   }, [visible, detail, focus])
 
   if (!active) return null
+  const bar = plan && <PurchaseBar plan={plan} progress={progress} update={update} storageError={storageError}
+    locate={name => {
+      setFocus(undefined)
+      setInspected(new Set([name]))
+      setDetail(graph.items.get(name)!)
+      setLocate({ name })
+    }} />
+  if (layout && !layout.nodes.length) return <div className="graph-area">
+    <div className="canvas buy-empty">已隐藏全部已完成装备</div>{bar}
+  </div>
   if (!layout || !drawing || !frame) return <p className="view-status" role="status">{failed ? '无法显示此装备的合成图。' : '正在排布合成关系…'}</p>
 
   const fusion = 'owners' in layout ? layout : undefined
@@ -283,6 +339,7 @@ export default function GraphView({ active, graph, item, modes, select, targets,
   }
 
   return (
+    <PurchaseContext.Provider value={plan ? { plan, progress, update, focus } : null}>
     <div ref={content} className="detail-content" data-collapsed={collapsed || undefined} onScrollCapture={(event) => {
       const target = event.target as HTMLElement
       if (target.classList.contains('selection')) scroll.current.top = target.scrollTop
@@ -291,6 +348,7 @@ export default function GraphView({ active, graph, item, modes, select, targets,
       <div className={focus || inspected.size ? 'graph-area route-focused' : 'graph-area'}>
         {fusion && <FusionLegend graph={graph} owners={fusion.owners} focus={focus} inspecting={inspected.size > 0} highlight={highlight} />}
         <div className="canvas" aria-label="装备合成拓扑图" aria-busy={pending} onKeyDown={(event) => {
+          if ((event.target as Element).closest('button')) return
           if (event.key === 'Escape' && fusion) highlight()
           if (event.key !== 'Enter' && event.key !== ' ') return
           const id = (event.target as HTMLElement).closest<HTMLElement>('.react-flow__node-equipment')?.dataset.id
@@ -324,23 +382,31 @@ export default function GraphView({ active, graph, item, modes, select, targets,
             >
               <Background color="var(--line-strong)" gap={22} size={1} />
             </ReactFlow>
-            <ViewControls frame={frame} saved={saved} />
+            <ViewControls frame={frame} saved={saved} locate={locate} />
           </ReactFlowProvider>
           {pending && <p className="recipe-status" role="status">正在排布所选配方…</p>}
           {failed && <p className="recipe-status" role="status">无法显示所选配方，请重试。</p>}
           <div className="direction"><ArrowUp size={15} aria-hidden /> 合成方向</div>
+          <div className="stage-legend" aria-label="装备合成阶段">
+            {stageOptions.map(([stage, label]) => <span key={stage} data-stage={stage}>{label}</span>)}
+          </div>
           <button className="toggle-detail" aria-expanded={!collapsed} onClick={() => collapse(!collapsed)}>
             {collapsed ? <PanelRightOpen size={16} /> : <PanelRightClose size={16} />}
             {collapsed ? '展开详情' : '收起详情'}
           </button>
         </div>
+        {bar}
       </div>
       <SelectionDetail key={detail.name} graph={graph} item={detail} modes={modes} select={select}
         upstream={counts.upstream} downstream={counts.downstream}
         recipeItems={single?.recipeItems ?? []} choices={currentChoices}
         choose={(name, index) => setChoices(new Map(currentChoices).set(name, index))}>
-        {fusion && <FusionRecipes graph={graph} layout={fusion} item={detail} focus={focus} select={select} />}
+        {fusion && <>
+          <PurchaseButtons name={detail.name} label={itemLabel(detail)} detail />
+          <FusionRecipes graph={graph} layout={fusion} item={detail} focus={focus} select={select} />
+        </>}
       </SelectionDetail>
     </div>
+    </PurchaseContext.Provider>
   )
 }

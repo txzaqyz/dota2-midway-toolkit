@@ -1,6 +1,7 @@
 import { lazy, memo, StrictMode, Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { createRoot } from 'react-dom/client'
+import Appearance from './Appearance'
 import { ArrowUpRight, Bookmark, BookmarkPlus, ListChecks, Combine, Plus, Search, X, LayoutGrid, Terminal, Calculator, ChartColumn } from 'lucide-react'
 import { equipmentSource, meta } from './equipment'
 import { catalogGroups, catalogIndex, graph, midwayHeroes } from './midway-view'
@@ -15,9 +16,11 @@ import { ImageRecognition } from './ImageRecognition'
 import { findEquipment } from './equipment-search'
 import { normalizeQuery } from './search-index'
 import { fusionId, updateTabs } from './tabs'
+import { readMatch, saveMatch, type SetContext } from './purchase-session'
 import { HeroLoadouts } from './HeroLoadouts'
 import { readStorage, restoreGear, selectionGear, type Loadout } from './loadouts'
 import './styles.css'
+import './appearance.css'
 
 const GraphView = lazy(() => import('./GraphView'))
 const MidwayConsole = memo(lazy(() => import('./MidwayConsole')))
@@ -92,8 +95,8 @@ function EquipmentSearch({ query, matches, setQuery, select }: {
         setOpen(false)
         setQuery('')
       }}><X size={16} /></button> : <kbd>↵</kbd>}
-      {showOptions && (
-        <div className="search-results" id="equipment-matches" role="listbox" aria-label="匹配装备">
+      {hasQuery && (
+        <div hidden={!showOptions} inert={!showOptions} className="search-results" id="equipment-matches" role="listbox" aria-label="匹配装备">
           {options.length === 0 && <p>没有找到匹配的装备</p>}
           {options.map((item, position) => (
             <div key={item.id} id={`search-item-${position}`} role="option" aria-selected={position === index}
@@ -279,11 +282,25 @@ function App() {
   const inCatalog = page === 'catalog'
   const [consoleOpened, setConsoleOpened] = useState(false)
   const [query, setQuery] = useState('')
-  const [tabs, dispatch] = useReducer(updateTabs, { open: [] })
-  const [showSets, setShowSets] = useState<'manage' | 'save'>()
+  const [match] = useState(() => readMatch(graph))
+  const [tabs, dispatch] = useReducer(updateTabs, match?.tabs ?? { open: [] })
+  const [context, setContext] = useState<SetContext | undefined>(match?.context)
+  const [fusionContext, setFusionContext] = useState<SetContext | undefined>(match?.context)
+  useEffect(() => {
+    if (!tabs.fusion) { saveMatch(graph); setFusionContext(undefined) }
+    if (!tabs.open.length) setContext(undefined)
+  }, [tabs.fusion, tabs.open.length])
+  const dialogSequence = useRef(0)
+  const [showSets, setShowSets] = useState<{ id: number; save: boolean }>()
   const [filters, setFilters] = useState<CatalogFilters>({ modes: ['midway'], stages: ['final'], uses: [] })
   const [selection, setSelection] = useState<Set<string>>()
   const [sets, setSets] = useState(readStorage)
+  const [receipt, setReceipt] = useState<{ message: string }>()
+  useEffect(() => {
+    if (!receipt) return
+    const timer = window.setTimeout(() => setReceipt(undefined), 2000)
+    return () => window.clearTimeout(timer)
+  }, [receipt])
   const [editing, setEditing] = useState<string>()
   const current = selection ? sets?.find(s => s.id === editing && s.hero === filters.hero?.id) : undefined
   function selectSet(set?: Loadout) {
@@ -324,16 +341,17 @@ function App() {
         <VisitedPanel active={!inactive && inCatalog}>
           <Suspense fallback={<p className="view-status" role="status">正在排布合成关系…</p>}>
             <GraphView active={!inactive && inCatalog} graph={graph} item={item ?? graph.items.get(targets![0].name)!} modes={filters.modes}
-              targets={targets} choices={tabs.choices?.[name]} select={select}
+              targets={targets} context={targets ? fusionContext : undefined} choices={tabs.choices?.[name]} select={select}
               setChoices={(choices) => dispatch({ type: 'recipe', name, choices })} />
           </Suspense>
         </VisitedPanel>
       </section>
     )
-  }), [opened, tabs, filters.modes, select, inCatalog])
+  }), [opened, tabs, filters.modes, select, inCatalog, fusionContext])
 
   const batch = useCallback((names: string[]) => {
     if (!current) return dispatch({ type: 'batch', names })
+    setContext({ id: current.id, hero: current.hero })
     const gear = selectionGear(graph, new Set(names), current, tabs.choices)
     dispatch({ type: 'restore', targets: restoreGear(graph, gear).targets })
   }, [current, tabs.choices])
@@ -352,9 +370,15 @@ function App() {
     })
   }
 
+  const activeContext = tabs.active === fusionId ? fusionContext : context
+  const hero = midwayHeroes.find(h => h.id === activeContext?.hero)
+  const sourceSet = sets?.find(s => s.id === activeContext?.id && s.hero === hero?.id)
+  const group = tabs.active === fusionId ? tabs.fusion!.map(t => t.name) : tabs.open.filter(n => n !== fusionId)
+  const associated = sourceSet?.gear.some(g => group.includes(g.name)) ? sourceSet : undefined
+  const adjusted = associated && (associated.gear.length !== group.length || associated.gear.some((g,i) => g.name !== group[i]))
   const tabBar = useMemo(() => opened.length > 0 && <EquipmentTabs opened={opened} active={tabs.active} select={(name) => dispatch({ type: 'select', name })}
-    close={close} catalog={() => catalog()} closeAll={() => catalog(true)} save={() => setShowSets('save')}
-    merge={() => dispatch({ type: 'merge' })} />, [opened, tabs.active])
+    close={close} catalog={() => catalog()} closeAll={() => catalog(true)} save={() => setShowSets({ id: ++dialogSequence.current, save: true })}
+    merge={() => { setFusionContext(context); dispatch({ type: 'merge' }) }} />, [opened, tabs.active, context])
 
   return (
     <main className="app">
@@ -386,27 +410,37 @@ function App() {
             dispatch({ type: 'batch', names })
           }} />
           <button className="loadout-trigger" aria-label="我的套装" title="我的套装" aria-haspopup="dialog"
-            onClick={() => setShowSets('manage')}><Bookmark size={17} /><span>我的套装</span></button>
+            onClick={() => setShowSets({ id: ++dialogSequence.current, save: false })}><Bookmark size={17} /><span>我的套装</span></button>
         </div>}
         <a className="version" href={`https://www.dota2.com/patches/${meta.patch}`} target="_blank" rel="noreferrer">
           <i aria-hidden /><div><strong>{meta.patch}</strong><span>构建 {meta.build}</span></div>
           <ArrowUpRight size={15} aria-hidden />
         </a>
+        <Appearance />
       </header>
       {showSets && <Suspense fallback={null}>
-        <LoadoutDialog saveTabs={showSets === 'save'} hero={filters.hero?.id} choices={tabs.choices} close={() => setShowSets(undefined)}
+        <LoadoutDialog key={showSets.id} saveTabs={showSets.save} hero={filters.hero?.id} choices={tabs.choices}
+          close={() => setShowSets(active => active === showSets ? undefined : active)}
           sets={sets} setSets={next => {
             if (current && !next.includes(current)) selectSet()
             setSets(next)
           }}
-          names={tabs.open.filter(name => graph.items.has(name))} open={targets => {
+          names={tabs.open.filter(name => graph.items.has(name))} open={(targets, set) => {
+            setContext({ id: set.id, hero: set.hero })
             dispatch({ type: 'restore', targets })
             setShowSets(undefined)
             setPage('catalog')
           }} />
       </Suspense>}
       <div className="equipment-workspace" hidden={!inCatalog}>
-        {tabBar}
+        {tabBar && <div className="tab-header">
+          {tabs.active && hero && <div className="set-context">
+            <img src={import.meta.env.BASE_URL + 'heroes/' + hero.id + '.png'} alt="" />
+            <b>{hero.label}</b>{associated && <span title={associated.title}>{associated.title}</span>}
+            {adjusted && <small>已调整</small>}
+          </div>}
+          {tabBar}
+        </div>}
         <div className="equipment-workspace-content">
           {panels}
           {!tabs.active && <EquipmentCatalog filters={filters} change={next => {
@@ -417,7 +451,10 @@ function App() {
             setSelection(next)
           }} search={selection && normalizeQuery(query) ? matches : undefined} batch={batch}>
             {filters.hero && <HeroLoadouts key={filters.hero.id + (current?.id ?? (selection ? 'new' : ''))}
-              hero={filters.hero.id} sets={sets} setSets={setSets} selection={selection}
+              hero={filters.hero.id} sets={sets} setSets={next => {
+                setReceipt({ message: next.length < (sets?.length ?? 0) ? '套装已删除' : '套装已保存' })
+                setSets(next)
+              }} selection={selection}
               current={current} select={selectSet} choices={tabs.choices} />}
           </EquipmentCatalog>}
         </div>
@@ -441,6 +478,7 @@ function App() {
           </Suspense>
         </VisitedPanel>
       </div>
+      {receipt && inCatalog && !tabs.active && <output className="loadout-receipt">{receipt.message}</output>}
       <footer className="footer">
         {page === 'stats' ? <span>迷乱奇境 · 本地统计快照</span> : page === 'calculator' ? <span>迷乱奇境 · 本地理论计算</span> : !inCatalog ? <span>迷乱奇境 · 本地单人测试</span> : tabs.active ? (
           <>

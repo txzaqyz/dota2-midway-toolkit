@@ -1,0 +1,56 @@
+.tab-header, .set-context, .buy-tools, .buy-list, .buy-panel button, .purchase-controls, .purchase-controls button {
+  display: flex; align-items: center; gap: var(--s2); min-width: 0;
+}
+.tab-header .equipment-tab-bar { flex: 1; }
+.set-context { color: var(--body); font-size: var(--label); max-width: 27%; padding-right: var(--s2); }
+.set-context img { width: 42px; border-radius: var(--r-sm); }
+.set-context span { color: var(--selected); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.set-context :is(b, small) { white-space: nowrap; }
+.buy-panel { flex: none; padding-top: 6px; border-top: 1px solid var(--border); font-size: var(--label); color: var(--body); }
+.buy-panel button, .purchase-controls button, .buy-detail button {
+  gap: 4px; background: var(--raised); color: var(--body); border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm); padding: 4px 7px; flex: none; justify-content: center;
+}
+.buy-panel button:hover, .buy-panel button[aria-pressed=true], .purchase-controls button:hover:enabled, .buy-detail button:hover:enabled {
+  background: var(--accent-bg); color: var(--selected); border-color: var(--selected);
+}
+.buy-tools, .buy-list { overflow-x: auto; scrollbar-width: thin; white-space: nowrap; padding: 3px; }
+.buy-panel .buy-heading { padding-inline: 0; background: none; border-color: transparent; color: var(--text); font-weight: var(--bold); }
+.buy-tools strong, .buy-list small { color: var(--gold); }
+.buy-tools > button:nth-of-type(2) { margin-left: auto; }
+.buy-tools > span { color: var(--muted); font-size: var(--caption); }
+.buy-list { padding-top: 5px; }
+.buy-list button { text-align: left; gap: var(--s2); background: var(--surface); border-color: var(--border); }
+.buy-list b { color: var(--selected); }
+.buy-list small { display: block; font-size: var(--caption); }
+.buy-empty { display: grid; place-items: center; color: var(--body); }
+.buy-detail { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: var(--caption); color: var(--body); margin-block: var(--s2); }
+.buy-detail > span { margin-right: auto; }
+.buy-detail[data-done] > span { color: var(--good); }
+.buy-detail button { display: inline-flex; align-items: center; min-height: var(--compact); min-width: var(--compact); }
+.purchase-controls { position: absolute; left: -6px; top: -8px; z-index: 2; gap: 2px; }
+.purchase-controls button { width: 21px; height: 21px; padding: 0; background: var(--surface); }
+.purchase-controls .buy-box { width: 11px; height: 11px; border: 1.5px solid currentColor; border-radius: 2px; }
+.purchase-controls[data-done] button:first-child { background: var(--good); color: var(--canvas); border-color: var(--good); opacity: 1; }
+.fusion-card:has(.purchase-controls[data-done]) { box-shadow: inset 0 0 0 2px var(--good); }
+.fusion-card:has(.purchase-controls[data-done]) > .item-icon { opacity: .66; }
+.fusion-card:has(.purchase-controls[data-done]) > span { opacity: .88; }
+.purchase-controls:has(b) { top: auto; bottom: -9px; padding: 1px; background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); }
+.purchase-controls:has(b) button:first-child { position: absolute; bottom: 44px; }
+.fusion-card:has(.purchase-controls button[aria-expanded]) .route-badge { font-size: 10px; padding-inline: 2px; }
+.purchase-controls:has(b) button[aria-expanded] { position: absolute; bottom: 44px; left: 23px; }
+.purchase-controls:has(b) button:not(:first-child):not([aria-expanded]) { width: 17px; height: 18px; }
+.purchase-controls b { font-size: 11px; font-weight: var(--bold); color: var(--text); }
+.fusion-card:has(.purchase-controls b) > .item-icon { align-self: flex-start; height: 30px; }
+@media (max-width: 1050px) {
+  .tab-header { flex-direction: column; align-items: stretch; gap: 3px; }
+  .set-context { max-width: 100%; }
+  .set-context img { width: 32px; }
+}
+@media (max-width: 650px) {
+  .buy-panel { padding-top: 2px; font-size: var(--caption); }
+  .buy-panel button { padding-block: 2px; }
+  .buy-list .item-icon { width: 30px; height: 23px; }
+  .detail-content:has(.buy-panel) { grid-template-rows: minmax(0,1fr) fit-content(25%); }
+  .detail-content[data-collapsed]:has(.buy-panel) { grid-template-rows: minmax(0,1fr); }
+}

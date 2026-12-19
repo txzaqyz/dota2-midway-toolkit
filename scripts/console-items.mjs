@@ -55,6 +55,19 @@ export function extractConsoleCatalog({ pool, settings, modifiers, heroFiles, he
     new Map(definitions.get(hands)?.AbilityValues).has('int_damage_pct')) {
     tokens.set(key, tokens.get(key).replace('%int_damage_multiplier%', '%int_damage_pct%'))
   }
+  // 7041 简中仍按百分比描述上限。英文模板与物品定义均改为队长人数，并补充魔耗减免。
+  const scopeName = 'item_dark_carnival_relic_squirrel_scope'
+  const scopeKey = token(scopeName) + '_description'
+  const scopeText = tokens.get(scopeKey)
+  const scopeEnglish = readLocalization(addonEnglish).get(scopeKey)
+  const scopeValues = new Map(definitions.get(scopeName)?.AbilityValues)
+  if (scopeText?.includes('每关最高为%max_spell_amp_per_round%%%') &&
+      scopeEnglish?.includes('%max_captains_per_round% Captains per stage') &&
+      scopeEnglish.includes('%manacost_reduction_pct%%% less mana') &&
+      scopeValues.has('max_captains_per_round') && scopeValues.has('manacost_reduction_pct')) {
+    tokens.set(scopeKey, scopeText.replace('最高等级+1。', '最高等级+1，魔法消耗降低%manacost_reduction_pct%%%。')
+      .replace('每关最高为%max_spell_amp_per_round%%%', '每关最多计入%max_captains_per_round%名队长'))
+  }
   const relicScope = new Map()
   const primarySouvenirs = new Map()
   const equipmentScope = new Map()

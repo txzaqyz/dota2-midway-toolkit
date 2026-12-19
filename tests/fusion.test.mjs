@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createDisplayGraph } from '../src/graph.ts'
 import * as layout from '../src/layout.ts'
+import { craftStage } from '../src/catalog.ts'
+import { graph as catalog } from '../src/midway-view.ts'
+import { purchases, emptyProgress } from '../src/purchase.ts'
 import { fusionSlopes, toBezierPath } from '../src/edge-path.ts'
 import data from '../src/equipment.json' with { type: 'json' }
 import midway from '../src/midway.json' with { type: 'json' }
@@ -156,6 +159,46 @@ test('五目标融合的虚无宝石只列直接成品，分流跨层边，聚�
     assert.ok(points.slice(3, 7).some(p => p.x !== points[3].x))
     if (i) assert.ok(points.every((p, j) => p.x > boosters[i - 1][j].x))
   }
+})
+
+test('融合图购买折叠沿用完整布局，保持阶段、顺序、通道和操作锚点', async () => {
+  const targets = ['item_octarine_core', 'item_dc_spell_prism', 'item_wind_waker', 'item_arcane_boots', 'item_dc_trident']
+    .map(name => ({name}))
+  const full = await layout.getFusionLayout(catalog, targets)
+  const original = new Map(full.nodes.map(n => [n.id, { ...n.position }]))
+  const plan = progress => purchases(catalog, targets, progress, () => 0)
+  const project = async progress => {
+    const view = await layout.getFusionLayout(catalog, targets, JSON.parse(plan(progress).visibility), full)
+    checkLayout(view)
+    for (const n of view.nodes) {
+      const p = original.get(n.id)
+      assert.equal(n.data.stage, craftStage(catalog, n.id, 'midway'))
+      assert.equal(n.position.y, p.y)
+      if (n.data.target || n.data.stage !== 'base') assert.equal(n.position.x, p.x)
+      assert.ok(Math.abs(n.position.x - p.x) <= layout.nodeWidth * .35 + 1e-6)
+      for (const other of view.nodes) {
+        if (other.position.y === p.y && original.get(other.id).x < p.x) assert.ok(other.position.x < n.position.x)
+      }
+    }
+    return view
+  }
+  const first = plan(emptyProgress()).change('item_octarine_core', 1)
+  const folded = await project(first)
+  assert.ok(folded.nodes.length < full.nodes.length)
+  const second = plan(first).change('item_dc_trident', 1)
+  await project(second)
+  await project({ ...second, hide: true })
+  const restored = await project({ ...second, expanded: new Set(targets.map(t => t.name)) })
+  assert.deepEqual(restored.nodes.map(n => n.position), [...original.values()])
+  const hidden = await project({ ...plan(emptyProgress()).change('item_vitality_booster', 1), hide: true })
+  const shifted = hidden.nodes.filter(n => n.position.x !== original.get(n.id).x)
+  assert.ok(shifted.length > 0)
+  for (const n of shifted) {
+    const edge = hidden.edges.find(e => e.source === n.id)
+    const before = full.edges.find(e => e.id === edge.id)
+    assert.ok(Math.abs((edge.data.points[0].x - before.data.points[0].x) - (n.position.x - original.get(n.id).x)) < 1e-6)
+  }
+  assert.deepEqual(full.nodes.map(n => n.position), [...original.values()])
 })
 
 test('全图鉴融合保持材料方向、节点唯一及无重叠', async () => {

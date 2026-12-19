@@ -7,12 +7,12 @@
 .aug-title { justify-content: space-between; flex-wrap: wrap; }
 .aug-title > span { margin: 0; }
 .aug-title button { display: flex; align-items: center; gap: 5px; background: transparent; border: 0; color: var(--selected); font-size: var(--caption); }
-.aug-title button:hover { color: white; }
+.aug-title button:hover { color: var(--text); }
 .aug-settings label { margin-top: 13px; }
 .aug-settings > h3 { border-top: 1px solid var(--hover); margin: var(--s4) 0 10px; padding-top: 14px; font-size: var(--label); }
 .aug-settings .catalog-filter-options button { flex: 1; padding: var(--s2) 0; }
 .aug-input { width: 35%; margin-left: auto; border-radius: var(--r); border: 1px solid var(--line-strong); background: var(--surface); color: var(--body); padding: var(--s2); }
-.aug-input input { width: 100%; min-width: 0; text-align: right; padding: 0; background: transparent; border: 0; color: white; }
+.aug-input input { width: 100%; min-width: 0; text-align: right; padding: 0; background: transparent; border: 0; color: var(--text); }
 .aug-input:focus-within { border-color: var(--selected); }
 .aug-input:has([aria-invalid=true]) { border-color: var(--danger); }
 .aug-page [data-type=B] { color: var(--gold); }

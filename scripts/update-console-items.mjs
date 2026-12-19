@@ -95,7 +95,10 @@ for (const { kind, name, label, details, image } of output) {
     await readFile(new URL('../public/' + image, import.meta.url)))
   extra[name] = { id: ids.get(name), name, label, details, icon, scroll: false, mode: 'midway' }
   // 此构建的购买槽位计数器显式排除 ID 609。其他构建重新核验。
-  if (build === '7033' && sourceRevision === '11340912' && ids.get(name) === 609) {
+  if (ids.get(name) === 609 && ((build === '7033' && sourceRevision === '11340912') ||
+      (build === '7035' && sourceRevision === '11345861') ||
+      (build === '7041' && sourceRevision === '11354427') ||
+      (build === '7044' && sourceRevision === '11357690'))) {
     extra[name].enhancementSlotCount = 0
   }
 }

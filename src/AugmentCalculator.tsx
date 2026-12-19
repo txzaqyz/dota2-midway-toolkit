@@ -30,12 +30,12 @@ function Results({ plans }: { plans: Plan[] }) {
   return <>
     <section className="aug-panel aug-best">
       <div className="aug-summary" aria-live="polite">
-        <div>最大基础属性总加成<strong>+{best.total}%</strong></div>
-        <div>最终属性倍率<strong>×{best.factor}</strong></div>
+        <div>最大基础属性总加成<strong key={best.total}>+{best.total}%</strong></div>
+        <div>最终属性倍率<strong key={best.factor}>×{best.factor}</strong></div>
       </div>
       <div className="aug-title"><h3>最优排列</h3>{counts(best)}</div>
       <ol className="aug-sequence" aria-label="从左到右对应从上到下的槽位">
-        {best.slots.map(({type},i) => <li key={i} data-linked={['AB','BA'].includes(best.path.slice(i,i+2)) || undefined}
+        {best.slots.map(({type},i) => <li key={type + i} data-linked={['AB','BA'].includes(best.path.slice(i,i+2)) || undefined}
           title={`第 ${i+1} 槽 · ${names[type]}`}>
           {badge(type)}<small>{i+1}</small>
         </li>)}

@@ -9,7 +9,7 @@ export function fitFocusedGraph(frame: GraphFrame, width: number, height: number
   const { minX, minY, maxX, maxY, focus } = frame
   const side = 22
   const top = 28
-  const bottom = 61
+  const bottom = width <= 545 ? 78 : 61
   const availableWidth = width - side * 2
   const availableHeight = height - top - bottom
   const readableZoom = Math.min(1.65, Math.max(1.2, width / 760))
